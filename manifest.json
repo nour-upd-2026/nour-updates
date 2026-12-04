@@ -1,1 +1,305 @@
-{"version": 34, "packs": [{"v": 1000, "cat": "love", "rev": 1, "size": 3617344, "files": 415, "notes": "حب وغزل — 415 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/63-love.01"]}, {"v": 1001, "cat": "sweet", "rev": 1, "size": 3066572, "files": 402, "notes": "كلام حلو — 402 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/64-sweet.01"]}, {"v": 1002, "cat": "miss", "rev": 1, "size": 249656, "files": 21, "notes": "اشتياق ودلع — 21 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/65-miss.01"]}, {"v": 1003, "cat": "jokes", "rev": 1, "size": 173498179, "files": 6519, "notes": "نكت مصرية — 6519 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/100-jokes.01", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/101-jokes.02", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/102-jokes.03", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/103-jokes.04", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/1-jokes.05", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/2-jokes.06", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/3-jokes.07", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/4-jokes.08", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/5-jokes.09"]}, {"v": 1004, "cat": "jokes_other", "rev": 1, "size": 2851978, "files": 85, "notes": "نكت بلدان تانية — 85 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/66-jokes_other.01"]}, {"v": 1005, "cat": "riddles", "rev": 1, "size": 9272760, "files": 486, "notes": "فوازير وحزازير — 486 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/67-riddles.01"]}, {"v": 1006, "cat": "riddles_kids", "rev": 1, "size": 6146903, "files": 183, "notes": "فوازير أطفال — 183 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/68-riddles_kids.01"]}, {"v": 1007, "cat": "riddles_famous", "rev": 1, "size": 8359000, "files": 219, "notes": "فوازير مشهورة — 219 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_famous/93-riddles_famous.01"]}, {"v": 1008, "cat": "riddles_old", "rev": 1, "size": 1967616, "files": 53, "notes": "فوازير زمان — 53 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_old/95-riddles_old.01"]}, {"v": 1009, "cat": "riddles_ramadan", "rev": 1, "size": 5667842, "files": 179, "notes": "فوازير رمضان — 179 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_ramadan/96-riddles_ramadan.01"]}, {"v": 1010, "cat": "riddles_hard", "rev": 1, "size": 10954668, "files": 260, "notes": "فوازير صعبة — 260 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_hard/94-riddles_hard.01"]}, {"v": 1011, "cat": "sarsagi", "rev": 1, "size": 13443331, "files": 859, "notes": "كلام سرسجي — 859 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-sarsagi/97-sarsagi.01"]}, {"v": 1012, "cat": "secrets", "rev": 1, "size": 34109069, "files": 623, "notes": "أسرار وطلاسم وألغاز — 623 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-secrets/98-secrets.01", "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-secrets/99-secrets.02"]}, {"v": 1013, "cat": "weirdfacts", "rev": 1, "size": 20001214, "files": 477, "notes": "معلومات غريبة — 477 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-weirdfacts/92-weirdfacts.01"]}, {"v": 1014, "cat": "facts", "rev": 1, "size": 1487672, "files": 66, "notes": "معلومات ولغة وزجل — 66 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/cat-facts/91-facts.01"]}, {"v": 1015, "cat": "stories", "rev": 1, "size": 31482617, "files": 63, "notes": "قصص — 63 ملف صوتي", "parts": ["https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/78-stories.01", "https://github.com/nour-upd-2026/nour-updates/releases/download/catsv2/79-stories.02"]}], "cats": [{"id": "love", "name": "حب وغزل", "size": 3617344, "files": 415, "v": 1000}, {"id": "sweet", "name": "كلام حلو", "size": 3066572, "files": 402, "v": 1001}, {"id": "miss", "name": "اشتياق ودلع", "size": 249656, "files": 21, "v": 1002}, {"id": "jokes", "name": "نكت مصرية", "size": 173498179, "files": 6519, "v": 1003}, {"id": "jokes_other", "name": "نكت بلدان تانية", "size": 2851978, "files": 85, "v": 1004}, {"id": "riddles", "name": "فوازير وحزازير", "size": 9272760, "files": 486, "v": 1005}, {"id": "riddles_kids", "name": "فوازير أطفال", "size": 6146903, "files": 183, "v": 1006}, {"id": "riddles_famous", "name": "فوازير مشهورة", "size": 8359000, "files": 219, "v": 1007}, {"id": "riddles_old", "name": "فوازير زمان", "size": 1967616, "files": 53, "v": 1008}, {"id": "riddles_ramadan", "name": "فوازير رمضان", "size": 5667842, "files": 179, "v": 1009}, {"id": "riddles_hard", "name": "فوازير صعبة", "size": 10954668, "files": 260, "v": 1010}, {"id": "sarsagi", "name": "كلام سرسجي", "size": 13443331, "files": 859, "v": 1011}, {"id": "secrets", "name": "أسرار وطلاسم وألغاز", "size": 34109069, "files": 623, "v": 1012}, {"id": "weirdfacts", "name": "معلومات غريبة", "size": 20001214, "files": 477, "v": 1013}, {"id": "facts", "name": "معلومات ولغة وزجل", "size": 1487672, "files": 66, "v": 1014}, {"id": "stories", "name": "قصص", "size": 31482617, "files": 63, "v": 1015}]}
+{
+ "version": 34,
+ "packs": [
+  {
+   "v": 1000,
+   "cat": "love",
+   "rev": 1,
+   "size": 3617344,
+   "files": 415,
+   "notes": "حب وغزل — 415 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-love/10-love.p01"
+   ]
+  },
+  {
+   "v": 1001,
+   "cat": "sweet",
+   "rev": 1,
+   "size": 3066572,
+   "files": 402,
+   "notes": "كلام حلو — 402 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-sweet/11-sweet.p01"
+   ]
+  },
+  {
+   "v": 1002,
+   "cat": "miss",
+   "rev": 1,
+   "size": 249656,
+   "files": 21,
+   "notes": "اشتياق ودلع — 21 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-miss/12-miss.p01"
+   ]
+  },
+  {
+   "v": 1003,
+   "cat": "jokes",
+   "rev": 1,
+   "size": 173498179,
+   "files": 6519,
+   "notes": "نكت مصرية — 6519 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/100-jokes.01",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/101-jokes.02",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/102-jokes.03",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/103-jokes.04",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/1-jokes.05",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/2-jokes.06",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/3-jokes.07",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/4-jokes.08",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/5-jokes.09"
+   ]
+  },
+  {
+   "v": 1004,
+   "cat": "jokes_other",
+   "rev": 1,
+   "size": 2851978,
+   "files": 85,
+   "notes": "نكت بلدان تانية — 85 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes_other/13-jokes_other.p01"
+   ]
+  },
+  {
+   "v": 1005,
+   "cat": "riddles",
+   "rev": 1,
+   "size": 9272760,
+   "files": 486,
+   "notes": "فوازير وحزازير — 486 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles/14-riddles.p01"
+   ]
+  },
+  {
+   "v": 1006,
+   "cat": "riddles_kids",
+   "rev": 1,
+   "size": 6146903,
+   "files": 183,
+   "notes": "فوازير أطفال — 183 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_kids/15-riddles_kids.p01"
+   ]
+  },
+  {
+   "v": 1007,
+   "cat": "riddles_famous",
+   "rev": 1,
+   "size": 8359000,
+   "files": 219,
+   "notes": "فوازير مشهورة — 219 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_famous/93-riddles_famous.01"
+   ]
+  },
+  {
+   "v": 1008,
+   "cat": "riddles_old",
+   "rev": 1,
+   "size": 1967616,
+   "files": 53,
+   "notes": "فوازير زمان — 53 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_old/95-riddles_old.01"
+   ]
+  },
+  {
+   "v": 1009,
+   "cat": "riddles_ramadan",
+   "rev": 1,
+   "size": 5667842,
+   "files": 179,
+   "notes": "فوازير رمضان — 179 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_ramadan/96-riddles_ramadan.01"
+   ]
+  },
+  {
+   "v": 1010,
+   "cat": "riddles_hard",
+   "rev": 1,
+   "size": 10954668,
+   "files": 260,
+   "notes": "فوازير صعبة — 260 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-riddles_hard/94-riddles_hard.01"
+   ]
+  },
+  {
+   "v": 1011,
+   "cat": "sarsagi",
+   "rev": 1,
+   "size": 13443331,
+   "files": 859,
+   "notes": "كلام سرسجي — 859 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-sarsagi/97-sarsagi.01"
+   ]
+  },
+  {
+   "v": 1012,
+   "cat": "secrets",
+   "rev": 1,
+   "size": 34109069,
+   "files": 623,
+   "notes": "أسرار وطلاسم وألغاز — 623 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-secrets/98-secrets.01",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-secrets/99-secrets.02"
+   ]
+  },
+  {
+   "v": 1013,
+   "cat": "weirdfacts",
+   "rev": 1,
+   "size": 20001214,
+   "files": 477,
+   "notes": "معلومات غريبة — 477 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-weirdfacts/92-weirdfacts.01"
+   ]
+  },
+  {
+   "v": 1014,
+   "cat": "facts",
+   "rev": 1,
+   "size": 1487672,
+   "files": 66,
+   "notes": "معلومات ولغة وزجل — 66 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-facts/91-facts.01"
+   ]
+  },
+  {
+   "v": 1015,
+   "cat": "stories",
+   "rev": 1,
+   "size": 31482617,
+   "files": 63,
+   "notes": "قصص — 63 ملف صوتي",
+   "parts": [
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-stories/16-stories.p01",
+    "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-stories2/17-stories.p02"
+   ]
+  }
+ ],
+ "cats": [
+  {
+   "id": "love",
+   "name": "حب وغزل",
+   "size": 3617344,
+   "files": 415,
+   "v": 1000
+  },
+  {
+   "id": "sweet",
+   "name": "كلام حلو",
+   "size": 3066572,
+   "files": 402,
+   "v": 1001
+  },
+  {
+   "id": "miss",
+   "name": "اشتياق ودلع",
+   "size": 249656,
+   "files": 21,
+   "v": 1002
+  },
+  {
+   "id": "jokes",
+   "name": "نكت مصرية",
+   "size": 173498179,
+   "files": 6519,
+   "v": 1003
+  },
+  {
+   "id": "jokes_other",
+   "name": "نكت بلدان تانية",
+   "size": 2851978,
+   "files": 85,
+   "v": 1004
+  },
+  {
+   "id": "riddles",
+   "name": "فوازير وحزازير",
+   "size": 9272760,
+   "files": 486,
+   "v": 1005
+  },
+  {
+   "id": "riddles_kids",
+   "name": "فوازير أطفال",
+   "size": 6146903,
+   "files": 183,
+   "v": 1006
+  },
+  {
+   "id": "riddles_famous",
+   "name": "فوازير مشهورة",
+   "size": 8359000,
+   "files": 219,
+   "v": 1007
+  },
+  {
+   "id": "riddles_old",
+   "name": "فوازير زمان",
+   "size": 1967616,
+   "files": 53,
+   "v": 1008
+  },
+  {
+   "id": "riddles_ramadan",
+   "name": "فوازير رمضان",
+   "size": 5667842,
+   "files": 179,
+   "v": 1009
+  },
+  {
+   "id": "riddles_hard",
+   "name": "فوازير صعبة",
+   "size": 10954668,
+   "files": 260,
+   "v": 1010
+  },
+  {
+   "id": "sarsagi",
+   "name": "كلام سرسجي",
+   "size": 13443331,
+   "files": 859,
+   "v": 1011
+  },
+  {
+   "id": "secrets",
+   "name": "أسرار وطلاسم وألغاز",
+   "size": 34109069,
+   "files": 623,
+   "v": 1012
+  },
+  {
+   "id": "weirdfacts",
+   "name": "معلومات غريبة",
+   "size": 20001214,
+   "files": 477,
+   "v": 1013
+  },
+  {
+   "id": "facts",
+   "name": "معلومات ولغة وزجل",
+   "size": 1487672,
+   "files": 66,
+   "v": 1014
+  },
+  {
+   "id": "stories",
+   "name": "قصص",
+   "size": 31482617,
+   "files": 63,
+   "v": 1015
+  }
+ ]
+}
