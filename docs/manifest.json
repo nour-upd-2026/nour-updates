@@ -1,5 +1,5 @@
 {
- "version": 63,
+ "version": 64,
  "packs": [
   {
    "v": 1000,
@@ -46,10 +46,10 @@
   {
    "v": 1009,
    "cat": "jokes",
-   "rev": 10,
-   "size": 184114433,
-   "files": 6893,
-   "notes": "نكت مصرية — 6893 ملف صوتي",
+   "rev": 11,
+   "size": 185158880,
+   "files": 6928,
+   "notes": "نكت مصرية — 6928 ملف صوتي",
    "parts": [
     "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/100-jokes.01",
     "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/101-jokes.02",
@@ -77,7 +77,9 @@
     "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d171.p06",
     "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d171.p07",
     "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d172.p01",
-    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d172.p02"
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d172.p02",
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d173.p01",
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d173.p02"
    ],
    "parts_alt": [
     "https://files.catbox.moe/rbtr1z.01",
@@ -376,8 +378,8 @@
   {
    "id": "jokes",
    "name": "نكت مصرية",
-   "size": 184114433,
-   "files": 6893,
+   "size": 185158880,
+   "files": 6928,
    "v": 1009
   },
   {
@@ -473,13 +475,13 @@
   }
  ],
  "texts": {
-  "version": 61,
-  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v61.json.gz",
-  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v61.json.gz",
+  "version": 62,
+  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v62.json.gz",
+  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v62.json.gz",
   "gz": true,
-  "size": 2995456,
-  "size_gz": 766590,
-  "sha256": "9090527bd2ab50c86db2e29b44de4345b765683aba2796db3dceee1cc21b97b7"
+  "size": 2995596,
+  "size_gz": 766772,
+  "sha256": "6f0cf8223e30677668ff4c7c47a8ede75dcf45b87a1008c4f7847e776e11fdc4"
  },
  "ui": {
   "version": 49,
