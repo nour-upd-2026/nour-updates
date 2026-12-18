@@ -1,0 +1,16 @@
+{
+ "schema": 2,
+ "app": "mlf-mjhwl",
+ "version": 7000002,
+ "published_at": "2026-12-18T15:30:00Z",
+ "fingerprint": "2825b51c6a1d1aa6fb6cd08240d6a74898fbbac91a432948c875b9bae5d9cc65",
+ "texts_url": "docs/texts_7000002.json.gz",
+ "texts_sha256": "a957f6969e7c9a12393c408beffab9755b05d58587f1bab8d43458d3e1a4606c",
+ "texts_size": 834564,
+ "ui_url": "docs/ui_7000002.zip",
+ "ui_sha256": "",
+ "ui_size": 0,
+ "audio_url": "",
+ "audio_sha256": "",
+ "audio_size": 0
+}
