@@ -1,5 +1,5 @@
 {
- "version": 69,
+ "version": 71,
  "packs": [
   {
    "v": 1000,
@@ -482,19 +482,19 @@
   }
  ],
  "texts": {
-  "version": 67,
-  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v67.json.gz",
-  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v67.json.gz",
+  "version": 68,
+  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v68.json.gz",
+  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v68.json.gz",
   "gz": true,
-  "size": 3103439,
-  "size_gz": 791823,
-  "sha256": "adf361c06c0d95d38e480783a1f4b5c4b6cc2890675f369c7b9e4fc8b4e96a27"
+  "size": 3126444,
+  "size_gz": 796238,
+  "sha256": "812cefa1eaad9932e0c4e986eee535b0cc402ee57bd860780eec1673aeb78fb1"
  },
  "ui": {
-  "version": 49,
-  "size": 1050434,
-  "sha256": "7a46a991cbd316ddce9d128ad30971323fc096a00fd83bb59547d52a4124c5f4",
-  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/7-ui_v49.zip",
-  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/7-ui_v49.zip"
+  "version": 50,
+  "size": 1050436,
+  "sha256": "dfcb5b8b90242edbca9ea1fcbefb0d2da4a9597b7b878a7fcf87eb9a27bceafa",
+  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/8-ui_v50.zip",
+  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/8-ui_v50.zip"
  }
 }
