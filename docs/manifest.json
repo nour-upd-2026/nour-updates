@@ -1,5 +1,5 @@
 {
- "version": 64,
+ "version": 65,
  "packs": [
   {
    "v": 1000,
@@ -46,10 +46,10 @@
   {
    "v": 1009,
    "cat": "jokes",
-   "rev": 11,
-   "size": 185158880,
-   "files": 6928,
-   "notes": "نكت مصرية — 6928 ملف صوتي",
+   "rev": 12,
+   "size": 188866760,
+   "files": 7039,
+   "notes": "نكت مصرية — 7039 ملف صوتي",
    "parts": [
     "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/100-jokes.01",
     "https://github.com/nour-upd-2026/nour-updates/releases/download/cat-jokes/101-jokes.02",
@@ -79,7 +79,12 @@
     "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d172.p01",
     "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d172.p02",
     "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d173.p01",
-    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d173.p02"
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d173.p02",
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d174.p01",
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d174.p02",
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d174.p03",
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d174.p04",
+    "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/parts/jokes_d174.p05"
    ],
    "parts_alt": [
     "https://files.catbox.moe/rbtr1z.01",
@@ -378,8 +383,8 @@
   {
    "id": "jokes",
    "name": "نكت مصرية",
-   "size": 185158880,
-   "files": 6928,
+   "size": 188866760,
+   "files": 7039,
    "v": 1009
   },
   {
@@ -475,13 +480,13 @@
   }
  ],
  "texts": {
-  "version": 62,
-  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v62.json.gz",
-  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v62.json.gz",
+  "version": 63,
+  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v63.json.gz",
+  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v63.json.gz",
   "gz": true,
-  "size": 2995596,
-  "size_gz": 766772,
-  "sha256": "6f0cf8223e30677668ff4c7c47a8ede75dcf45b87a1008c4f7847e776e11fdc4"
+  "size": 2996040,
+  "size_gz": 767315,
+  "sha256": "13d528192309450c987b8d75c9e6f53f52921c910bf563fd73602a429605b56a"
  },
  "ui": {
   "version": 49,
