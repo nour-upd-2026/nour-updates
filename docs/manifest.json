@@ -1,5 +1,5 @@
 {
- "version": 50,
+ "version": 51,
  "packs": [
   {
    "v": 1000,
@@ -464,13 +464,13 @@
   }
  ],
  "texts": {
-  "version": 48,
-  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v48.json.gz",
-  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v48.json.gz",
+  "version": 49,
+  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v49.json.gz",
+  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v49.json.gz",
   "gz": true,
-  "size": 2335921,
-  "size_gz": 613597,
-  "sha256": "df42ea275d9ab4aa1607e980877985836aa1aff064039dac9fa61797796bd9db"
+  "size": 2361097,
+  "size_gz": 620206,
+  "sha256": "56658b538c30889e2746f8d5772953b618e5f140fddf89dcbbc5a623cb4db517"
  },
  "ui": {
   "version": 47,
