@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 56,
+"v": 57,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -938,7 +938,8 @@
 "data/read/1105_g_exp2_11787.js",
 "data/read/1106_g_salah.js",
 "data/read/1107_g_siyam.js",
-"data/read/1108_g_zakah.js"
+"data/read/1108_g_zakah.js",
+"data/read/1109_g_hajj.js"
 ],
 "files": [
 {
@@ -8252,8 +8253,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 13888,
-"sha256": "7a8663d911c2e2877aa40ea5534d3046e1cfa07375db5ba3acc5895f07345e71",
+"bytes": 13918,
+"sha256": "0be8fda36eeece2f0846397f3d951173cf2e258e766e3983546aeff9046aa829",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
@@ -8808,6 +8809,13 @@
 "bytes": 37687,
 "sha256": "125e02a36f8c5ab25184b9fc19b1c335cbc19f5d7dac4ef540c2531bc15a6e31",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1108_g_zakah.js"
+},
+{
+"path": "data/read/1109_g_hajj.js",
+"kind": "content",
+"bytes": 8182,
+"sha256": "56cac14b380c60bf6d6322443b94b2350c184a92579ad10a01b42d52259b8c07",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1109_g_hajj.js"
 }
 ]
 }
