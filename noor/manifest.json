@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 88,
+"v": 90,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -7451,8 +7451,8 @@
 {
 "path": "feat_gread.js",
 "kind": "ui",
-"bytes": 9691,
-"sha256": "0790a943662cb87bfc048f94261cad00a89474f01d6d6596477cd2ef5dace909",
+"bytes": 10018,
+"sha256": "3199384cabf628061ad601653f150de1f25da292331b03173b0445b34efe8356",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/feat_gread.js"
 },
 {
@@ -8837,8 +8837,8 @@
 {
 "path": "data/read/1112_g_dua_short.js",
 "kind": "content",
-"bytes": 21415,
-"sha256": "93e416348acdf4b046af9527c621d3f3cedb37b89bb28d43b65cbf318f0514a6",
+"bytes": 32034,
+"sha256": "9e6bbfb2470e045f49f78a88687a5e43a77c7d7f7af8008f06dc48c917a5dae1",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1112_g_dua_short.js"
 }
 ]
