@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 19,
+"v": 20,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -2493,8 +2493,8 @@
 {
 "path": "data/read/234_g_asma.js",
 "kind": "content",
-"bytes": 16486,
-"sha256": "68111293999d60d0b5ea59d005aedec4a3039b4acba9bc5c63b5b16663ba36b8",
+"bytes": 23796,
+"sha256": "d7a9636a6e66df346fab3ceee271a165f4e78d63b3688660dd2026366b8ad888",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/234_g_asma.js"
 },
 {
@@ -8061,6 +8061,13 @@
 "bytes": 806,
 "sha256": "4ba263d98aa13cbbee6a42c67f0a1e13e3e8395de2a76c1a5f687fb1388da615",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/home_hero.js"
+},
+{
+"path": "read_quiet.js",
+"kind": "ui",
+"bytes": 1716,
+"sha256": "ffde76cfaaee1e0ad1602f627cb5758f7b079a43b0ff4b20eadca134cd0ab544",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/read_quiet.js"
 },
 {
 "path": "rows_norm.js",
