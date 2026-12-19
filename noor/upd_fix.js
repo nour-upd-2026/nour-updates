@@ -110,6 +110,40 @@
     }
     return Promise.all(jobs).then(function () { return { removed: removed, freed: freed }; });
   }
+  /* تطهير البصمات اليتيمة: بصمة موجودة ومحتوى مش موجود = التطبيق يفتكره معاه وهو مش معاه.
+     بنشيل البصمة عشان ينزّله تاني في أول تحديث. */
+  function reconcile() {
+    var dropped = 0;
+    return openDB().then(function (d) {
+      return new Promise(function (res) {
+        try {
+          var tx = d.transaction(ST, 'readonly');
+          var rq = tx.objectStore(ST).getAllKeys();
+          rq.onsuccess = function () {
+            var have = {};
+            (rq.result || []).forEach(function (k) { have[k] = 1; });
+            var paths = [];
+            try {
+              for (var i = 0; i < localStorage.length; i++) {
+                var k2 = localStorage.key(i);
+                if (k2 && k2.indexOf(HKEY) === 0) paths.push(k2.slice(HKEY.length));
+              }
+            } catch (e) {}
+            paths.forEach(function (p) {
+              if (have[p]) return;
+              var ls = null;
+              try { ls = localStorage.getItem(FKEY + p); } catch (e) {}
+              if (ls) return;
+              try { localStorage.removeItem(HKEY + p); dropped++; } catch (e) {}
+            });
+            res(dropped);
+          };
+          rq.onerror = function () { res(0); };
+        } catch (e) { res(0); }
+      });
+    }).catch(function () { return 0; });
+  }
+
   /* «فضّي المساحة»: بيشيل الملفات اللي نزّلتها من التحديث (بترجع تاني في التحديث الجاي).
      بصمات الملفات اللي زي الـAPK بالظبط بنسيبها — عشان ما ينزّلهاش تاني من غير داعي. */
   function clearAll() {
@@ -455,7 +489,7 @@
     });
   }
 
-  W.NoorUpd2 = { clearAll: clearAll, run: run, state: function () { return { idb: idbOK, files: Object.keys(mem).length, status: STATUS.text }; }, download: download };
+  W.NoorUpd2 = { clearAll: clearAll, reconcile: reconcile, run: run, state: function () { return { idb: idbOK, files: Object.keys(mem).length, status: STATUS.text }; }, download: download };
 
   /* منع النسخة القديمة من الكتابة في localStorage للملفات الكبيرة */
   try {
@@ -468,6 +502,7 @@
     if (U0 && U0.run) U0.run = run;
   } catch (e) {}
 
+  try { setTimeout(function () { reconcile(); }, 1500); } catch (e) {}
   boot();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
   else watch();
