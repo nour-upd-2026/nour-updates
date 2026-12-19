@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 20,
+"v": 21,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -1177,8 +1177,8 @@
 {
 "path": "data/read/045_g_creation.js",
 "kind": "content",
-"bytes": 166498,
-"sha256": "11349072e67c1dcbda8965e0f95bd95954212243ef0b232d6e343753a4aad7e6",
+"bytes": 167437,
+"sha256": "534dd8098c969a211a855f7abb33d0e3138b793485ad6b4416840f12ac84b35a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/045_g_creation.js"
 },
 {
@@ -1212,8 +1212,8 @@
 {
 "path": "data/read/050_g_heavens.js",
 "kind": "content",
-"bytes": 82286,
-"sha256": "58fb0b49a9335afc900e1621a8bd3196bd0eff8352b2e86466bfc028562d8564",
+"bytes": 85860,
+"sha256": "379b2a1fda39331f2c42af3182f224c71c55cc47e650edeefd097bca61966f39",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/050_g_heavens.js"
 },
 {
