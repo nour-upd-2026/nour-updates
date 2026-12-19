@@ -836,10 +836,10 @@ function tbSuraView(v,s){
 
 var UPD={info:null,state:'idle',pct:0,msg:'',render:null};
 var APKU={info:null,state:'idle',pct:0,msg:'',render:null};
-function curAppVer(){try{return (window.Droid&&Droid.versionName)?Droid.versionName():curVer();}catch(e){return curVer();}}
+function curAppVer(){try{if(window.Droid&&Droid.versionName){var v=_normVer(Droid.versionName());if(v)return v;}}catch(e){}return '';}
 function apkMb(n){return (Number(n||0)/1048576).toFixed(2);}
 function _normVer(v){var s=String(v==null?'':v).trim().replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});return /^[0-9]+(\.[0-9]+)+$/.test(s)?s:null;}
-function curVer(){var r='';try{r=(window.Droid&&Droid.version)?String(Droid.version()):'';}catch(e){}var n=_normVer(r);if(n)return n;try{var a=(window.Droid&&Droid.versionName)?_normVer(Droid.versionName()):null;if(a)return a;}catch(e){}return '20.13';}
+function curVer(){var r='';try{r=(window.Droid&&Droid.version)?String(Droid.version()):'';}catch(e){}var n=_normVer(r);if(n)return n;try{var a=(window.Droid&&Droid.versionName)?_normVer(Droid.versionName()):null;if(a)return a;}catch(e){}try{var cv=localStorage.getItem('upd.v');if(cv&&/^[0-9]+$/.test(cv))return cv;}catch(e){}return '';}
 function mb(n){return (Number(n||0)/1048576).toFixed(2);}
 function _vgt(a,b){var A=_normVer(a);if(!A)return false;var B=_normVer(b)||curVer();var X=A.split('.'),Y=B.split('.');for(var i=0;i<Math.max(X.length,Y.length);i++){var x=parseInt(X[i]||'0',10)||0,y=parseInt(Y[i]||'0',10)||0;if(x!==y)return x>y;}return false;}
 window.__upd=function(o){
@@ -862,38 +862,40 @@ window.__upd=function(o){
 function updateView(v){
   var box=el('<div class="upd"></div>');
   v.appendChild(box);
-  UPD.render=function(){
-    var h='<div class="q"><div class="qt">تحديث الواجهة</div><div class="exp">إصدار المحتوى الحالي: '+esc(arVer(curVer()))+'</div>';
-    if(!window.Droid){h+='<div class="exp">التحميل بيشتغل جوه التطبيق بس.</div>';}
-    else if(UPD.state==='avail'){h+='<div class="exp">في تحديث جديد: إصدار '+esc(arVer(UPD.info.version))+'</div><div class="exp">حجم التحديث: '+ar(mb(UPD.info.size))+' ميجا</div>';}
-    else if(UPD.state==='uptodate'){h+='<div class="exp">إنت على أحدث إصدار.</div>';}
-    else if(UPD.state==='downloading'){h+='<div class="exp">جاري التحميل… '+arD(UPD.pct)+'٪</div>';}
-    else if(UPD.state==='done'){h+='<div class="exp">تم التحديث. جاري إعادة التشغيل…</div>';}
-    else if(UPD.state==='error'){h+='<div class="exp">حصلت مشكلة: '+esc(UPD.msg)+'</div>';}
-    h+='</div>';
-    box.innerHTML=h;
-    if(window.Droid){
-      if(UPD.state==='idle'||UPD.state==='error'||UPD.state==='uptodate'){
-        var b=el('<button class="btn">تحقق من التحديث</button>');
-        b.onclick=function(){UPD.state='idle';UPD.msg='';if(window.FT_checkUpdate)window.FT_checkUpdate();else Droid.check();};
-        box.appendChild(b);
-      } else if(UPD.state==='avail'){
-        var g=el('<button class="btn">تحميل وتحديث ('+ar(mb(UPD.info.size))+' ميجا)</button>');
-        g.onclick=function(){Droid.update(UPD.info.version,UPD.info.size,UPD.info.pages,UPD.info.prefix);};
-        box.appendChild(g);
-        var c=el('<button class="btn ghost">تحقق تاني</button>');
-        c.onclick=function(){if(window.FT_checkUpdate)window.FT_checkUpdate();else Droid.check();};
-        box.appendChild(c);
-      }
-    }
+  var cvNow=curVer();
+  box.innerHTML='<div class="q"><div class="qt">تحديث المحتوى</div>'+(cvNow?'<div class="exp">إصدار المحتوى الحالي: '+esc(arVer(cvNow))+'</div>':'')+'</div>';
+  var st=el('<div class="exp" dir="rtl" data-nupd-st>دوس الزرار وهينزّل اللي اتغيّر بس، من غير ما تسيب التطبيق.</div>');
+  var btn=el('<button class="btn" data-nupd>تحميل التحديث</button>');
+  box.appendChild(btn); box.appendChild(st);
+  var clr=el('<button class="btn ghost">فضّي المساحة</button>');
+  clr.onclick=function(){
+    if(!window.NoorUpd2||!window.NoorUpd2.clearAll){st.textContent='مش متاح في النسخة دي.';return;}
+    st.textContent='بنشيل الملفات اللي نزّلناها…';
+    window.NoorUpd2.clearAll().then(function(n){
+      st.textContent='شيلنا '+ar(n)+' ملف منزّل، والمكان فضى. دوس «تحميل التحديث» وهننزّل من الأول.';
+      btn.textContent='تحميل التحديث'; btn.disabled=false;
+    });
   };
-  UPD.render();
-  try { setTimeout(function(){ if (window.Droid) { UPD.state='idle'; UPD.msg=''; Droid.check(); } else if (window.FT_checkUpdate) { window.FT_checkUpdate(); } }, 30); } catch (e) {}   /* auto FT_checkUpdate */
+  box.appendChild(clr);
+  var busy=false;
+  btn.onclick=function(){
+    if(busy)return;
+    if(!window.NoorUpd2){ st.textContent='التحديث مش متاح في النسخة دي.'; return; }
+    busy=true; btn.disabled=true; btn.textContent='بيحمّل…';
+    window.NoorUpd2.run(function(t){ st.textContent=t; }).then(function(r){
+      busy=false; btn.disabled=false;
+      if(r&&r.error){ btn.textContent='جرّب تاني'; }
+      else if(r&&r.updated===0){ btn.textContent='مفيش جديد'; }
+      else if(r&&r.left>0){ btn.textContent='كمّل التنزيل'; }
+      else { btn.textContent='اقفل وافتح التطبيق'; btn.onclick=function(){ location.reload(); }; }
+    }).catch(function(){ busy=false; btn.disabled=false; btn.textContent='جرّب تاني'; });
+  };
   var box2=el('<div class="upd"></div>');
   v.appendChild(box2);
   APKU.render=function(){
-    var h='<div class="q"><div class="qt">تحديث التطبيق</div><div class="exp">إصدار التطبيق الحالي: '+esc(arVer(curAppVer()))+'</div>';
-    if(!window.Droid){h+='<div class="exp">التحميل بيشتغل جوه التطبيق بس.</div>';}
+    var avNow=curAppVer();
+    var h='<div class="q"><div class="qt">تحديث التطبيق</div>'+(avNow?'<div class="exp">إصدار التطبيق الحالي: '+esc(arVer(avNow))+'</div>':'')+'';
+    if(!window.Droid){h+='<div class="exp">تحديث المحتوى بينزل لوحده من فوق. تحديث التطبيق نفسه بينزل ملف صغير، وتثبته إنت.</div>';}
     else if(APKU.state==='avail'){h+='<div class="exp">في نسخة جديدة: '+esc(arVer(APKU.info.version))+'</div><div class="exp">الحجم: '+ar(apkMb(APKU.info.size))+' ميجا</div>';}
     else if(APKU.state==='uptodate'){h+='<div class="exp">إنت على آخر إصدار.</div>';}
     else if(APKU.state==='downloading'){h+='<div class="exp">جاري التحميل… '+arD(APKU.pct)+'٪</div>';}
