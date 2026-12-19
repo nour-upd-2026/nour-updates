@@ -311,8 +311,6 @@ window.G_READ = window.__READ_PARTS;
   "data/read/1099_sahabi_abu_ubaydah.js",
   "data/read/1100_sahabi_hamza.js",
   "data/read/1101_sahabi_musab.js",
-  "data/read/233_g_amthal_quran.js",
-  "data/read/234_g_asma.js",
   "data/read/1102_g_exp2_11782.js",
   "data/read/1103_g_exp2_11783.js",
   "data/read/1104_g_exp2_11784.js",
