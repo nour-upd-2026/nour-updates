@@ -222,6 +222,7 @@
   var state = {
     items: [],
     byId: {},
+    df: {},          // احتياطي — بيتظبط في buildStart/reset
     termMap: {},     // مصطلح → رقم
     terms: [],       // رقم → مصطلح
     dfArr: null,     // Int32Array: عدد المستندات لكل مصطلح
@@ -236,16 +237,19 @@
     entities: {},    // كيان → [docIdx]
     tagNames: {},    // أسماء ووسوم معروفة (للتعرف على الشخصيات)
     built: false,
+    dirty: true,
+    lastBuild: null,
     lite: false,
     settings: { maxResults: 20, minConfidence: 0.40 }
   };
 
   function reset() {
     state.items = []; state.byId = {}; state.df = {}; state.postings = {};
-    state.docLen = []; state.vocab = {}; state.ngram = {}; state.entities = {}; state.tagNames = {}; state.built = false;
+    state.docLen = []; state.vocab = {}; state.ngram = {}; state.entities = {}; state.tagNames = {}; state.built = false; state.dirty = true; state.lastBuild = null;
   }
 
   function addItem(it) {
+    state.dirty = true;
     var id = it.id || ('i' + (state.items.length + 1));
     var rec = {
       id: id,
@@ -399,6 +403,10 @@
   }
 
   function buildIndex(onProgress) {
+    if (state.built && !state.dirty && state.lastBuild) {
+      if (onProgress) onProgress(state.items.length, state.items.length);
+      return state.lastBuild;
+    }
     var t0 = nowMs();
     buildStart();
     var N = state.items.length;
@@ -406,8 +414,10 @@
     while (!buildRun(step)) { if (onProgress) onProgress(BS.i, N); }
     if (onProgress) onProgress(N, N);
     tfCache = {};
-    return { docs: N, terms: state.terms.length, pairs: BS ? BS.totalPairs : 0,
-             vocab: Object.keys(state.vocab).length, ms: nowMs() - t0 };
+    var out = { docs: N, terms: state.terms.length, pairs: BS ? BS.totalPairs : 0,
+                vocab: Object.keys(state.vocab).length, ms: nowMs() - t0 };
+    state.lastBuild = out; state.dirty = false;
+    return out;
   }
 
   // نفس البناء بس على دفعات من غير تجميد الواجهة (للجهاز الضعيف)
@@ -423,7 +433,9 @@
         if (typeof setTimeout === 'function') setTimeout(step, 0); else step();
       } else {
         tfCache = {};
-        if (done) done({ docs: BS.N, ms: nowMs() - t0 });
+        state.lastBuild = { docs: BS.N, ms: nowMs() - t0 };
+        state.dirty = false;
+        if (done) done(state.lastBuild);
       }
     }
     step();
@@ -3273,6 +3285,530 @@
     };
   }
 
+  /* ================================================= 56. بطاقات وأسئلة إضافية */
+  function rulingQuiz(limit) {
+    return extractRulings(limit || 20).map(function (r) {
+      return { q: 'إيه الحكم في: ' + r.ruling.slice(0, 90), answer: r.ruling, source: r.source || 'بلا مصدر' };
+    });
+  }
+
+  function questionInBody(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var b = state.items[i].body || '';
+      if (b.indexOf('؟') >= 0 && state.items[i].title.indexOf('؟') < 0) {
+        out.push({ id: state.items[i].id, title: state.items[i].title, q: b.slice(b.indexOf('؟') - 60, b.indexOf('؟') + 1) });
+      }
+    }
+    return out.slice(0, limit || 40);
+  }
+
+  function ruleCards(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var sents = splitSentences(state.items[i].body);
+      for (var j = 0; j < sents.length; j++) {
+        if (/(إذا|لو|من|كل من)\s/.test(sents[j]) && /(فهو|فهي|فمن|فقد|فـ|فإن|فعليه|فلا)/.test(sents[j])) {
+          out.push({ id: state.items[i].id, rule: sents[j].slice(0, 160), source: state.items[i].source });
+          break;
+        }
+      }
+    }
+    return out.slice(0, limit || 30);
+  }
+
+  function conditionalRuleCard() {
+    var cards = ruleCards(1);
+    if (!cards.length) return null;
+    return { q: 'كمّل القاعدة: ' + cards[0].rule.split(/(فهو|فهي|فمن|فقد|فـ|فإن|فعليه|فلا)/)[0] + '…', answer: cards[0].rule, source: cards[0].source };
+  }
+
+  function whoDidIt(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length && out.length < (limit || 15); i++) {
+      var r = state.items[i];
+      var tags = r.tags || [];
+      if (!tags.length) continue;
+      var m = (r.body || '').match(/(فعل|قال|بنى|قتل|خرج|هاجر|دعا)/);
+      if (m) out.push({ q: 'مين ' + m[1] + '؟', answer: tags[0], source: r.source, id: r.id });
+    }
+    return out;
+  }
+
+  function whoSaid(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length && out.length < (limit || 15); i++) {
+      var r = state.items[i];
+      var m = (r.body || '').match(/(قال|قالت)\s+(.{3,30}?):/);
+      if (m) out.push({ q: 'مين اللي ' + m[1] + ' «' + m[2] + '»؟', answer: r.title, source: r.source, id: r.id });
+    }
+    return out;
+  }
+
+  function questionFromTitle(id) {
+    var rec = state.items[state.byId[id]];
+    if (!rec) return null;
+    return { q: 'إيه اللي تعرفه عن «' + rec.title + '»؟', answer: rec.body.slice(0, 160), source: rec.source };
+  }
+
+  function questionFromBody(id) {
+    var rec = state.items[state.byId[id]];
+    if (!rec) return null;
+    var words = pickWords(rec, 5);
+    if (!words.length) return null;
+    var w = words[0];
+    return { q: 'في «' + rec.title + '»: مين أو إيه اللي ' + w + '؟', answer: rec.body.slice(0, 160), source: rec.source };
+  }
+
+  function questionFromTwo(a, b) {
+    var A = state.items[state.byId[a]], B = state.items[state.byId[b]];
+    if (!A || !B) return null;
+    var cmp = compare(A.id, B.id);
+    return {
+      q: 'إيه الفرق بين «' + A.title + '» و«' + B.title + '»؟',
+      answer: 'اللي في الأول بس: ' + cmp.onlyA.slice(0, 6).join('، ') + ' · اللي في التاني بس: ' + cmp.onlyB.slice(0, 6).join('، '),
+      source: A.source + ' / ' + B.source
+    };
+  }
+
+  function threeLevelQuestion(id) {
+    var easy = makeQuestion(id, 'tf');
+    var mid = makeQuestion(id, 'mcq');
+    var hard = makeQuestion(id, 'fill');
+    return { easy: easy, medium: mid, hard: hard };
+  }
+
+  function guessCard() {
+    var pool = [];
+    for (var i = 0; i < state.items.length && i < 800; i++) if (state.items[i].body && state.items[i].body.length > 50) pool.push(state.items[i]);
+    if (!pool.length) return null;
+    var r = pool[Math.floor(Math.random() * pool.length)];
+    return { clue: autoTags(r, 3).join(' · '), answer: r.title, source: r.source, id: r.id };
+  }
+
+  function learningChain(id, n) {
+    var chain = [id], cur = id;
+    for (var i = 0; i < (n || 3) - 1; i++) {
+      var rel = related(cur, 3).filter(function (x) { return chain.indexOf(x.id) < 0; });
+      if (!rel.length) break;
+      cur = rel[0].id;
+      chain.push(cur);
+    }
+    return chain.map(function (x) {
+      var r = state.items[state.byId[x]];
+      return { id: x, title: r ? r.title : '', section: r ? r.section : '' };
+    });
+  }
+
+  function storyFromCards(startId, n) {
+    var chain = learningChain(startId, n || 4);
+    return {
+      title: 'قصة من ' + chain.length + ' كروت',
+      cards: chain,
+      text: chain.map(function (c, i) { return (i + 1) + ') ' + c.title; }).join(' ثم ')
+    };
+  }
+
+  /* ================================================= 57. تغطية وإحصاء */
+  function hardCoverage() {
+    var hard = 0, withSrc = 0, long = 0;
+    for (var i = 0; i < state.items.length; i++) {
+      var d = difficulty(state.items[i]);
+      if (!d || d.level < 4) continue;
+      hard++;
+      if (state.items[i].source) withSrc++;
+      if ((state.items[i].body || '').length > 150) long++;
+    }
+    return { hardItems: hard, withSource: withSrc, wellExplained: long, percentExplained: hard ? Math.round(100 * long / hard) : 0 };
+  }
+
+  function questionRatio() {
+    var withQ = 0;
+    for (var i = 0; i < state.items.length; i++) {
+      var t = state.items[i].title || '';
+      if (/[؟]/.test(t) || /^(مين|ما|إيه|ايه|متى|أين|فين|كيف|ازاي|لماذا|ليه|كم|كام|هل)\s/.test(t)) withQ++;
+    }
+    return { withQuestion: withQ, total: state.items.length, percent: state.items.length ? Math.round(1000 * withQ / state.items.length) / 10 : 0 };
+  }
+
+  function explanationCopied(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var r = state.items[i];
+      if (!r.title) continue;
+      var b = normalize(r.body);
+      if (b.indexOf(normalize(r.title)) === 0 && b.length < normalize(r.title).length + 15) {
+        out.push({ id: r.id, title: r.title, note: 'الشرح = العنوان تقريبًا' });
+      }
+    }
+    return out.slice(0, limit || 40);
+  }
+
+  function sectionSpreadSafe(section) { return sectionSpread(section); }
+
+  function smallSectionsMerge(limit) {
+    var out = [];
+    for (var s in state.entities) {
+      var n = state.entities[s].length;
+      if (n <= 2) out.push({ section: s, items: n });
+    }
+    out.sort(function (a, b) { return a.items - b.items; });
+    return out.slice(0, limit || 30);
+  }
+
+  function mergeSavings() {
+    var cands = mergeCandidates(60);
+    var saved = 0;
+    for (var i = 0; i < cands.length; i++) saved += Math.min(cands[i].lens[0], cands[i].lens[1]);
+    return { pairs: cands.length, savedChars: saved, savedKB: Math.round(saved / 1024) };
+  }
+
+  function unitVariants(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var b = state.items[i].body || '';
+      if (/(كيلو|كجم|كم|سم|متر|لتر|جرام)/.test(b)) out.push({ id: state.items[i].id, title: state.items[i].title });
+    }
+    return out.slice(0, limit || 30);
+  }
+
+  function needsImage(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var b = state.items[i].body || '';
+      if (/(كما في الصورة|انظر الشكل|الصورة توضح|الشكل التالي)/.test(b)) out.push({ id: state.items[i].id, title: state.items[i].title });
+    }
+    return out.slice(0, limit || 30);
+  }
+
+  /* ================================================= 58. استخدام المتعلم */
+  function usedFeatures(store) {
+    var log = [];
+    if (store) { try { log = JSON.parse(store.getItem('noor_ai_tools') || '[]'); } catch (e) {} }
+    var counts = {};
+    for (var i = 0; i < log.length; i++) counts[log[i]] = (counts[log[i]] || 0) + 1;
+    var out = [];
+    for (var k in counts) out.push({ tool: k, uses: counts[k] });
+    out.sort(function (a, b) { return b.uses - a.uses; });
+    return out;
+  }
+
+  function repeatedInSessions(store) {
+    var db = {};
+    if (store) { try { db = JSON.parse(store.getItem(MISTAKES_KEY) || '{}'); } catch (e) {} }
+    var out = [];
+    for (var id in db) {
+      var total = db[id].ok + db[id].no;
+      if (total >= 3) out.push({ id: id, attempts: total, wrong: db[id].no });
+    }
+    out.sort(function (a, b) { return b.attempts - a.attempts; });
+    return out.slice(0, 30);
+  }
+
+  function timeToFirstCorrect(store) {
+    var db = {};
+    if (store) { try { db = JSON.parse(store.getItem(MISTAKES_KEY) || '{}'); } catch (e) {} }
+    var first = null, firstWrong = null;
+    for (var id in db) {
+      if (db[id].ok > 0 && (first === null || db[id].last < first)) first = db[id].last;
+      if (db[id].no > 0 && (firstWrong === null || db[id].last < firstWrong)) firstWrong = db[id].last;
+    }
+    if (first === null) return { found: false };
+    return { found: true, firstCorrectAt: first, firstWrongAt: firstWrong, minutesAfterFirstWrong: (firstWrong && first > firstWrong) ? Math.round((first - firstWrong) / 60000) : null };
+  }
+
+  function fastForgetting(store) {
+    var srsData = {};
+    if (store) { try { srsData = JSON.parse(store.getItem('noor_ai_srs') || '{}'); } catch (e) {} }
+    var out = [];
+    for (var id in srsData) {
+      if ((srsData[id].ease || 2.5) < 2.0) out.push({ id: id, ease: srsData[id].ease, interval: srsData[id].interval });
+    }
+    out.sort(function (a, b) { return a.ease - b.ease; });
+    return out.slice(0, 30);
+  }
+
+  function guessingIndex(store) {
+    var db = {};
+    if (store) { try { db = JSON.parse(store.getItem(MISTAKES_KEY) || '{}'); } catch (e) {} }
+    var quick = 0, total = 0;
+    var times = [];
+    for (var id in db) {
+      if (!db[id].last) continue;
+      times.push(db[id].last);
+      total += db[id].ok + db[id].no;
+    }
+    times.sort(function (a, b) { return a - b; });
+    for (var i = 1; i < times.length; i++) if (times[i] - times[i - 1] < 3000) quick++;
+    return { quickAnswers: quick, answers: total, ratio: times.length > 1 ? Math.round(100 * quick / (times.length - 1)) / 100 : 0, note: 'إجابات أقل من ٣ ثواني = تخمين محتمل' };
+  }
+
+  function nearMastery(store) {
+    var ms = memoryStrength(store);
+    return ms.filter(function (x) { return x.strength >= 75; }).slice(0, 15);
+  }
+
+  function timeDistribution(store) {
+    var db = {};
+    if (store) { try { db = JSON.parse(store.getItem(MISTAKES_KEY) || '{}'); } catch (e) {} }
+    var bySec = {}, lastBy = {};
+    for (var id in db) {
+      var rec = state.items[state.byId[id]];
+      if (!rec || !db[id].last) continue;
+      var s = rec.section || 'بلا قسم';
+      if (!bySec[s]) { bySec[s] = 0; lastBy[s] = 0; }
+      bySec[s] += db[id].ok + db[id].no;
+      if (db[id].last > lastBy[s]) lastBy[s] = db[id].last;
+    }
+    var out = [];
+    for (var k in bySec) out.push({ section: k, answers: bySec[k], lastAt: lastBy[k] });
+    out.sort(function (a, b) { return b.answers - a.answers; });
+    return out.slice(0, 15);
+  }
+
+  function progressMap(store) {
+    var asked = askedRatio(store);
+    var ms = memoryStrength(store);
+    var due = 0;
+    if (store) {
+      try {
+        var srsData = JSON.parse(store.getItem('noor_ai_srs') || '{}');
+        var today = Math.floor(Date.now() / 86400000);
+        for (var id in srsData) if ((srsData[id].due || 0) <= today) due++;
+      } catch (e) {}
+    }
+    return { items: state.items.length, asked: asked.asked, askedPercent: asked.percent, tracked: ms.reduce(function (a, b) { return a + b.cards; }, 0), dueToday: due };
+  }
+
+  function planAdherence(store) {
+    var hist = [];
+    if (store) { try { hist = JSON.parse(store.getItem('noor_ai_hist') || '[]'); } catch (e) {} }
+    var days = {}, out = [];
+    for (var i = 0; i < hist.length; i++) {
+      var d = new Date(hist[i].t); d.setHours(0, 0, 0, 0);
+      days[d.getTime()] = (days[d.getTime()] || 0) + 1;
+    }
+    var keys = Object.keys(days).sort();
+    var streak = 0;
+    for (var k = keys.length - 1; k >= 0; k--) {
+      if (days[keys[k]] > 0) streak++; else break;
+    }
+    return { activeDays: keys.length, streak: streak, lastDays: keys.slice(-7).map(function (x) { return { day: new Date(+x).toISOString().slice(0, 10), questions: days[x] }; }) };
+  }
+
+  function predictNextQuery(store) {
+    var hist = [];
+    if (store) { try { hist = JSON.parse(store.getItem('noor_ai_hist') || '[]'); } catch (e) {} }
+    if (hist.length < 2) return { suggestions: [], note: 'محتاج أسئلة أكتر' };
+    var last = hist[hist.length - 1].q;
+    var r = search(last, { limit: 1 });
+    var sugg = r.results.length ? suggestQuestions(understand(r.results[0].title)) : [];
+    return { suggestions: sugg.slice(0, 4), basedOn: last };
+  }
+
+  /* ================================================= 59. مواضيع وأقسام */
+  function sectionOfWeek() {
+    var week = Math.floor(Date.now() / (7 * 86400000));
+    var secs = Object.keys(state.entities).sort();
+    if (!secs.length) return null;
+    var s = secs[hash32('s' + week) % secs.length];
+    return { section: s, items: state.entities[s].length };
+  }
+
+  function wordOfDay() {
+    var day = Math.floor(Date.now() / 86400000);
+    var words = Object.keys(state.vocab).filter(function (w) { return w.length >= 5; });
+    if (!words.length) return null;
+    var w = words[hash32('w' + day) % words.length];
+    var r = search(w, { limit: 1 });
+    return { word: w, meaning: r.results.length ? r.results[0].quote : 'مفيش شرح', source: r.results.length ? r.results[0].source : '' };
+  }
+
+  function rootNetwork(term) {
+    var rk = rootKey(stem(normalize(term)));
+    var ids = state.roots[rk] || [];
+    return {
+      root: rk,
+      forms: ids.slice(0, 15).map(function (id) { return { term: state.terms[id], df: state.dfArr[id] }; }),
+      count: ids.length
+    };
+  }
+
+  function ambiguousNames(limit) {
+    var byNorm = {};
+    for (var w in state.vocab) {
+      var k = rootKey(w);
+      if (!byNorm[k]) byNorm[k] = [];
+      byNorm[k].push(w);
+    }
+    var out = [];
+    for (var kk in byNorm) {
+      if (byNorm[kk].length > 4) out.push({ root: kk, forms: byNorm[kk].slice(0, 8), count: byNorm[kk].length });
+    }
+    out.sort(function (a, b) { return b.count - a.count; });
+    return out.slice(0, limit || 20);
+  }
+
+  function wrongSection(limit) {
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var r = state.items[i];
+      if (!r.section || !r.body || r.body.length < 60) continue;
+      var cls = classify(r.title + ' ' + r.body);
+      if (cls.length && cls[0].section !== r.section && cls[0].p > 0.75) {
+        out.push({ id: r.id, title: r.title, current: r.section, suggested: cls[0].section, confidence: cls[0].p });
+      }
+    }
+    return out.slice(0, limit || 30);
+  }
+
+  function splitLessons(section, n) {
+    var items = [];
+    for (var i = 0; i < state.items.length; i++) if (normalize(state.items[i].section) === normalize(section)) items.push(state.items[i]);
+    if (!items.length) return [];
+    var parts = Math.max(1, n || 4);
+    var per = Math.ceil(items.length / parts);
+    var out = [];
+    for (var p = 0; p < parts; p++) {
+      var chunk = items.slice(p * per, (p + 1) * per);
+      if (!chunk.length) break;
+      out.push({ lesson: p + 1, items: chunk.length, first: chunk[0].title, last: chunk[chunk.length - 1].title });
+    }
+    return out;
+  }
+
+  function orderSection(section) {
+    var items = [];
+    for (var i = 0; i < state.items.length; i++) if (normalize(state.items[i].section) === normalize(section)) items.push(state.items[i]);
+    return items.map(function (r) {
+      var d = difficulty(r);
+      return { id: r.id, title: r.title, level: d ? d.level : 3 };
+    }).sort(function (a, b) { return a.level - b.level; });
+  }
+
+  function startHere() {
+    var path = learningPath('', 3);
+    return { steps: path, note: 'ابدأ من هنا — أقصر وأسهل ٣ عناصر' };
+  }
+
+  function moodSuggest(mood) {
+    var MAP = {
+      'زعلان': ['الصبر', 'الفرج', 'اليسر'], 'خايف': ['التوكل', 'الأمن', 'الحفظ'],
+      'مهموم': ['الدعاء', 'الهم', 'الذكر'], 'محتاج رزق': ['الرزق', 'الزكاة', 'البركة'],
+      'مريض': ['الشفاء', 'الصبر', 'الدعاء'], 'فرحان': ['الشكر', 'الحمد', 'النعم']
+    };
+    var keys = Object.keys(MAP);
+    var pick = null;
+    for (var i = 0; i < keys.length; i++) if (mood && mood.indexOf(keys[i]) >= 0) { pick = keys[i]; break; }
+    if (!pick) return { mood: mood || '', topics: [], note: 'مش فاهم الحالة — جرّب: ' + keys.join('، ') };
+    var out = [];
+    for (var j = 0; j < MAP[pick].length; j++) {
+      var r = search(MAP[pick][j], { limit: 1 });
+      if (r.results.length) out.push({ topic: MAP[pick][j], id: r.results[0].id, title: r.results[0].title });
+    }
+    return { mood: pick, topics: out, note: 'اقتراح محتوى موجود بس — مش فتوى ولا علاج' };
+  }
+
+  function wirdCalculator(pages, days) {
+    var p = pages || 2, d = days || 30;
+    var perDay = p / d;
+    return { pages: p, days: d, perDay: Math.round(perDay * 100) / 100, perDayMinutes: Math.round(perDay * 1.5 * 10) / 10 };
+  }
+
+  function textFingerprint(id) {
+    var rec = state.items[state.byId[id]];
+    if (!rec) return null;
+    var toks = tokens(rec.body);
+    var sh = [];
+    for (var i = 0; i + 5 <= toks.length; i++) sh.push(hash32(toks.slice(i, i + 5).join(' ')));
+    sh.sort(function (a, b) { return a - b; });
+    return { id: id, shingles: sh.length, fingerprint: sh.slice(0, 8).map(function (x) { return x.toString(16); }).join('-') };
+  }
+
+  function cardOwner(id) {
+    var rec = state.items[state.byId[id]];
+    if (!rec) return null;
+    return { id: id, section: rec.section, type: rec.type, tags: rec.tags, source: rec.source };
+  }
+
+  function rateCard(id) {
+    var rec = state.items[state.byId[id]];
+    if (!rec) return null;
+    var score = 0, notes = [];
+    if (rec.source) { score += 30; } else notes.push('بلا مصدر');
+    if ((rec.body || '').length > 100) { score += 25; } else notes.push('شرح قصير');
+    if (splitSentences(rec.body).length >= 2) { score += 20; } else notes.push('جملة واحدة');
+    if (rec.section) { score += 15; } else notes.push('بلا قسم');
+    if ((rec.tags || []).length) { score += 10; } else notes.push('بلا وسوم');
+    return { id: id, title: rec.title, score: score, notes: notes };
+  }
+
+  function hardWords(id, limit) {
+    var rec = state.items[state.byId[id]];
+    if (!rec) return [];
+    var out = [];
+    var toks = tokens(rec.body);
+    for (var i = 0; i < toks.length; i++) {
+      var w = toks[i];
+      if (w.length < 5) continue;
+      var df = dfOf(stem(w));
+      if (df <= 1) out.push({ word: w, df: df });
+    }
+    return out.slice(0, limit || 10);
+  }
+
+  function classifyQuestion(text) {
+    var cls = classify(text);
+    var u = understand(text);
+    return { question: text, qtype: u.qtype, dialect: u.dialect, sections: cls };
+  }
+
+  function narratorTree(limit) {
+    var RE = /(عن|حدثنا|حدثني|أخبرنا)\s+([\u0621-\u064A\s]{3,25})/g;
+    var edges = {};
+    for (var i = 0; i < state.items.length; i++) {
+      var b = state.items[i].body || '';
+      var m, count = 0;
+      while ((m = RE.exec(b)) && count++ < 5) {
+        var name = m[2].trim().split(/\s+/).slice(0, 2).join(' ');
+        if (name.length < 4) continue;
+        if (!edges[name]) edges[name] = 0;
+        edges[name]++;
+      }
+    }
+    var out = [];
+    for (var k in edges) out.push({ narrator: k, links: edges[k] });
+    out.sort(function (a, b) { return b.links - a.links; });
+    return out.slice(0, limit || 30);
+  }
+
+  function peopleRelations(limit) {
+    var pairs = {};
+    for (var i = 0; i < state.items.length; i++) {
+      var tags = state.items[i].tags || [];
+      for (var a = 0; a < tags.length; a++) {
+        for (var b = a + 1; b < tags.length; b++) {
+          var k = [tags[a], tags[b]].sort().join(' + ');
+          pairs[k] = (pairs[k] || 0) + 1;
+        }
+      }
+    }
+    var out = [];
+    for (var p in pairs) out.push({ relation: p, items: pairs[p] });
+    out.sort(function (x, y) { return y.items - x.items; });
+    return out.slice(0, limit || 30);
+  }
+
+  function sectionCompareQuiz(a, b) {
+    var A = sectionStats(a), B = sectionStats(b);
+    if (!A.items || !B.items) return null;
+    return {
+      q: 'أنهي قسم فيه عناصر أكتر: «' + a + '» ولا «' + b + '»؟',
+      answer: A.items >= B.items ? a : b,
+      detail: a + ': ' + A.items + ' · ' + b + ': ' + B.items
+    };
+  }
+
   /* ============================================ 44. حفظ الفهرس واسترجاعه */
   function serializeIndex() {
     if (!state.built) return null;
@@ -3322,6 +3858,8 @@
       for (var tg = 0; tg < (rec.tags || []).length; tg++) if (rec.tags[tg]) state.tagNames[rec.tags[tg]] = 1;
     }
     state.built = true;
+    state.dirty = false;
+    state.lastBuild = { docs: state.items.length, ms: 0, fromStore: true };
     tfCache = {};
     return true;
   }
@@ -3415,6 +3953,431 @@
   }
 
 
+
+  /* ============================================ 47. تخزين الفهرس في IndexedDB */
+  // الفهرسة بتتعمل مرة واحدة على الجهاز، وبعد كده بتفتح في ثانية.
+  function idbOpen(name, cb) {
+    var fired = false;
+    function once(v) { if (fired) return; fired = true; cb(v); }
+    if (typeof indexedDB === 'undefined') { once(null); return; }
+    // على file:// أو في متصفح بيقفل IndexedDB ممكن الطلب ما يردش خالص — بنستنى ثانية ونكمّل.
+    var timer = (typeof setTimeout === 'function') ? setTimeout(function () { once(null); }, 1500) : null;
+    try {
+      var req = indexedDB.open(name || 'noor_ai', 1);
+      req.onupgradeneeded = function (e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains('index')) db.createObjectStore('index');
+      };
+      req.onsuccess = function (e) { if (timer) clearTimeout(timer); once(e.target.result); };
+      req.onerror = function () { if (timer) clearTimeout(timer); once(null); };
+      req.onblocked = function () { if (timer) clearTimeout(timer); once(null); };
+    } catch (err) { if (timer) clearTimeout(timer); once(null); }
+  }
+
+  function saveIndexToIDB(cb, name) {
+    var blob = serializeIndex();
+    if (!blob) { if (cb) cb({ ok: false, reason: 'الفهرس مش جاهز' }); return; }
+    idbOpen(name, function (db) {
+      if (!db) { if (cb) cb({ ok: false, reason: 'IndexedDB مش متاح' }); return; }
+      try {
+        var tx = db.transaction('index', 'readwrite');
+        tx.objectStore('index').put(blob, 'v1');
+        tx.oncomplete = function () { if (cb) cb({ ok: true, docs: blob.docs }); };
+        tx.onerror = function () { if (cb) cb({ ok: false, reason: 'فشل الحفظ' }); };
+      } catch (e) { if (cb) cb({ ok: false, reason: 'فشل الحفظ' }); }
+    });
+  }
+
+  function loadIndexFromIDB(cb, name) {
+    idbOpen(name, function (db) {
+      if (!db) { if (cb) cb({ ok: false, reason: 'IndexedDB مش متاح' }); return; }
+      try {
+        var tx = db.transaction('index', 'readonly');
+        var req = tx.objectStore('index').get('v1');
+        req.onsuccess = function () {
+          var blob = req.result;
+          if (!blob) { if (cb) cb({ ok: false, reason: 'مفيش فهرس محفوظ' }); return; }
+          var ok = false;
+          try { ok = loadIndex(blob); } catch (e) { ok = false; }
+          if (cb) cb({ ok: ok, docs: blob.docs });
+        };
+        req.onerror = function () { if (cb) cb({ ok: false, reason: 'فشل القراءة' }); };
+      } catch (e) { if (cb) cb({ ok: false, reason: 'فشل القراءة' }); }
+    });
+  }
+
+
+  /* ============================================ 48. حزمة ميزات المحتوى والاستخدام */
+  var USAGE_KEY = 'noor_ai_usage', TIME_KEY = 'noor_ai_time', CLICK_KEY = 'noor_ai_clicks',
+      VISIT_KEY = 'noor_ai_visit', READ_KEY = 'noor_ai_lastread';
+
+  function store() { return (typeof localStorage !== 'undefined') ? localStorage : null; }
+  function jget(k, d) { var s = store(); if (!s) return d; try { return JSON.parse(s.getItem(k) || JSON.stringify(d)); } catch (e) { return d; } }
+  function jset(k, v) { var s = store(); if (!s) return false; try { s.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  /* ---- 141: تبسيط الواجهة بأرقام (أكتر إجراء بتعمله / إجراء نادر) ---- */
+  function recordUsage(action) {
+    if (!action) return 0;
+    var u = jget(USAGE_KEY, {});
+    u[action] = (u[action] || 0) + 1;
+    u.__last = Date.now();
+    jset(USAGE_KEY, u);
+    return u[action];
+  }
+  function usageReport(n) {
+    var u = jget(USAGE_KEY, {}), arr = [], k;
+    for (k in u) if (k !== '__last' && u.hasOwnProperty(k)) arr.push({ action: k, count: u[k] });
+    arr.sort(function (a, b) { return b.count - a.count; });
+    var top = arr.slice(0, n || 5);
+    var rare = arr.length > 3 ? arr.slice(-3) : [];
+    return { top: top, rare: rare, distinct: arr.length, last: u.__last || 0 };
+  }
+
+  /* ---- 207: أي قسم بياخد أكتر وقت ---- */
+  function recordTime(section, ms) {
+    if (!section) return null;
+    var t = jget(TIME_KEY, {});
+    var r = t[section] || { ms: 0, n: 0 };
+    r.ms += (ms || 0); r.n++;
+    t[section] = r;
+    jset(TIME_KEY, t);
+    return r;
+  }
+  function slowestSections(n) {
+    var t = jget(TIME_KEY, {}), a = [], k;
+    for (k in t) if (t.hasOwnProperty(k)) a.push({ section: k, avg: Math.round(t[k].ms / Math.max(1, t[k].n)), n: t[k].n });
+    a.sort(function (x, y) { return y.avg - x.avg; });
+    return a.slice(0, n || 8);
+  }
+
+  /* ---- 250: التعلّم من النقرات ---- */
+  function recordClick(q, itemId) {
+    var key = normalize(q || '');
+    if (!key || !itemId) return false;
+    var c = jget(CLICK_KEY, {});
+    var arr = c[key] || [];
+    if (arr[0] !== itemId) arr.unshift(itemId);
+    c[key] = arr.slice(0, 20);
+    var keys = Object.keys(c);
+    if (keys.length > 500) delete c[keys[0]];
+    return jset(CLICK_KEY, c);
+  }
+  function clickBoost(q, itemId) {
+    var c = jget(CLICK_KEY, {});
+    var arr = c[normalize(q || '')] || [];
+    var i = arr.indexOf(itemId);
+    return i < 0 ? 0 : Math.max(0, 3 - i * 0.5);
+  }
+  function searchPersonalized(q, opts) {
+    var r = search(q, opts);
+    var res = r.results || [];
+    for (var i = 0; i < res.length; i++) {
+      var b = clickBoost(q, res[i].id);
+      if (b) {
+        res[i].boost = (res[i].boost || 0) + b;
+        res[i].score = (res[i].score || 0) * (1 + b);   // النقرة إشارة قوية مش نudge صغير
+        res[i].why = (res[i].why || '') + (res[i].why ? ' · ' : '') + 'اخترته قبل كده';
+      }
+    }
+    res.sort(function (a, b2) { return (b2.score || 0) - (a.score || 0); });
+    return { query: q, results: res, tookMs: r.tookMs, found: !!res.length, personalized: true };
+  }
+
+  /* ---- 133: محتوى ما بعد الانقطاع ---- */
+  function lastVisit() { return jget(VISIT_KEY, { t: 0, prev: 0 }); }
+  function touchVisit() {
+    var v = lastVisit();
+    jset(VISIT_KEY, { t: Date.now(), prev: v.t });
+    return v;
+  }
+  function afterBreak(now) {
+    now = now || Date.now();
+    var v = lastVisit();
+    var days = v.t ? Math.floor((now - v.t) / 86400000) : 0;
+    if (!v.t) return { needed: false, days: 0, reason: 'أول مرة' };
+    if (days < 2) return { needed: false, days: days, reason: 'لسه قريب' };
+    var cards = [];
+    try { cards = dailyCards(3, store()); } catch (e) { cards = []; }
+    var qs = [];
+    try { qs = quickSession(120).questions || []; } catch (e2) { qs = []; }
+    return { needed: true, days: days, cards: cards, questions: qs.slice(0, 3), reason: 'غبت ' + days + ' يوم' };
+  }
+
+  /* ---- 536 / 565: من اللي قريته للتو ---- */
+  function recordRead(itemId) {
+    if (!itemId) return false;
+    var a = jget(READ_KEY, []);
+    a = a.filter(function (x) { return x !== itemId; });
+    a.unshift(itemId);
+    return jset(READ_KEY, a.slice(0, 30));
+  }
+  function lastRead(n) {
+    var a = jget(READ_KEY, []), out = [];
+    for (var i = 0; i < a.length && out.length < (n || 5); i++) {
+      var rec = state.items[state.byId[a[i]]];
+      if (rec) out.push({ id: rec.id, title: rec.title, section: rec.section });
+    }
+    return out;
+  }
+  function quizFromRecent(n) {
+    var a = jget(READ_KEY, []), qs = [];
+    for (var i = 0; i < a.length && qs.length < (n || 3); i++) {
+      var q = null;
+      try { q = makeQuestion(a[i], 'mcq'); } catch (e) { q = null; }
+      if (q) qs.push(q);
+    }
+    if (!qs.length) { // لو مفيش قراية مسجلة، نجيب من أول المحتوى
+      for (var k = 0; k < state.items.length && qs.length < (n || 3); k++) {
+        var qq = null;
+        try { qq = makeQuestion(state.items[k].id, 'mcq'); } catch (e2) { qq = null; }
+        if (qq) qs.push(qq);
+      }
+    }
+    return qs;
+  }
+
+  /* ---- 139: ملخص مقارن بين قسمين ---- */
+  function sectionProfile(name) {
+    var items = [], i;
+    for (i = 0; i < state.items.length; i++) {
+      if (state.items[i].section === name) items.push(state.items[i]);
+    }
+    var chars = 0, tags = {}, srcs = {};
+    for (i = 0; i < items.length; i++) {
+      chars += (items[i].body || '').length;
+      for (var t = 0; t < (items[i].tags || []).length; t++) tags[items[i].tags[t]] = 1;
+      if (items[i].source) srcs[items[i].source] = 1;
+    }
+    return { section: name, cards: items.length, avgLen: items.length ? Math.round(chars / items.length) : 0,
+             tags: Object.keys(tags).length, sources: Object.keys(srcs).length };
+  }
+  function sectionCompare(a, b) {
+    var A = sectionProfile(a), B = sectionProfile(b);
+    var notes = [];
+    if (A.cards > B.cards * 2 && B.cards) notes.push('«' + a + '» فيه كروت أكتر بكتير');
+    if (A.avgLen > B.avgLen * 1.5 && B.avgLen) notes.push('شرح «' + a + '» أطول');
+    if (!B.cards) notes.push('«' + b + '» مش موجود في المحتوى');
+    return { a: A, b: B, notes: notes };
+  }
+
+  /* ---- 173: تكرار الشرح بين الأقسام ---- */
+  function sharedExplanations(n) {
+    var map = {}, i;
+    for (i = 0; i < state.items.length; i++) {
+      var body = normalize(state.items[i].body || '').slice(0, 120);
+      if (body.length < 40) continue;
+      if (!map[body]) map[body] = { text: body, sections: {}, titles: [] };
+      map[body].sections[state.items[i].section || ''] = 1;
+      if (map[body].titles.length < 3) map[body].titles.push(state.items[i].title);
+    }
+    var out = [];
+    for (var k in map) {
+      if (!map.hasOwnProperty(k)) continue;
+      var secs = Object.keys(map[k].sections);
+      if (secs.length >= 2) out.push({ text: map[k].text, sections: secs, count: secs.length, titles: map[k].titles });
+    }
+    out.sort(function (a, b) { return b.count - a.count; });
+    return out.slice(0, n || 10);
+  }
+
+  /* ---- 333: تشابه الأسماء / 369: أقسام متشابهة ---- */
+  function similarNames(n) {
+    var names = [], seen = {}, i;
+    for (i = 0; i < state.items.length; i++) {
+      var t = (state.items[i].title || '').trim();
+      if (t.length < 5 || seen[t]) continue;
+      seen[t] = 1; names.push(t);
+      if (names.length > 1200) break;
+    }
+    var out = [];
+    for (i = 0; i < names.length; i++) {
+      for (var j = i + 1; j < names.length; j++) {
+        if (Math.abs(names[i].length - names[j].length) > 2) continue;
+        if (names[i].slice(0, 4) !== names[j].slice(0, 4)) continue;
+        var d = levenshtein(names[i], names[j]);
+        if (d > 0 && d <= 2) out.push({ a: names[i], b: names[j], distance: d });
+        if (out.length >= (n || 10)) return out;
+      }
+    }
+    return out;
+  }
+  function similarSections(n) {
+    var secs = {}, i;
+    for (i = 0; i < state.items.length; i++) {
+      var s = state.items[i].section || '';
+      if (!s) continue;
+      if (!secs[s]) secs[s] = {};
+      var toks = tokens(s);
+      for (var t = 0; t < toks.length; t++) secs[s][rootKey(toks[t])] = 1;
+    }
+    var keys = Object.keys(secs), out = [];
+    for (i = 0; i < keys.length; i++) {
+      for (var j = i + 1; j < keys.length; j++) {
+        var a = secs[keys[i]], b = secs[keys[j]], inter = 0, uni = 0, k;
+        for (k in a) if (a.hasOwnProperty(k)) { uni++; if (b[k]) inter++; }
+        for (k in b) if (b.hasOwnProperty(k) && !a[k]) uni++;
+        if (uni && inter / uni >= 0.75) out.push({ a: keys[i], b: keys[j], overlap: Math.round(inter * 100 / uni) });
+      }
+      if (out.length >= (n || 10)) break;
+    }
+    return out.slice(0, n || 10);
+  }
+
+  /* ---- 107: خطأ شائع وتصحيحه ---- */
+  var MISTAKE_HINTS = ['خطأ شائع', 'يشيع', 'يشاع', 'غلط مشهور', 'الصحيح', 'الراجح', 'خلاف', 'منقول', 'لا يصح', 'ضعيف'];
+  function commonMistakes(n) {
+    var out = [], i, j;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var body = state.items[i].body || '';
+      for (j = 0; j < MISTAKE_HINTS.length; j++) {
+        if (body.indexOf(MISTAKE_HINTS[j]) >= 0) {
+          out.push({ title: state.items[i].title, section: state.items[i].section,
+                     source: state.items[i].source, body: body.slice(0, 300), hint: MISTAKE_HINTS[j] });
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  /* ---- 195 / 168: تحدي أسبوعي وسؤال الأسبوع ---- */
+  function isoWeek(d) {
+    d = d || new Date();
+    var t = new Date(d.getTime());
+    t.setHours(0, 0, 0, 0);
+    t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+    var week1 = new Date(t.getFullYear(), 0, 4);
+    return 1 + Math.round(((t - week1) / 86400000 - 3 + ((week1.getDay() + 6) % 7)) / 7) + '-' + t.getFullYear();
+  }
+  function seededPick(arr, seed, count) {
+    var out = [], pool = arr.slice();
+    var h = 0, i;
+    for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) % 100000;
+    for (i = 0; i < count && pool.length; i++) {
+      h = (h * 1103515245 + 12345) % 2147483647;
+      out.push(pool.splice(Math.abs(h) % pool.length, 1)[0]);
+    }
+    return out;
+  }
+  function weeklyChallenge(now) {
+    var week = isoWeek(now);
+    var pool = [], i;
+    for (i = 0; i < state.items.length; i++) {
+      if ((state.items[i].body || '').length > 80) pool.push(state.items[i]);
+      if (pool.length >= 800) break;
+    }
+    var picked = seededPick(pool, week, 7);
+    var qs = [];
+    for (i = 0; i < picked.length; i++) {
+      var q = null;
+      try { q = makeQuestion(picked[i].id, 'mcq'); } catch (e) { q = null; }
+      if (q) qs.push(q);
+    }
+    return { week: week, days: qs.length, questions: qs };
+  }
+  function questionOfWeek(now) {
+    var weak = [];
+    try { weak = weakSpots(store(), 5); } catch (e) { weak = []; }
+    var target = weak.length ? weak[0].section : '';
+    var pool = [], i;
+    for (i = 0; i < state.items.length; i++) {
+      if (target && state.items[i].section !== target) continue;
+      if ((state.items[i].body || '').length > 60) pool.push(state.items[i]);
+      if (pool.length >= 300) break;
+    }
+    if (!pool.length) return null;
+    var pick = seededPick(pool, isoWeek(now) + 'q', 1)[0];
+    var q = null;
+    try { q = makeQuestion(pick.id, 'mcq'); } catch (e) { q = null; }
+    return q ? { section: target || pick.section, question: q } : null;
+  }
+
+  /* ---- 131 / 181: بطاقة تلات معلومات وملخص نبي ---- */
+  function threeFacts(section) {
+    var picks = [], i;
+    for (i = 0; i < state.items.length && picks.length < 3; i++) {
+      var r = state.items[i];
+      if (section && r.section !== section) continue;
+      if ((r.body || '').length < 30) continue;
+      picks.push({ title: r.title, body: r.body.slice(0, 160), section: r.section, source: r.source });
+    }
+    return { section: section || 'من كل الأقسام', facts: picks };
+  }
+  function prophetSummary(name) {
+    var prof = null;
+    try { prof = entityProfile(name); } catch (e) { prof = null; }
+    if (!prof) return null;
+    var items = prof.items || [];
+    var points = items.slice(0, 5).map(function (x) { return { title: x.title, body: (x.body || '').slice(0, 140), source: x.source }; });
+    return { name: name, count: items.length, points: points };
+  }
+
+  /* ---- 503: خطوات مرقمة ---- */
+  var STEP_RE = /^\s*(?:[0-9]+[\.\)\-]|[٠-٩]+[\.\)\-]|أولًا|ثانيًا|ثالثًا|رابعًا|خامسًا|أولا|ثانيا|ثالثا)[\s:]/;
+  function steps(text) {
+    var lines = String(text || '').split(/\n+/), out = [];
+    for (var i = 0; i < lines.length; i++) {
+      if (STEP_RE.test(lines[i])) out.push({ n: out.length + 1, text: lines[i].replace(STEP_RE, '').trim() });
+    }
+    return out;
+  }
+
+  /* ---- 525: عامية في النص / 344: حروف لاتيني / 353: اختصارات ---- */
+  var COLLOQUIAL = ['مش', 'دلوقتي', 'كده', 'برضو', 'يعني', 'عشان', 'اللي', 'حاجة', 'بص', 'خالص', 'شوية', 'بتاع'];
+  function colloquialIn(text) {
+    var toks = String(text || '').split(/\s+/), found = [], seen = {};
+    for (var i = 0; i < toks.length; i++) {
+      var w = toks[i].replace(/[^\u0600-\u06FF]/g, '');
+      if (w && COLLOQUIAL.indexOf(w) >= 0 && !seen[w]) { seen[w] = 1; found.push(w); }
+    }
+    return found;
+  }
+  var AR2LAT = { 'ا': 'a', 'أ': 'a', 'إ': 'e', 'آ': 'aa', 'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'g', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'z', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': 'a', 'غ': 'gh', 'ف': 'f', 'ق': 'k', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a', 'ة': 'a', 'ء': "'", 'ئ': "'", 'ؤ': "'" };
+  function toLatin(s) {
+    var out = '', t = String(s || '');
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i);
+      out += (AR2LAT[c] !== undefined ? AR2LAT[c] : c);
+    }
+    return out;
+  }
+  var ABBR = { 'ص': 'صلى الله عليه وسلم', 'صلى الله عليه وسلم': 'ص', 'رض': 'رضي الله عنه', 'رح': 'رحمه الله', 'ق': 'قول', 'هـ': 'هجري', 'م': 'ميلادي', 'ج': 'جزء', 'ص.': 'صفحة' };
+  function expandAbbr(text) {
+    return String(text || '').replace(/(?:^|\s)(ص|رض|رح|هـ|م|ج)(?=\s|$)/g, function (m, g) {
+      return m.replace(g, ABBR[g] || g);
+    });
+  }
+
+  /* ---- أسئلة جاهزة من بنك التطبيق نفسه (أدق من التوليد) ---- */
+  function nativeQuiz(n, section) {
+    var out = [], i, k;
+    var idx = [];
+    for (i = 0; i < state.items.length; i++) {
+      var m = state.items[i].raw && state.items[i].raw.mcq;
+      if (!m || !m.q || !m.a) continue;
+      if (section && state.items[i].section !== section) continue;
+      idx.push(i);
+    }
+    var start = idx.length ? Math.floor(Math.random() * idx.length) : 0;
+    for (k = 0; k < idx.length && out.length < (n || 5); k++) {
+      var rec = state.items[idx[(start + k) % idx.length]];
+      var mcq = rec.raw.mcq;
+      var opts = [mcq.a].concat(mcq.wrong || []);
+      if (opts.length < 2) continue;
+      // ترتيب عشوائي بسيط
+      for (var s = opts.length - 1; s > 0; s--) {
+        var j = Math.floor(Math.random() * (s + 1));
+        var tmp = opts[s]; opts[s] = opts[j]; opts[j] = tmp;
+      }
+      out.push({
+        kind: 'mcq', id: rec.id, q: mcq.q, answer: mcq.a, options: opts,
+        explain: (mcq.explain || mcq.meaning || '') + (rec.source ? ' — ' + rec.source : ''),
+        section: rec.section, source: rec.source, native: true
+      });
+    }
+    return out;
+  }
+
   return {
     VERSION: VERSION,
     // أدوات نصية
@@ -3423,6 +4386,16 @@
     reset: reset, addItem: addItem, buildIndex: buildIndex, buildIndexAsync: buildIndexAsync,
     serializeIndex: serializeIndex, loadIndex: loadIndex, selfTest: selfTest,
     runDiagnostics: runDiagnostics, getDiagnostics: getDiagnostics, guard: guard,
+    saveIndexToIDB: saveIndexToIDB, loadIndexFromIDB: loadIndexFromIDB,
+    recordUsage: recordUsage, usageReport: usageReport, recordTime: recordTime, slowestSections: slowestSections,
+    recordClick: recordClick, clickBoost: clickBoost, searchPersonalized: searchPersonalized,
+    lastVisit: lastVisit, touchVisit: touchVisit, afterBreak: afterBreak,
+    recordRead: recordRead, lastRead: lastRead, quizFromRecent: quizFromRecent,
+    sectionProfile: sectionProfile, sectionCompare: sectionCompare,
+    sharedExplanations: sharedExplanations, similarNames: similarNames, similarSections: similarSections,
+    commonMistakes: commonMistakes, isoWeek: isoWeek, weeklyChallenge: weeklyChallenge, questionOfWeek: questionOfWeek,
+    threeFacts: threeFacts, prophetSummary: prophetSummary, splitToCards: splitToCards, steps: steps,
+    colloquialIn: colloquialIn, toLatin: toLatin, expandAbbr: expandAbbr, nativeQuiz: nativeQuiz,
     get items() { return state.items; },
     get built() { return state.built; },
     understand: understand,
@@ -3451,6 +4424,54 @@
     boundaries: boundaries,
     setLite: setLite,
     setOption: setOption,
+    rulingQuiz: rulingQuiz,
+    questionInBody: questionInBody,
+    ruleCards: ruleCards,
+    conditionalRuleCard: conditionalRuleCard,
+    whoDidIt: whoDidIt,
+    whoSaid: whoSaid,
+    questionFromTitle: questionFromTitle,
+    questionFromBody: questionFromBody,
+    questionFromTwo: questionFromTwo,
+    threeLevelQuestion: threeLevelQuestion,
+    guessCard: guessCard,
+    learningChain: learningChain,
+    storyFromCards: storyFromCards,
+    hardCoverage: hardCoverage,
+    questionRatio: questionRatio,
+    explanationCopied: explanationCopied,
+    smallSectionsMerge: smallSectionsMerge,
+    mergeSavings: mergeSavings,
+    unitVariants: unitVariants,
+    needsImage: needsImage,
+    usedFeatures: usedFeatures,
+    repeatedInSessions: repeatedInSessions,
+    timeToFirstCorrect: timeToFirstCorrect,
+    fastForgetting: fastForgetting,
+    guessingIndex: guessingIndex,
+    nearMastery: nearMastery,
+    timeDistribution: timeDistribution,
+    progressMap: progressMap,
+    planAdherence: planAdherence,
+    predictNextQuery: predictNextQuery,
+    sectionOfWeek: sectionOfWeek,
+    wordOfDay: wordOfDay,
+    rootNetwork: rootNetwork,
+    ambiguousNames: ambiguousNames,
+    wrongSection: wrongSection,
+    splitLessons: splitLessons,
+    orderSection: orderSection,
+    startHere: startHere,
+    moodSuggest: moodSuggest,
+    wirdCalculator: wirdCalculator,
+    textFingerprint: textFingerprint,
+    cardOwner: cardOwner,
+    rateCard: rateCard,
+    hardWords: hardWords,
+    classifyQuestion: classifyQuestion,
+    narratorTree: narratorTree,
+    peopleRelations: peopleRelations,
+    sectionCompareQuiz: sectionCompareQuiz,
     spellIssues: spellIssues,
     digitVariants: digitVariants,
     punctuationIssues: punctuationIssues,
