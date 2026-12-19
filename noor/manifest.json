@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 97,
+"v": 98,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -944,7 +944,8 @@
 "data/read/1111_g_raqaiq_short.js",
 "data/read/1112_g_dua_short.js",
 "data/read/1113_g_rahma_short.js",
-"data/read/1114_g_adab2_short.js"
+"data/read/1114_g_adab2_short.js",
+"data/read/1115_g_abudawud_adab.js"
 ],
 "files": [
 {
@@ -1272,8 +1273,8 @@
 {
 "path": "data/read/046_g_fadail.js",
 "kind": "content",
-"bytes": 175156,
-"sha256": "cbc983c7b08ece7c4c0429d0dd1224c3cba419f4b331318d1a382eece84d1ec0",
+"bytes": 175207,
+"sha256": "37ccf07ba83362b44c41088b563d3f0c42b03b11cb2f86a737cc4146f09bd00a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/046_g_fadail.js"
 },
 {
@@ -8258,8 +8259,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 14101,
-"sha256": "94804a37b07b656e605cc14915fde0230c45d40382ca8940b17f441bdbe14db4",
+"bytes": 14140,
+"sha256": "8c3c78d1fa4d0b651054fa92743d51d3894c4f3cbc91814985b013bb34bb4db0",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
@@ -8853,9 +8854,16 @@
 {
 "path": "data/read/1114_g_adab2_short.js",
 "kind": "content",
-"bytes": 35488,
-"sha256": "4d567f59d4935fa0c3001a7d071328b68d36e66699ff35a2dfd9bc007c636b6e",
+"bytes": 41533,
+"sha256": "1e797084d36ff58380e58c56265c921bc62fe32aadfccd55722224d1c421c41c",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1114_g_adab2_short.js"
+},
+{
+"path": "data/read/1115_g_abudawud_adab.js",
+"kind": "content",
+"bytes": 3813,
+"sha256": "f4bf8ef42cf3d57f90c7705b6444018c5a3f93d73106b91e509a723b2e0cd1f5",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1115_g_abudawud_adab.js"
 }
 ]
 }
