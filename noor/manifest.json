@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 44,
+"v": 45,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -962,8 +962,8 @@
 {
 "path": "data/read/003_g_amthal_quran.js",
 "kind": "content",
-"bytes": 24899,
-"sha256": "55282ac9af72842359c79118c24747bc4093d0be3cfaee9be682666964b61710",
+"bytes": 47480,
+"sha256": "df19d492b1c255b8e6e9720d0119484985ca0ff55d5607c1ae68dd0a239e6d2b",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/003_g_amthal_quran.js"
 },
 {
@@ -1214,8 +1214,8 @@
 {
 "path": "data/read/039_g_asma_allah.js",
 "kind": "content",
-"bytes": 111775,
-"sha256": "5546fedae6b04ff3c51e0bb1840708fc82a3629bd933b4e9f978cf4136f3c1eb",
+"bytes": 208675,
+"sha256": "b4756b9423d517dfa3be4434199077ef80b23a4ab864cfdead0dd09742d1dd01",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/039_g_asma_allah.js"
 },
 {
@@ -8249,8 +8249,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 13861,
-"sha256": "26f44e310e080d37e62f81bc7721cc292820d80e34f48c67ac768463e2d4bdb5",
+"bytes": 13795,
+"sha256": "ac754c15649fc6b4a9b7847799a809162f795b43a2cfae493604c9821372f5fa",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
