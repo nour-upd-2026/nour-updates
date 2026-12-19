@@ -53,8 +53,54 @@
       return b;
     }
 
+    function startQuiz(topic) {
+      var qs = [];
+      try { qs = AI.quizOnTopic(topic, 3); } catch (e) { qs = []; }
+      if (!qs.length) { addBubble('<div class="ai-none">مفيش أسئلة على «' + esc(topic || 'ده') + '» في المحتوى.</div>', 'ai'); return; }
+      var i = 0, right = 0;
+      try { AI.saveExam({ questions: qs, index: 0, right: 0 }); } catch (e0) {}
+      function next() {
+        if (i >= qs.length) {
+          addBubble('<div class="ai-answer">خلصنا: ' + right + ' من ' + qs.length + ' صح</div>', 'ai');
+          try { AI.clearExam(); } catch (e0) {}
+          return;
+        }
+        var q = qs[i];
+        var html = '<div class="ai-quizq">سؤال ' + (i + 1) + ' من ' + qs.length + ': ' + esc(q.q) + '</div><div class="ai-opts">' +
+          (q.options || []).map(function (o, k) { return '<button class="ai-opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') +
+          '</div><div class="ai-fb"></div>';
+        var b = addBubble(html, 'ai');
+        b.querySelectorAll('[data-k]').forEach(function (btn) {
+          btn.onclick = function () {
+            var chosen = (q.options || [])[+btn.getAttribute('data-k')];
+            var correct = String(chosen) === String(q.answer);
+            if (correct) right++;
+            try { AI.recordAnswer(localStorage, q.id, correct); AI.logQuestion(q.section || topic); } catch (e0) {}
+            b.querySelector('.ai-fb').innerHTML = (correct ? '<span class="ai-ok">✓ صح</span>' : '<span class="ai-no">✗ غلط — الصح: ' + esc(q.answer) + '</span>') +
+              (q.explain ? '<div class="ai-src">' + esc(q.explain) + '</div>' : '');
+            b.querySelectorAll('[data-k]').forEach(function (x) {
+              x.disabled = true;
+              if (x.textContent === String(q.answer)) x.classList.add('ok');
+              else if (x === btn) x.classList.add('no');
+            });
+            i++;
+            try { AI.saveExam({ questions: qs, index: i, right: right }); } catch (e0) {}
+            setTimeout(next, 450);
+          };
+        });
+      }
+      next();
+    }
+
     function ask(text) {
       if (!text || !text.trim()) return;
+      var cmd = null;
+      try { cmd = AI.parseQuizCommand(text); } catch (e) { cmd = null; }
+      if (cmd) {
+        addBubble('<span class="ai-q">' + esc(text) + '</span>', 'me');
+        startQuiz(cmd.topic);
+        return;
+      }
       var g = AI.guard('ask', function () { askInner(text); }, 'مش قادر أجاوب دلوقتي');
       if (!g.ok) addBubble('<div class="ai-none">' + esc(g.error) + '</div>', 'ai');
     }
@@ -135,6 +181,19 @@
     input.onkeydown = function (e) { if (e.key === 'Enter') { ask(input.value); input.value = ''; } };
 
     bar.appendChild(input);
+    if (AI.voiceSupport && AI.voiceSupport()) {
+      var mic = el('button', 'ai-mic', '🎤');
+      mic.title = 'اسأل بصوتك';
+      mic.onclick = function () {
+        mic.disabled = true; mic.textContent = '…';
+        AI.listenOnce(function (r) {
+          mic.disabled = false; mic.textContent = '🎤';
+          if (r && r.ok && r.text) { input.value = r.text; ask(r.text); }
+          else addBubble('<div class="ai-none">' + esc((r && r.reason) || 'مش سامع') + '</div>', 'ai');
+        });
+      };
+      bar.appendChild(mic);
+    }
     bar.appendChild(send);
     wrap.appendChild(log);
     wrap.appendChild(chips);
@@ -390,6 +449,127 @@
       { g: 'تشخيص', n: 'أبطأ الأقسام', f: function (o) {
           var sl = AI.slowestSections(8);
           o.innerHTML = sl.length ? rows(sl, ['section', 'avg', 'n']) : '<p class="ai-hint">لسه مفيش أوقات مسجلة.</p>';
+        } },
+      { g: 'تعلّم', n: 'عندك دقيقتين؟', f: function (o) {
+          var tb = AI.timeBudget(2);
+          var qs = AI.quizOnTopic('', tb.questions);
+          o.innerHTML = '<div class="ai-hint">' + esc(tb.label) + '</div>' + quizBody(qs, o);
+        } },
+      { g: 'تعلّم', n: 'اللي بتفشل فيه', f: function (o) {
+          var f = AI.failingCards(10);
+          if (!f.length) { o.innerHTML = '<p class="ai-hint">لسه مفيش غلطات مسجلة.</p>'; return; }
+          o.innerHTML = rows(f, ['title', 'section', 'wrong', 'rate']);
+        } },
+      { g: 'تعلّم', n: 'صعوبتك في قسم', f: function (o) {
+          var sec = prompt('اكتب اسم القسم:') || '';
+          var d = AI.difficultyForYou(sec);
+          o.innerHTML = '<div class="ai-hint">' + esc(d.section) + ': ' + esc(d.level) + ' — نسبة الغلط ' + d.rate + '% (' + d.samples + ' عيّنة)</div>';
+        } },
+      { g: 'محتوى', n: 'صحّحلي', f: function (o) {
+          var f = AI.contentFixes(20);
+          if (!f.length) { o.innerHTML = '<p class="ai-hint">المحتوى سليم — مفيش مشاكل.</p>'; return; }
+          o.innerHTML = '<div class="ai-hint">' + f.length + ' حاجة محتاجة تظبيط:</div>' + rows(f, ['title', 'issue']);
+        } },
+      { g: 'محتوى', n: 'كروت ناقصة', f: function (o) {
+          var f = AI.incompleteCards(10);
+          o.innerHTML = f.length ? rows(f, ['title', 'missing']) : '<p class="ai-hint">مفيش كروت ناقصة.</p>';
+        } },
+      { g: 'محتوى', n: 'كروت فيها سؤال وجواب', f: function (o) {
+          var q = AI.qaCards(10);
+          o.innerHTML = q.length ? q.map(function (x) {
+            return '<div class="ai-qbox"><div class="ai-quizq">' + esc(x.question) + '؟</div><div class="ai-cb">' + esc(x.answer) + '</div></div>';
+          }).join('') : '<p class="ai-hint">مفيش كروت فيها سؤال وجواب مع بعض.</p>';
+        } },
+      { g: 'محتوى', n: 'مبالغات', f: function (o) {
+          var e = AI.exaggerations(10);
+          o.innerHTML = e.length ? rows(e, ['title', 'word', 'source']) : '<p class="ai-hint">مفيش مبالغات ظاهرة.</p>';
+        } },
+      { g: 'محتوى', n: 'إسرائيليات', f: function (o) {
+          var i2 = AI.israiliyat(10);
+          o.innerHTML = i2.length ? rows(i2, ['title', 'marker', 'hasSource']) : '<p class="ai-hint">مفيش علامات.</p>';
+        } },
+      { g: 'محتوى', n: 'كلمات غريبة', f: function (o) {
+          var g2 = AI.gharibWords(15);
+          o.innerHTML = g2.length ? rows(g2, ['word', 'docs']) : '<p class="ai-hint">مفيش كلمات نادرة.</p>';
+        } },
+      { g: 'محتوى', n: 'ترتيب الأذكار', f: function (o) {
+          var a = AI.adhkarOrder('');
+          o.innerHTML = a.length ? rows(a, ['slot', 'title']) : '<p class="ai-hint">مفيش أذكار في المحتوى.</p>';
+        } },
+      { g: 'محتوى', n: 'اقترح عنوان', f: function (o) {
+          var t = prompt('الصق المتن:');
+          if (!t) return;
+          o.innerHTML = '<div class="ai-answer">' + esc(AI.suggestTitle(t)) + '</div>';
+        } },
+      { g: 'بحث', n: 'صحّح كتابتي', f: function (o) {
+          var t = prompt('اكتب سؤالك وأنا أصحح الكلمات:');
+          if (!t) return;
+          var r = AI.fixTyping(t);
+          o.innerHTML = '<div class="ai-answer">' + esc(r.text) + '</div>' +
+            (r.changed.length ? '<div class="ai-hint">اتصلح: ' + r.changed.map(function (c) { return esc(c.from) + ' ← ' + esc(c.to); }).join(' · ') + '</div>' : '<div class="ai-hint">مفيش غلطات.</div>');
+        } },
+      { g: 'أنا', n: 'ترتيب ذكي', f: function (o) {
+          var s2 = AI.smartOrder(8);
+          o.innerHTML = s2.length ? rows(s2, ['section', 'cards', 'hits']) : '<p class="ai-hint">مفيش بيانات.</p>';
+        } },
+      { g: 'أنا', n: 'رجّعني لموضوع قديم', f: function (o) {
+          var r = AI.resurface(5);
+          o.innerHTML = r.length ? r.map(function (x) {
+            return '<div class="ai-hint">· ' + esc(x.title) + ' <span class="ai-src">(' + esc(x.section) + ') — كمّل «' + esc(x.because) + '»</span></div>';
+          }).join('') : '<p class="ai-hint">افتح كام كارت الأول.</p>';
+        } },
+      { g: 'تشخيص', n: 'تغطية الأسئلة', f: function (o) {
+          var c = AI.questionCoverage(8);
+          o.innerHTML = '<div class="ai-hint">أكتر أقسام اتسألت:</div>' + rows(c.most, ['section', 'asked', 'cards']) +
+            (c.never.length ? '<div class="ai-hint">ما اتسألتش خالص:</div>' + rows(c.never, ['section', 'cards']) : '');
+        } },
+      { g: 'تعلّم', n: 'كمّل الاختبار', f: function (o) {
+          var r = AI.resumeExam(24);
+          if (!r) { o.innerHTML = '<p class="ai-hint">مفيش اختبار ناقص — ابدأ واحد جديد من «امتحان متوازن».</p>'; return; }
+          o.innerHTML = '<div class="ai-hint">فاضل ' + r.left + ' من ' + r.total + ' · صح ' + r.right + '</div>' + quizBody([r.next], o);
+        } },
+      { g: 'تعلّم', n: 'وقت الكارت', f: function (o) {
+          var t = AI.readingTime(AI.items[0] && AI.items[0].id);
+          o.innerHTML = t ? '<div class="ai-hint">أول كارت: ' + t.words + ' كلمة · ' + esc(t.label) + '</div>' : '<p class="ai-hint">مفيش محتوى.</p>';
+        } },
+      { g: 'محتوى', n: 'كلمة ومعناها', f: function (o) {
+          var g2 = AI.glossary(20);
+          o.innerHTML = g2.length ? rows(g2, ['term', 'meaning', 'from']) : '<p class="ai-hint">مفيش تعريفات بالشكل «كلمة: معنى».</p>';
+        } },
+      { g: 'محتوى', n: 'مثال من القرآن', f: function (o) {
+          var q = prompt('اكتب الموضوع:') || '';
+          var r = AI.quranExample(q, 5);
+          o.innerHTML = r.length ? r.map(function (x) {
+            return '<div class="ai-qbox"><div class="ai-ct">' + esc(x.title) + '</div><div class="ai-cb">' + esc(x.text) + '</div><div class="ai-src">' + esc(x.source || 'بلا مصدر') + '</div></div>';
+          }).join('') : '<p class="ai-hint">مفيش آية عن الموضوع ده في المحتوى.</p>';
+        } },
+      { g: 'محتوى', n: 'الفجوة', f: function (o) {
+          var g3 = AI.gaps(10);
+          o.innerHTML = g3.length ? rows(g3, ['section', 'cards', 'avgLen', 'sources']) : '<p class="ai-hint">مفيش محتوى.</p>';
+        } },
+      { g: 'محتوى', n: 'تاريخ مش مطابق', f: function (o) {
+          var d = AI.dateMismatches(10);
+          o.innerHTML = d.length ? rows(d, ['title', 'date', 'issue']) : '<p class="ai-hint">التواريخ سليمة.</p>';
+        } },
+      { g: 'محتوى', n: 'حروف مكسورة', f: function (o) {
+          var b = AI.brokenText(10);
+          o.innerHTML = b.length ? rows(b, ['title', 'issues']) : '<p class="ai-hint">النصوص سليمة.</p>';
+        } },
+      { g: 'محتوى', n: 'صحّح المصطلحات', f: function (o) {
+          var t = prompt('الصق نص وأنا أصلح المصطلحات:');
+          if (!t) return;
+          var r = AI.fixTerms(t);
+          o.innerHTML = '<div class="ai-answer">' + esc(r.text) + '</div>' +
+            (r.changed.length ? '<div class="ai-hint">اتصلح: ' + r.changed.map(function (c) { return esc(c.from) + ' ← ' + esc(c.to); }).join(' · ') + '</div>' : '<div class="ai-hint">مفيش مصطلحات غلط.</div>');
+        } },
+      { g: 'بحث', n: 'اسألني أوضح', f: function (o) {
+          var q = prompt('اكتب سؤالك:');
+          if (!q) return;
+          o.innerHTML = AI.clarify(q).map(function (x) { return '<div class="ai-hint">· ' + esc(x) + '</div>'; }).join('');
+        } },
+      { g: 'تشخيص', n: 'حجم الداتا', f: function (o) {
+          var f = AI.dataFootprint();
+          o.innerHTML = '<div class="ai-hint">الفهرس: ' + Math.round(f.indexBytes / 1024) + ' ك.ب · ' + f.pairs + ' زوج · ' + f.terms + ' مصطلح · ' + f.perDocBytes + ' بايت/كارت</div>';
         } },
       { g: 'تشخيص', n: 'تقرير المحتوى', f: function (o) {
           var r = U.report;
@@ -680,16 +860,27 @@
     }
 
     setTimeout(function () {
-      var rep = AI.runDiagnostics();
+      // التطبيق بيفحص نفسه أول ما يفتح — ولو حاجة فشلت بيكمّل شغال ويقول بالعربي
+      var st = null, stErr = '';
+      try {
+        st = AI.guard('selfTest', function () { return AI.selfTest(); }, 'الفحص الذاتي مش شغال');
+      } catch (e) { stErr = (e && e.message) || 'خطأ'; }
+      var rep = null;
+      try { rep = AI.runDiagnostics(); } catch (e2) { rep = { ok: false, docs: items.length, steps: [], warnings: [(e2 && e2.message) || 'خطأ في الفحص'] }; }
+
       var buildStep = null;
-      for (var i = 0; i < rep.steps.length; i++) if (rep.steps[i].name === 'build') buildStep = rep.steps[i];
+      for (var i = 0; i < (rep.steps || []).length; i++) if (rep.steps[i].name === 'build') buildStep = rep.steps[i];
+      var self = (st && st.ok) ? st.value : null;
+      var selfTxt = '';
+      if (self && self.answered) selfTxt = ' · فحص ' + self.answered + ' · ' + self.searchP50 + ' مللي';
       if (rep.ok) {
-        status.textContent = rep.docs + ' عنصر · فهرس ' + (buildStep ? buildStep.ms : '?') + ' مللي · كله شغال';
+        status.textContent = rep.docs + ' عنصر · فهرس ' + (buildStep ? buildStep.ms : '?') + ' مللي' + selfTxt + ' · كله شغال';
         status.className = 'ai-status ok';
       } else {
-        status.textContent = 'فيه جزء مش شغال: ' + (rep.warnings[0] || 'شوف الفحص') + ' — باقي القسم شغال';
+        status.textContent = 'فيه جزء مش شغال: ' + ((rep.warnings && rep.warnings[0]) || 'شوف الفحص') + ' — باقي القسم شغال';
         status.className = 'ai-status warn';
       }
+      try { localStorage.setItem('noor_ai_selftest', JSON.stringify({ at: Date.now(), self: self, err: stErr, ok: !!(rep.ok && self) })); } catch (e3) {}
     }, 60);
 
     return { search: AI.search, answer: AI.answer, stats: AI.stats(), diagnostics: AI.runDiagnostics };
