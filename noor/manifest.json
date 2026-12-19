@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 81,
+"v": 82,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8822,8 +8822,8 @@
 {
 "path": "data/read/1110_g_adab_short.js",
 "kind": "content",
-"bytes": 177375,
-"sha256": "1bfc9a906071fedf2390a4c280793c9ab1a76287160465e0da2c022c66c27c03",
+"bytes": 176996,
+"sha256": "746a621ab7f7277b0c51a8138b1a0824886caada1ac6619eee2bccd921d8e2a5",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1110_g_adab_short.js"
 },
 {
