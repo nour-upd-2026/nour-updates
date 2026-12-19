@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 45,
+"v": 46,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8305,8 +8305,8 @@
 {
 "path": "data/read/1087_g_dhikr.js",
 "kind": "content",
-"bytes": 14751,
-"sha256": "a85a844475e28788658152960f30579afcfaa8a4c409319b133360abf5b72ac2",
+"bytes": 22438,
+"sha256": "c8e2e182b8c211da6aac45cf8bf007f2a963c0ec69be91228812169c39734db3",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1087_g_dhikr.js"
 },
 {
