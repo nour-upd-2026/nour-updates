@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 79,
+"v": 80,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8829,8 +8829,8 @@
 {
 "path": "data/read/1111_g_raqaiq_short.js",
 "kind": "content",
-"bytes": 53684,
-"sha256": "94436f8f56c25800d0722ece4c0b53da3dc0c0732cde6084308dffd9aea2b561",
+"bytes": 57591,
+"sha256": "8ec135456c9846bd4872f1366e41710638776621ce11f746a8a4eed98320d6eb",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1111_g_raqaiq_short.js"
 }
 ]
