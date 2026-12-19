@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 18,
+"v": 19,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -236,6 +236,8 @@
 "data/read/230_g_sahaba_stories.js",
 "data/read/231_g_seerah_stories.js",
 "data/read/232_g_sahabiyyat_stories.js",
+"data/read/233_g_amthal_quran.js",
+"data/read/234_g_asma.js",
 "data/q2/r00000.js",
 "data/q2/r00400.js",
 "data/q2/r00800.js",
@@ -2480,6 +2482,20 @@
 "bytes": 24533,
 "sha256": "e8ee40bfbce939417182bee2704165c93e6f7d46f7ec314795e69f96e95674ef",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/232_g_sahabiyyat_stories.js"
+},
+{
+"path": "data/read/233_g_amthal_quran.js",
+"kind": "content",
+"bytes": 22713,
+"sha256": "d3c221a7e4fb6a43fa8811385a1db074c803e82c05b2e392bcb6a5553a118235",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/233_g_amthal_quran.js"
+},
+{
+"path": "data/read/234_g_asma.js",
+"kind": "content",
+"bytes": 16486,
+"sha256": "68111293999d60d0b5ea59d005aedec4a3039b4acba9bc5c63b5b16663ba36b8",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/234_g_asma.js"
 },
 {
 "path": "data/q2/r00000.js",
