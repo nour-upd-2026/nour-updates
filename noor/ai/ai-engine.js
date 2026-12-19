@@ -1071,21 +1071,24 @@
     return pool.slice(0, n || 3);
   }
 
-  function makeQuestion(id, kind, rnd) {
+  function makeQuestion(id, kind, rnd, depth) {
+    depth = depth || 0;
+    if (depth > 2) return null;   // منع التبديل اللانهائي بين الأنواع
     var rec = state.items[state.byId[id]];
     if (!rec) return null;
     var words = pickWords(rec, 5);
     if (!words.length) return null;
     var pick = words[Math.floor((rnd || Math.random)() * words.length)];
     var sents = splitSentences(rec.body);
-    var sent = sents[0] || rec.body;
+    var sent = cleanQuestionText(sents[0] || rec.body);
 
     if (kind === 'tf') {
+      if (sent.length < 25) return makeQuestion(id, 'fill', rnd, depth + 1);   // جملة قصيرة = سؤال سهل بلا معنى
       var other = distractors(rec, pick, 1)[0];
       var truth = !!(rnd || Math.random)() > 0.5;
       var statement = sent;
       if (!truth && other) statement = replaceWord(sent, pick, other);
-      if (!truth && statement === sent) return makeQuestion(id, 'fill', rnd);
+      if (!truth && statement === sent) return makeQuestion(id, 'fill', rnd, depth + 1);
       return {
         kind: 'tf', id: rec.id, q: 'صح ولا غلط: «' + statement + '»',
         answer: truth ? 'صح' : 'غلط',
@@ -1094,12 +1097,26 @@
       };
     }
     if (kind === 'fill') {
-      var blanked = replaceWord(sent, pick, '______');
-      var opts = [pick].concat(distractors(rec, pick, 3));
-      return {
-        kind: 'fill', id: rec.id, q: blanked, answer: pick, options: shuffle(opts, rnd),
-        explain: 'من ' + (rec.source || rec.title)
-      };
+      // لازم الكلمة تكون موجودة في الجملة نفسها، وإلا الفراغ مش بيتحط والسؤال بيبقى بلا معنى
+      var inSent = null;
+      for (var wi = 0; wi < words.length; wi++) {
+        if (sent.indexOf(words[wi]) >= 0) { inSent = words[wi]; break; }
+      }
+      if (!inSent) {
+        var sWords = sent.split(/\s+/).filter(function (w) { return w.replace(/[^\u0600-\u06FF]/g, '').length >= 4; });
+        if (sWords.length) inSent = sWords[Math.floor((rnd || Math.random)() * sWords.length)];
+      }
+      if (inSent) {
+        var blanked = replaceWord(sent, inSent, '______');
+        if (blanked !== sent) {
+          var opts = [inSent].concat(distractors(rec, inSent, 3));
+          return {
+            kind: 'fill', id: rec.id, q: blanked, answer: inSent, options: shuffle(opts, rnd),
+            explain: 'من ' + (rec.source || rec.title)
+          };
+        }
+      }
+      return makeQuestion(id, 'mcq', rnd, depth + 1);
     }
     // mcq: مين/إيه اللي العنوان بتاعه كذا — الإجابة من العناوين، المشتتات من نفس القسم
     var titles = [];
@@ -1107,14 +1124,36 @@
       var r = state.items[i];
       if (r.section === rec.section && r.title && r.id !== rec.id) titles.push(r.title);
     }
-    if (!titles.length) return makeQuestion(id, 'fill', rnd);
+    if (!titles.length) return makeQuestion(id, 'fill', rnd, depth + 1);
     var opts2 = [rec.title].concat(shuffle(titles, rnd).slice(0, 3));
+    // نص السؤال: أول جزء من المتن، من غير ذيول المصدر والشرطات، وبحد ٨٠ حرف على كلمة كاملة
+    var excerpt = String(rec.body || rec.title).split(/\s+—\s+/)[0].replace(/\s+/g, ' ').trim();
+    // لو المتن بيبدأ بنفس العنوان، السؤال هيبقى سهل لدرجة مش مضحكة — نخلي العنوان هو الفراغ
+    if (excerpt && excerpt.indexOf(rec.title) >= 0) {
+      var q2 = excerpt.replace(rec.title, '______');
+      // لو مفيش كلام حوالين العنوان، السؤال هيبقى «______» وبس — نحوله لصح/غلط
+      if (q2.replace(/[_\s…،.:«»]/g, '').length < 12) return makeQuestion(id, 'tf', rnd, depth + 1);
+      if (q2.length > 110) q2 = q2.slice(0, 110).replace(/\s+\S*$/, '') + '…';
+      return {
+        kind: 'mcq', id: rec.id, q: 'أكمل: «' + q2 + '»',
+        answer: rec.title, options: shuffle(opts2, rnd),
+        explain: 'المصدر: ' + (rec.source || rec.section || rec.title)
+      };
+    }
+    if (excerpt.length > 80) excerpt = excerpt.slice(0, 80).replace(/\s+\S*$/, '') + '…';
     return {
       kind: 'mcq', id: rec.id,
-      q: 'مين أو إيه اللي: ' + (rec.body ? rec.body.slice(0, 70).replace(/\s+\S*$/, '') : rec.title) + '…؟',
+      q: 'الكلام ده بيخص إيه؟ «' + excerpt + '»',
       answer: rec.title, options: shuffle(opts2, rnd),
       explain: 'المصدر: ' + (rec.source || rec.section || rec.title)
     };
+  }
+
+  // نشيل ذيول المصدر والشرطات من نص السؤال عشان ما يبقاش شكله غريب
+  function cleanQuestionText(t) {
+    var x = String(t || '').replace(/\s+—\s+(المصدر|المصدر:|معلومات التطبيق)[^—]*/g, '');
+    x = x.split(/\s+—\s+/)[0];
+    return x.replace(/\s+/g, ' ').trim();
   }
 
   function replaceWord(sent, word, withWhat) {
@@ -1908,7 +1947,18 @@
       }
     }
     var kinds = ['mcq', 'tf', 'fill'];
-    return picked.map(function (id, idx) { return makeQuestion(id, kinds[idx % 3]); }).filter(Boolean);
+    var generated = picked.map(function (id, idx) { return makeQuestion(id, kinds[idx % 3]); }).filter(Boolean);
+    // لو في أسئلة جاهزة من بنك التطبيق، نبدأ بيها (أدق من التوليد) وبعدين نكمّل بالتوليد.
+    var native = [];
+    try { native = nativeQuiz(Math.ceil((n || 10) / 2), opts.sections && opts.sections[0]); } catch (e) { native = []; }
+    if (!native.length) return generated;
+    var seen = {};
+    var out = [];
+    for (var a = 0; a < native.length; a++) { seen[native[a].id] = 1; out.push(native[a]); }
+    for (var b = 0; b < generated.length && out.length < (n || 10); b++) {
+      if (!seen[generated[b].id]) out.push(generated[b]);
+    }
+    return out.slice(0, n || 10);
   }
 
   function diagnostic(n) {
@@ -4378,6 +4428,587 @@
     return out;
   }
 
+  /* ============================================ 49. حزمة تانية: محتوى + شات */
+  var QLOG_KEY = 'noor_ai_qlog';
+
+  /* ---- 144: إيه اللي بيتكرر في الاختبارات ---- */
+  function logQuestion(section) {
+    if (!section) return false;
+    var q = jget(QLOG_KEY, {});
+    q[section] = (q[section] || 0) + 1;
+    return jset(QLOG_KEY, q);
+  }
+  function questionCoverage(n) {
+    var asked = jget(QLOG_KEY, {});
+    var all = {}, i;
+    for (i = 0; i < state.items.length; i++) {
+      var s = state.items[i].section || 'بلا قسم';
+      all[s] = (all[s] || 0) + 1;
+    }
+    var rows = [];
+    for (var k in all) if (all.hasOwnProperty(k)) rows.push({ section: k, asked: asked[k] || 0, cards: all[k] });
+    rows.sort(function (a, b) { return b.asked - a.asked; });
+    var never = rows.filter(function (r) { return r.asked === 0; }).slice(0, n || 8);
+    return { most: rows.slice(0, n || 8), never: never, totalSections: rows.length };
+  }
+
+  /* ---- 395: ترتيب الأذكار حسب الوقت ---- */
+  function adhkarOrder(section) {
+    var slots = [['فجر', /فجر|صباح|الصبح/], ['مساء', /مساء|العصر|المغرب/], ['نوم', /نوم|النوم|قبل النوم/], ['هم', /هم|حزن|كرب|ضيق/]];
+    var out = [], i;
+    for (i = 0; i < state.items.length; i++) {
+      var r = state.items[i];
+      if (section && r.section !== section) continue;
+      var hay = (r.title || '') + ' ' + (r.body || '');
+      for (var s = 0; s < slots.length; s++) {
+        if (slots[s][1].test(hay)) { out.push({ slot: slots[s][0], title: r.title, id: r.id }); break; }
+      }
+    }
+    var order = { 'فجر': 1, 'مساء': 2, 'نوم': 3, 'هم': 4 };
+    out.sort(function (a, b) { return (order[a.slot] || 9) - (order[b.slot] || 9); });
+    return out;
+  }
+
+  /* ---- 495 / 498: النفي والشرط ---- */
+  function detectNegation(q) {
+    var t = normalize(q || '');
+    var neg = /(^|\s)(مش|مش|ليس|ليست|غير|لا|مفيش|ما)\s/.test(' ' + t + ' ');
+    return { negative: neg, words: (t.match(/\b(مش|ليس|ليست|غير|لا|مفيش)\b/g) || []) };
+  }
+  function detectConditional(q) {
+    var t = normalize(q || '');
+    var m = t.match(/(لو|إذا|اذا|عندما|في حالة)\s+([^؟?]{3,40})/);
+    return { conditional: !!m, clause: m ? m[2].trim() : '' };
+  }
+
+  /* ---- 546: صحّحلي — قايمة إصلاحات مقترحة للمحتوى ---- */
+  function contentFixes(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 20); i++) {
+      var r = state.items[i];
+      var body = (r.body || '').trim(), title = (r.title || '').trim();
+      if (!body || body.length < 20) out.push({ id: r.id, title: title, issue: 'متن قصير أو فاضي' });
+      else if (!title) out.push({ id: r.id, title: '(بلا عنوان)', issue: 'عنوان ناقص' });
+      else if (!r.source) out.push({ id: r.id, title: title, issue: 'مفيش مصدر' });
+      else if (/\s{3,}|\uFFFD/.test(body)) out.push({ id: r.id, title: title, issue: 'تنسيق مكسور' });
+      else if (body.length > 1200) out.push({ id: r.id, title: title, issue: 'متن طويل جدًا — ينفع يتقسم' });
+    }
+    return out;
+  }
+
+  /* ---- 547: ترتيب ذكي حسب استخدامك ---- */
+  function smartOrder(limit) {
+    var t = jget(TIME_KEY, {}), u = jget(USAGE_KEY, {});
+    var secs = {}, i;
+    for (i = 0; i < state.items.length; i++) {
+      var s = state.items[i].section || 'بلا قسم';
+      if (!secs[s]) secs[s] = { section: s, cards: 0, ms: 0, hits: 0 };
+      secs[s].cards++;
+    }
+    for (var k in t) if (t[k] && secs[k]) { secs[k].ms = t[k].ms; secs[k].hits = t[k].n; }
+    var rows = [];
+    for (var s2 in secs) if (secs[s2].hasOwnProperty('cards')) rows.push(secs[s2]);
+    rows.sort(function (a, b) { return (b.hits * 2 + b.ms / 60000) - (a.hits * 2 + a.ms / 60000); });
+    return rows.slice(0, limit || 10);
+  }
+
+  /* ---- 085: مؤشر وقت مستقطع ---- */
+  function timeBudget(minutes) {
+    var m = Math.max(1, minutes || 2);
+    var qs = Math.max(1, Math.floor(m * 60 / 25));
+    var cards = Math.max(1, Math.floor(m * 60 / 40));
+    return { minutes: m, questions: qs, cards: cards, label: 'عندك ' + m + ' دقيقة؟ ' + qs + ' سؤال أو ' + cards + ' كارت' };
+  }
+
+  /* ---- 111: نص مختصر لصوت الجهاز ---- */
+  function speakSummary(section) {
+    var picks = [], i;
+    for (i = 0; i < state.items.length && picks.length < 5; i++) {
+      var r = state.items[i];
+      if (section && r.section !== section) continue;
+      if ((r.body || '').length < 30) continue;
+      picks.push(r.title + '. ' + (r.body || '').split(/[.،]/)[0] + '.');
+    }
+    return picks.join(' ');
+  }
+
+  /* ---- 186: رجوع لموضوع قديم ---- */
+  function resurface(n) {
+    var recent = jget(READ_KEY, []).slice(0, 3);
+    if (!recent.length) return [];
+    var out = [], seen = {}, i;
+    for (i = 0; i < recent.length; i++) {
+      var rec = state.items[state.byId[recent[i]]];
+      if (!rec) continue;
+      var rel = [];
+      try { rel = related(rec.id, 6) || []; } catch (e) { rel = []; }
+      for (var k = 0; k < rel.length && out.length < (n || 5); k++) {
+        var id = rel[k].id || rel[k];
+        if (seen[id] || recent.indexOf(id) >= 0) continue;
+        seen[id] = 1;
+        var r2 = state.items[state.byId[id]];
+        if (r2) out.push({ id: id, title: r2.title, section: r2.section, because: rec.title });
+      }
+    }
+    return out;
+  }
+
+  /* ---- 194: كروت فيها سؤال وجواب مع بعض ---- */
+  function qaCards(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var b = state.items[i].body || '';
+      if (b.indexOf('؟') < 0) continue;
+      var qi = b.indexOf('؟');
+      var before = b.slice(0, qi), after = b.slice(qi + 1).trim();
+      if (after.length < 10) continue;
+      out.push({ id: state.items[i].id, title: state.items[i].title, question: before.trim().slice(0, 120), answer: after.slice(0, 160) });
+    }
+    return out;
+  }
+
+  /* ---- 283: صحّح كتابتك ---- */
+  function fixTyping(text) {
+    var toks = String(text || '').split(/\s+/), out = [], changed = [];
+    for (var i = 0; i < toks.length; i++) {
+      var w = toks[i];
+      if (!w || /[^\u0600-\u06FF]/.test(w)) { out.push(w); continue; }
+      var fixed = null;
+      try { fixed = correctWord(w); } catch (e) { fixed = null; }
+      if (fixed && fixed !== w) { out.push(fixed); changed.push({ from: w, to: fixed }); }
+      else out.push(w);
+    }
+    return { text: out.join(' '), changed: changed };
+  }
+
+  /* ---- 285: سؤال من كرتين ---- */
+  function twoCardQuestion(aId, bId) {
+    var A = state.items[state.byId[aId]], B = state.items[state.byId[bId]];
+    if (!A || !B) return null;
+    var sameSec = A.section === B.section;
+    return {
+      kind: 'mcq',
+      q: 'أنهي الكارتين أقرب لبعض؟',
+      answer: sameSec ? 'نفس القسم: ' + A.section : 'أقسام مختلفة: ' + A.section + ' و' + B.section,
+      options: [sameSec ? 'نفس القسم' : 'أقسام مختلفة', 'مش مرتبطين', 'مفيش إجابة'],
+      explain: A.title + ' ↔ ' + B.title
+    };
+  }
+
+  /* ---- 313: خرايط الحكايات ---- */
+  function storyMap(section, limit) {
+    var steps = [], i;
+    for (i = 0; i < state.items.length && steps.length < (limit || 8); i++) {
+      var r = state.items[i];
+      if (section && r.section !== section) continue;
+      var found = [];
+      try { found = steps2(r.body || ''); } catch (e) { found = []; }
+      if (found.length >= 2) {
+        steps.push({ title: r.title, id: r.id, steps: found });
+      }
+    }
+    return steps;
+  }
+  function steps2(text) {
+    var out = [], parts = String(text).split(/[\n]|(?:\s\d+\.\s)/);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      if (p.length > 3) out.push(p.slice(0, 80));
+    }
+    return out.length > 1 ? out : [];
+  }
+
+  /* ---- 336: كروت ناقصة ---- */
+  function incompleteCards(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var r = state.items[i];
+      var hasT = !!(r.title || '').trim(), hasB = !!(r.body || '').trim();
+      if (!hasT || !hasB) out.push({ id: r.id, title: r.title || '(بلا عنوان)', body: (r.body || '').slice(0, 60), missing: !hasT ? 'عنوان' : 'متن' });
+    }
+    return out;
+  }
+
+  /* ---- 337: رأي ولا معلومة / 364: مبالغات ---- */
+  var OPINION = ['أظن', 'أعتقد', 'في رأيي', 'الأفضل', 'أحسن', 'ممكن يكون', 'غالبًا'];
+  var ABSOLUTE = ['دائماً', 'أبداً', 'لا أحد', 'كل الناس', 'أكبر', 'أول مرة', 'مستحيل', 'الوحيد'];
+  function opinionOrFact(text) {
+    var t = String(text || '');
+    var op = OPINION.filter(function (w) { return t.indexOf(w) >= 0; });
+    return { opinion: op.length > 0, markers: op, verdict: op.length ? 'فيه رأي' : 'معلومة' };
+  }
+  function exaggerations(n) {
+    var out = [], i, j;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var b = state.items[i].body || '';
+      for (j = 0; j < ABSOLUTE.length; j++) {
+        if (b.indexOf(ABSOLUTE[j]) >= 0) { out.push({ id: state.items[i].id, title: state.items[i].title, word: ABSOLUTE[j], source: state.items[i].source }); break; }
+      }
+    }
+    return out;
+  }
+
+  /* ---- 338: إسرائيليات ---- */
+  var ISRAILI = ['كعب الأحبار', 'وهب بن منبه', 'الإسرائيليات', 'بنو إسرائيل', 'التوراة', 'الإنجيل'];
+  function israiliyat(n) {
+    var out = [], i, j;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var b = (state.items[i].title || '') + ' ' + (state.items[i].body || '');
+      for (j = 0; j < ISRAILI.length; j++) {
+        if (b.indexOf(ISRAILI[j]) >= 0) {
+          out.push({ id: state.items[i].id, title: state.items[i].title, marker: ISRAILI[j], hasSource: !!state.items[i].source });
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  /* ---- 341: الغريب (كلمات نادرة) ---- */
+  function gharibWords(n) {
+    var rows = [], i;
+    for (i = 0; i < state.terms.length; i++) {
+      var t = state.terms[i];
+      if (t.length < 4) continue;
+      var df = state.dfArr ? state.dfArr[i] : 0;
+      if (df >= 1 && df <= 2) rows.push({ word: t, docs: df });
+      if (rows.length > 4000) break;
+    }
+    return rows.slice(0, n || 15);
+  }
+
+  /* ---- 352: الكروت اللي بتفشل فيها ---- */
+  function failingCards(n) {
+    var db = jget('noor_ai_mistakes', {});
+    var rows = [], k;
+    for (k in db) {
+      if (!db.hasOwnProperty(k)) continue;
+      var rec = state.items[state.byId[k]];
+      if (!rec) continue;
+      var tot = (db[k].ok || 0) + (db[k].no || 0);
+      rows.push({ id: k, title: rec.title, section: rec.section, wrong: db[k].no || 0, rate: tot ? Math.round((db[k].no || 0) * 100 / tot) : 0 });
+    }
+    rows.sort(function (a, b) { return b.rate - a.rate || b.wrong - a.wrong; });
+    return rows.slice(0, n || 10);
+  }
+
+  /* ---- 368: عنوان للكارت ---- */
+  function suggestTitle(body) {
+    var t = String(body || '').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    var first = t.split(/[.،:؟]/)[0].trim();
+    if (first.length >= 8 && first.length <= 60) return first;
+    var words = first.split(' ');
+    var out = '';
+    for (var i = 0; i < words.length && (out + ' ' + words[i]).trim().length <= 55; i++) out = (out ? out + ' ' : '') + words[i];
+    return out || first.slice(0, 55);
+  }
+
+  /* ---- 383: تلميح للسؤال ---- */
+  function hintFor(question) {
+    var ans = (question && (question.answer || (question.options && question.options[0]))) || '';
+    if (!ans) return '';
+    var words = String(ans).split(/\s+/);
+    var first = words[0] || '';
+    return 'بيبدأ بـ «' + first.slice(0, 2) + '…» وطوله ' + String(ans).length + ' حرف، ' + words.length + ' كلمة.';
+  }
+
+  /* ---- 386: صعوبة على مقاسك ---- */
+  function difficultyForYou(section) {
+    var rows = failingCards(50);
+    var pick = rows.filter(function (r) { return !section || r.section === section; });
+    var avg = pick.length ? Math.round(pick.reduce(function (a, b) { return a + b.rate; }, 0) / pick.length) : 0;
+    var level = avg >= 60 ? 'صعب عليك' : avg >= 30 ? 'متوسط' : 'سهل';
+    return { section: section || 'كل الأقسام', rate: avg, level: level, samples: pick.length };
+  }
+
+  /* ---- 262 / 540: إدخال صوتي بمحرك الجهاز (لو متاح) ---- */
+  function voiceSupport() {
+    if (typeof window === 'undefined') return false;
+    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  }
+  function listenOnce(cb, opts) {
+    opts = opts || {};
+    if (typeof window === 'undefined') { if (cb) cb({ ok: false, reason: 'مش متاح' }); return null; }
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) { if (cb) cb({ ok: false, reason: 'جهازك مش بيدعم الإدخال الصوتي' }); return null; }
+    var r;
+    try {
+      r = new Rec();
+      r.lang = opts.lang || 'ar-EG';
+      r.interimResults = false;
+      r.maxAlternatives = 1;
+      r.onresult = function (e) {
+        var txt = '';
+        try { txt = e.results[0][0].transcript; } catch (err) { txt = ''; }
+        if (cb) cb({ ok: !!txt, text: txt });
+      };
+      r.onerror = function (e) { if (cb) cb({ ok: false, reason: (e && e.error) || 'خطأ في المايك' }); };
+      r.onend = function () { if (cb) cb({ ok: false, reason: 'خلص من غير نتيجة' }); };
+      r.start();
+    } catch (e) { if (cb) cb({ ok: false, reason: 'مش قادر أشغّل المايك' }); return null; }
+    return r;
+  }
+
+  /* ---- 565: اختبرني في X (أمر في الشات) ---- */
+  function parseQuizCommand(text) {
+    var t = String(text || '').trim();
+    var m = t.match(/^(اختبرني|امتحني|اسألني)\s*(في|عن|على)?\s*(.*)$/);
+    if (!m) return null;
+    var topic = (m[3] || '').trim();
+    return { command: 'quiz', topic: topic, count: 3 };
+  }
+  function quizOnTopic(topic, n) {
+    var qs = [];
+    if (topic) {
+      var r = search(topic, { limit: 20 });
+      for (var i = 0; i < r.results.length && qs.length < (n || 3); i++) {
+        var q = null;
+        try { q = makeQuestion(r.results[i].id, 'mcq'); } catch (e) { q = null; }
+        if (q) qs.push(q);
+      }
+    }
+    if (!qs.length) qs = nativeQuiz(n || 3, topic) || [];
+    if (!qs.length) qs = quizFromRecent(n || 3);
+    return qs;
+  }
+
+  /* ============================================ 50. حزمة تالتة: سلامة المحتوى والاختبار */
+  var EXAM_KEY = 'noor_ai_exam';
+
+  /* ---- 432: كمّل الاختبار ---- */
+  function saveExam(state2) {
+    if (!state2 || !state2.questions || !state2.questions.length) { jset(EXAM_KEY, null); return false; }
+    return jset(EXAM_KEY, { at: Date.now(), index: state2.index || 0, right: state2.right || 0, questions: state2.questions });
+  }
+  function resumeExam(maxAgeHours) {
+    var st = jget(EXAM_KEY, null);
+    if (!st || !st.questions || !st.questions.length) return null;
+    var age = (Date.now() - (st.at || 0)) / 3600000;
+    if (age > (maxAgeHours || 24)) { jset(EXAM_KEY, null); return null; }
+    var left = st.questions.length - (st.index || 0);
+    if (left <= 0) { jset(EXAM_KEY, null); return null; }
+    return { index: st.index || 0, right: st.right || 0, total: st.questions.length, left: left,
+             next: st.questions[st.index || 0], questions: st.questions };
+  }
+  function clearExam() { return jset(EXAM_KEY, null); }
+
+  /* ---- 342: تاريخ مش مطابق ---- */
+  function dateMismatches(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var r = state.items[i], d = (r.date || '').trim();
+      if (!d) continue;
+      var m = d.match(/(\d{4})\s*[-/]\s*(\d{1,2})\s*[-/]\s*(\d{1,2})/);
+      if (m) {
+        var y = +m[1], mo = +m[2], day = +m[3];
+        if (mo < 1 || mo > 12 || day < 1 || day > 31) { out.push({ id: r.id, title: r.title, date: d, issue: 'تاريخ مستحيل' }); continue; }
+        if (y >= 1300 && y <= 1500) { out.push({ id: r.id, title: r.title, date: d, issue: 'سنة هجرية مكتوبة كأنها ميلادية' }); continue; }
+        if (y < 600 || y > 2100) { out.push({ id: r.id, title: r.title, date: d, issue: 'سنة خارج المدى المعقول' }); }
+      } else if (!/^\d+$/.test(d) && d.length > 2) {
+        out.push({ id: r.id, title: r.title, date: d, issue: 'صيغة تاريخ غير مفهومة' });
+      }
+    }
+    return out;
+  }
+
+  /* ---- 411: رقم صفحة غلط ---- */
+  function pageIssues(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var r = state.items[i];
+      var hay = (r.source || '') + ' ' + (r.body || '').slice(0, 200);
+      var m = hay.match(/(صفحة|ص\.?)\s*(\d{1,5})/);
+      if (!m) continue;
+      var pg = +m[2];
+      if (pg === 0) out.push({ id: r.id, title: r.title, page: pg, issue: 'صفحة صفر' });
+      else if (pg > 10000) out.push({ id: r.id, title: r.title, page: pg, issue: 'رقم صفحة مستبعد' });
+    }
+    return out;
+  }
+
+  /* ---- 288: وحّد الأسماء ---- */
+  function unifyNames(n) {
+    var groups = {}, i;
+    for (i = 0; i < state.items.length; i++) {
+      var t = (state.items[i].title || '').trim();
+      if (!t) continue;
+      var key = rootKey(t.split(/\s+/)[0] || t);
+      if (!key) continue;
+      if (!groups[key]) groups[key] = {};
+      groups[key][t] = (groups[key][t] || 0) + 1;
+    }
+    var out = [];
+    for (var k in groups) {
+      if (!groups.hasOwnProperty(k)) continue;
+      var names = Object.keys(groups[k]);
+      if (names.length >= 2 && names.length <= 12) {
+        out.push({ key: k, names: names.slice(0, 8), count: names.length });
+        if (out.length >= (n || 10)) break;
+      }
+    }
+    return out;
+  }
+
+  /* ---- 308: صحّح المصطلحات / 335: حروف مكسورة ---- */
+  var TERM_FIX = { 'القرأن': 'القرآن', 'القران': 'القرآن', 'الحديث الشريفه': 'الأحاديث الشريفة',
+    'صلي الله عليه وسلم': 'صلى الله عليه وسلم', 'انشاء الله': 'إن شاء الله', 'إنشالله': 'إن شاء الله',
+    'إبن': 'ابن', 'إسم': 'اسم', 'إبنه': 'ابنته', 'الشيخان': 'الشيخان' };
+  function fixTerms(text) {
+    var t = String(text || ''), changed = [];
+    for (var bad in TERM_FIX) {
+      if (!TERM_FIX.hasOwnProperty(bad)) continue;
+      if (t.indexOf(bad) >= 0) { t = t.split(bad).join(TERM_FIX[bad]); changed.push({ from: bad, to: TERM_FIX[bad] }); }
+    }
+    return { text: t, changed: changed };
+  }
+  function brokenText(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var b = state.items[i].body || '';
+      var issues = [];
+      if (/\uFFFD/.test(b)) issues.push('حروف مكسورة');
+      if (/[\u0600-\u06FF][a-zA-Z]|[a-zA-Z][\u0600-\u06FF]/.test(b)) issues.push('عربي ولاتيني ملزوقين');
+      if (/\S{45,}/.test(b)) issues.push('كلمة طويلة بلا مسافات');
+      if (/\s{4,}/.test(b)) issues.push('مسافات زيادة');
+      if (issues.length) out.push({ id: state.items[i].id, title: state.items[i].title, issues: issues.join(' · ') });
+    }
+    return out;
+  }
+
+  /* ---- 373: كارت مخلوط / 385: سؤال مش سؤال ---- */
+  function mixedCards(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var b = state.items[i].body || '';
+      var topics = {};
+      var toks = tokens(b);
+      for (var k = 0; k < toks.length; k++) topics[rootKey(toks[k])] = 1;
+      var sentences = b.split(/[.؟!]/).filter(function (x) { return x.trim().length > 25; });
+      if (sentences.length >= 4 && Object.keys(topics).length > 60) {
+        out.push({ id: state.items[i].id, title: state.items[i].title, sentences: sentences.length, distinct: Object.keys(topics).length });
+      }
+    }
+    return out;
+  }
+  function badQuestions(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 10); i++) {
+      var t = (state.items[i].title || '').trim();
+      if (!t) continue;
+      if (t.indexOf('؟') >= 0 && t.length < 12) out.push({ id: state.items[i].id, title: t, issue: 'سؤال قصير جدًا' });
+      else if (/\?{2,}|؟{2,}/.test(t)) out.push({ id: state.items[i].id, title: t, issue: 'علامات استفهام مكررة' });
+      else if (/^(سؤال|ما|ماذا)\s*$/.test(t)) out.push({ id: state.items[i].id, title: t, issue: 'سؤال ناقص' });
+    }
+    return out;
+  }
+
+  /* ---- 349: وقت الكارت ---- */
+  function readingTime(itemId) {
+    var rec = state.items[state.byId[itemId]];
+    if (!rec) return null;
+    var words = (rec.body || '').split(/\s+/).filter(Boolean).length;
+    var sec = Math.max(3, Math.round(words / 3.3));   // ~٢٠٠ كلمة/دقيقة
+    return { id: rec.id, words: words, seconds: sec, label: sec < 60 ? sec + ' ثانية' : Math.round(sec / 60) + ' دقيقة' };
+  }
+
+  /* ---- 350: كلمة ومعناها ---- */
+  function glossary(n) {
+    var out = [], i;
+    for (i = 0; i < state.items.length && out.length < (n || 15); i++) {
+      var b = state.items[i].body || '';
+      var m = b.match(/^([\u0600-\u06FF][\u0600-\u06FF\s]{2,25})\s*[:：]\s*(.{5,120})/);
+      if (m) out.push({ term: m[1].trim(), meaning: m[2].trim(), from: state.items[i].title });
+    }
+    return out;
+  }
+
+  /* ---- 351 / 356: مثال من القرآن والآية بالمعنى ---- */
+  function quranExample(topic, n) {
+    var res = [];
+    try { res = search(topic || '', { limit: 40 }).results || []; } catch (e) { res = []; }
+    var out = [];
+    for (var i = 0; i < res.length && out.length < (n || 5); i++) {
+      var rec = state.items[state.byId[res[i].id]];
+      if (!rec) continue;
+      var isQuran = (rec.type || '').indexOf('ايه') >= 0 || /سورة|آية|قال تعالى/.test((rec.body || '') + (rec.source || ''));
+      if (isQuran) out.push({ id: rec.id, title: rec.title, text: (rec.body || '').slice(0, 200), source: rec.source });
+    }
+    return out;
+  }
+  function verseByMeaning(q, n) {
+    var words = tokens(q || '');
+    var syn = [];
+    for (var i = 0; i < words.length; i++) {
+      var s = SYNONYMS[words[i]];
+      if (s && s.length) syn = syn.concat(s);
+    }
+    var query = (words.join(' ') + ' ' + syn.join(' ')).trim();
+    return quranExample(query, n);
+  }
+
+  /* ---- 282: الفجوة ---- */
+  function gaps(n) {
+    var secs = {}, i;
+    for (i = 0; i < state.items.length; i++) {
+      var s = state.items[i].section || 'بلا قسم';
+      if (!secs[s]) secs[s] = { section: s, cards: 0, chars: 0, sources: {} };
+      secs[s].cards++;
+      secs[s].chars += (state.items[i].body || '').length;
+      if (state.items[i].source) secs[s].sources[state.items[i].source] = 1;
+    }
+    var rows = [];
+    for (var k in secs) if (secs[k].hasOwnProperty('cards')) {
+      rows.push({ section: k, cards: secs[k].cards, avgLen: Math.round(secs[k].chars / secs[k].cards), sources: Object.keys(secs[k].sources).length });
+    }
+    rows.sort(function (a, b) { return a.cards - b.cards || a.avgLen - b.avgLen; });
+    return rows.slice(0, n || 10);
+  }
+
+  /* ---- 280: خطة السؤال المركب ---- */
+  function compoundPlan(topic) {
+    var steps = [];
+    var t = topic || '';
+    steps.push({ step: 1, ask: 'إيه التعريف الأساسي لـ«' + (t || 'الموضوع') + '»؟' });
+    steps.push({ step: 2, ask: 'إيه الأدلة أو النصوص اللي ذكرها المحتوى؟' });
+    steps.push({ step: 3, ask: 'إيه الأنواع أو الأقسام اللي ذكرها؟' });
+    steps.push({ step: 4, ask: 'إيه اللي المحتوى ما ذكرهوش؟ (وهنا نقول «غير مذكور»)' });
+    return { topic: t, steps: steps };
+  }
+
+  /* ---- 343: اسألني أوضح ---- */
+  function clarify(q) {
+    var u = null;
+    try { u = understand(q); } catch (e) { u = null; }
+    var out = [];
+    if (u && u.entities && u.entities.length > 1) {
+      out.push('تقصد مين فيهم: ' + u.entities.slice(0, 4).join(' · ') + '؟');
+    }
+    if (u && u.qtype === 'unknown') out.push('سؤالك مش واضح لي — تحب أسألك عن: ' + (suggest(q, 3) || []).join(' · ') + '؟');
+    var r = search(q || '', { limit: 3 });
+    if (r.results && r.results.length >= 2) {
+      out.push('فيه أكتر من إجابة — أنهي واحد: ' + r.results.slice(0, 3).map(function (x) { return x.title; }).join(' · ') + '؟');
+    }
+    if (!out.length) out.push('سؤالك واضح — مفيش حاجة محتاجة توضيح.');
+    return out;
+  }
+
+  /* ---- 381 / 382: حجم الداتا ---- */
+  function dataFootprint() {
+    var terms = state.terms.length;
+    var pairs = state.flat ? Math.floor(state.flat.length / 2) : 0;
+    var bytes = 0;
+    if (state.flat) bytes += state.flat.byteLength || (state.flat.length * 4);
+    if (state.postStart) bytes += state.postStart.byteLength || (state.postStart.length * 4);
+    if (state.dfArr) bytes += state.dfArr.byteLength || (state.dfArr.length * 4);
+    if (state.docLen) bytes += state.docLen.byteLength || (state.docLen.length * 4);
+    var termChars = 0;
+    for (var i = 0; i < state.terms.length; i++) termChars += state.terms[i].length;
+    return { docs: state.items.length, terms: terms, pairs: pairs,
+             indexBytes: bytes, termsKB: Math.round(termChars / 1024),
+             perDocBytes: state.items.length ? Math.round(bytes / state.items.length) : 0 };
+  }
+
   return {
     VERSION: VERSION,
     // أدوات نصية
@@ -4396,6 +5027,19 @@
     commonMistakes: commonMistakes, isoWeek: isoWeek, weeklyChallenge: weeklyChallenge, questionOfWeek: questionOfWeek,
     threeFacts: threeFacts, prophetSummary: prophetSummary, splitToCards: splitToCards, steps: steps,
     colloquialIn: colloquialIn, toLatin: toLatin, expandAbbr: expandAbbr, nativeQuiz: nativeQuiz,
+    logQuestion: logQuestion, questionCoverage: questionCoverage, adhkarOrder: adhkarOrder,
+    detectNegation: detectNegation, detectConditional: detectConditional, contentFixes: contentFixes,
+    smartOrder: smartOrder, timeBudget: timeBudget, speakSummary: speakSummary, resurface: resurface,
+    qaCards: qaCards, fixTyping: fixTyping, twoCardQuestion: twoCardQuestion, storyMap: storyMap,
+    incompleteCards: incompleteCards, opinionOrFact: opinionOrFact, exaggerations: exaggerations,
+    israiliyat: israiliyat, gharibWords: gharibWords, failingCards: failingCards,
+    suggestTitle: suggestTitle, hintFor: hintFor, difficultyForYou: difficultyForYou,
+    voiceSupport: voiceSupport, listenOnce: listenOnce, parseQuizCommand: parseQuizCommand, quizOnTopic: quizOnTopic,
+    saveExam: saveExam, resumeExam: resumeExam, clearExam: clearExam,
+    dateMismatches: dateMismatches, pageIssues: pageIssues, unifyNames: unifyNames,
+    fixTerms: fixTerms, brokenText: brokenText, mixedCards: mixedCards, badQuestions: badQuestions,
+    readingTime: readingTime, glossary: glossary, quranExample: quranExample, verseByMeaning: verseByMeaning,
+    gaps: gaps, compoundPlan: compoundPlan, clarify: clarify, dataFootprint: dataFootprint,
     get items() { return state.items; },
     get built() { return state.built; },
     understand: understand,
