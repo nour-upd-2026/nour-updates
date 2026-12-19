@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 43,
+"v": 44,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -917,7 +917,25 @@
 "data/read/790_sahabi_sahabi_khuzayma.js",
 "data/read/791_sahabi_sahabi_usayd_hudayr.js",
 "data/read/792_sahabi_sahabi_rabia_aslami.js",
-"data/read/793_sahabi_sahabi_ibn_samura.js"
+"data/read/793_sahabi_sahabi_ibn_samura.js",
+"data/read/1088_sahabi_shaddad_aws.js",
+"data/read/1089_sahabi_awf_malik.js",
+"data/read/1090_sahabi_abu_malik_ashari.js",
+"data/read/1091_sahabi_mahmud_labid.js",
+"data/read/1092_sahabi_kab_bahzi.js",
+"data/read/1093_sahabi_ibn_shakhir.js",
+"data/read/1094_sahabi_farwa_musayk.js",
+"data/read/1095_sahabi_aidh_muzani.js",
+"data/read/1096_sahabi_bilal.js",
+"data/read/1097_sahabi_salman.js",
+"data/read/1098_sahabi_khalid.js",
+"data/read/1099_sahabi_abu_ubaydah.js",
+"data/read/1100_sahabi_hamza.js",
+"data/read/1101_sahabi_musab.js",
+"data/read/1102_g_exp2_11782.js",
+"data/read/1103_g_exp2_11783.js",
+"data/read/1104_g_exp2_11784.js",
+"data/read/1105_g_exp2_11787.js"
 ],
 "files": [
 {
@@ -1728,22 +1746,22 @@
 {
 "path": "data/read/115_g_content_b1.js",
 "kind": "content",
-"bytes": 2446,
-"sha256": "4757d78e9b525ea0d291cc759c9b2941c1a29d42dd5e99dcff60d22328157380",
+"bytes": 5014,
+"sha256": "2db745aac02951061a0c5b1c9728e755d9cff3b6fe6049d7f79cf715dad06ec8",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/115_g_content_b1.js"
 },
 {
 "path": "data/read/116_g_content_b1.js",
 "kind": "content",
-"bytes": 3205,
-"sha256": "37102cbec1dc70476b7db55fd828ccf816bc88c07e1255c84327cc16a5efc6ea",
+"bytes": 5019,
+"sha256": "9979824f14a7f1f6baf81379a45f084107f2c8b604bed3cc9905925b4f365ff3",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/116_g_content_b1.js"
 },
 {
 "path": "data/read/117_g_content_b1.js",
 "kind": "content",
-"bytes": 3444,
-"sha256": "66387eafc46f29bfce84b9307feece60cec9d24894fcb5a82e7cd1a5c4e0bcdb",
+"bytes": 5814,
+"sha256": "6bb251755b3be258c86e663a9cb653e60bd2219ed7c6fbcbafb68bcea4fad77a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/117_g_content_b1.js"
 },
 {
@@ -1763,36 +1781,36 @@
 {
 "path": "data/read/120_g_content_b1.js",
 "kind": "content",
-"bytes": 2070,
-"sha256": "ca47b44c4c22eaf68be8f73bd23f4a28e1b56218321328d299ab91b9e1a6543a",
+"bytes": 4718,
+"sha256": "0bee5529b1363bd7a70c332e896f632708ce1e1c5d3758e374c2290c5e3b2942",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/120_g_content_b1.js"
 },
 {
 "path": "data/read/121_g_content_b1.js",
 "kind": "content",
-"bytes": 1986,
-"sha256": "0a2c75fa01d3951de8b130d3aea9f2cda3ec3b658e40d2f35f85530b79d75a74",
+"bytes": 4453,
+"sha256": "78415c84ccc7e73f21918f92c774862bf16323f7431c339b2af458a408ce061b",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/121_g_content_b1.js"
 },
 {
 "path": "data/read/122_g_content_b1.js",
 "kind": "content",
-"bytes": 2086,
-"sha256": "fef5666da24b67dcb7e69d43a2663ac151647f5ea59f790e1ad778b8434ff0ee",
+"bytes": 5263,
+"sha256": "ef3b0a604bb3d6f9bf4d95cc54bd68a5344b337c8b0d022d9943606dd3e1304b",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/122_g_content_b1.js"
 },
 {
 "path": "data/read/123_g_content_b1.js",
 "kind": "content",
-"bytes": 2193,
-"sha256": "c8476ee710e4acedb8502a9ed0900bdbe1c1a11252b7cb24d7e9553e625339e5",
+"bytes": 4487,
+"sha256": "a65e5a84b079078978fdbb4afe2b3bc51bf8d3f214a553259aff184caef55103",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/123_g_content_b1.js"
 },
 {
 "path": "data/read/124_g_b2.js",
 "kind": "content",
-"bytes": 2629,
-"sha256": "ffc0e0d8a97c6334b7dd72b648162c46ff3462a7c03dd5ef67a735a4343104c5",
+"bytes": 4718,
+"sha256": "7311fd9e8e64eeb108e359c9aef84a0c633f49f00ae052e11fedab4ee3e98206",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/124_g_b2.js"
 },
 {
@@ -2015,134 +2033,134 @@
 {
 "path": "data/read/157_g_sahabi_abubakr.js",
 "kind": "content",
-"bytes": 22415,
-"sha256": "8bc77979006464f401cf70553121ab234385c20f8eb70f06194b71bd602e8c11",
+"bytes": 25613,
+"sha256": "8d802bfaa693b96c84034ca01008283b6c3c44e3593ea8455f41d4ab091e10a5",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/157_g_sahabi_abubakr.js"
 },
 {
 "path": "data/read/158_g_sahabi_omar.js",
 "kind": "content",
-"bytes": 14186,
-"sha256": "2d356e9e71eea40da14c5ddd8dff308fbce993e647cafa1138a5f23b2a8d08d3",
+"bytes": 15039,
+"sha256": "231c83aeb142adb4514d90b042477541eafd31e0ee9e9d0cef99a60c8bb0cdf3",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/158_g_sahabi_omar.js"
 },
 {
 "path": "data/read/159_g_sahabi_othman.js",
 "kind": "content",
-"bytes": 7807,
-"sha256": "5374ba8ccb2ca53b8cfe76b0e9cf4acc5eeb6f2c8b856c0562b25116e477dc6e",
+"bytes": 7660,
+"sha256": "9929db20a9f1470abc305718ca66627b8a6549b7647a174b3398739232607dc3",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/159_g_sahabi_othman.js"
 },
 {
 "path": "data/read/160_g_sahabi_khadija.js",
 "kind": "content",
-"bytes": 14991,
-"sha256": "d43f9bc7c3179acd800f08e95733fc3c8b10ad4ca94cf12111e796feab00518f",
+"bytes": 16702,
+"sha256": "ad1d82953f6a9c19b3beb7c812673646228c27ca3e0977b8692e80fb1fde5a06",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/160_g_sahabi_khadija.js"
 },
 {
 "path": "data/read/161_g_sahabi_aisha.js",
 "kind": "content",
-"bytes": 16531,
-"sha256": "bf992aa8d061a451c2badfedc9897e56c861b3e12319e9d7e89f8b4824d2dd40",
+"bytes": 18628,
+"sha256": "594881767b19458bcb325dcc63cd724e0d5a10fa194b032b3cb6641b2698db1c",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/161_g_sahabi_aisha.js"
 },
 {
 "path": "data/read/162_g_sahabi_fatima.js",
 "kind": "content",
-"bytes": 13887,
-"sha256": "b965aa785ed1dabbc8a03b17760f4a23a8ae810e110f4365fde6eee90f15645c",
+"bytes": 15860,
+"sha256": "0a177211a83281962313610acbbfbab3d825e5840b17411312b40c3d0b5ed225",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/162_g_sahabi_fatima.js"
 },
 {
 "path": "data/read/163_g_sahabi_hafsa.js",
 "kind": "content",
-"bytes": 14145,
-"sha256": "d287b9ddd478b5e1143fbdb68c92b4bc225fd2f53f4c2c488d2e23ae0f9ebfb3",
+"bytes": 14973,
+"sha256": "16afeae1aa4134725776f74e444ac16a35d6308da65da9e3658854a1ca1dcb6a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/163_g_sahabi_hafsa.js"
 },
 {
 "path": "data/read/164_g_sahabi_zaynab.js",
 "kind": "content",
-"bytes": 14802,
-"sha256": "6b782878d80105e5a374fc45b3d136d85ed3124b09e2c578b24305ce7af4a362",
+"bytes": 15690,
+"sha256": "163e2b22c056595b97a86b5660936bef6ef93f189d0e221ade11c6af55bac953",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/164_g_sahabi_zaynab.js"
 },
 {
 "path": "data/read/165_g_sahabi_umm_salama.js",
 "kind": "content",
-"bytes": 16271,
-"sha256": "db42d06dbaa7227344a1398265f905fec4972f34e027f7295db2576c741411bc",
+"bytes": 17086,
+"sha256": "cac66bedb7e1f42b2d7020519de7476596a114db1009021ec48a245ff61602cb",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/165_g_sahabi_umm_salama.js"
 },
 {
 "path": "data/read/166_g_sahabi_safiyya.js",
 "kind": "content",
-"bytes": 8594,
-"sha256": "cddf35e42832ebec64a34664a72d1ebc3e4837a665079c1bec36b756fecc112b",
+"bytes": 9603,
+"sha256": "798966bcc9080c3b102e6e11d123faeada60820fb741de8d741997feeee531bd",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/166_g_sahabi_safiyya.js"
 },
 {
 "path": "data/read/167_g_sahabi_mariya.js",
 "kind": "content",
-"bytes": 9877,
-"sha256": "cef01329a4acd8ee902d5154983db31d1269802dd3e4730e35328918102cb066",
+"bytes": 11020,
+"sha256": "c58254c4390f547a52f0a9f7f859ddc18327eb972340683b1588c8ed14ae0b21",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/167_g_sahabi_mariya.js"
 },
 {
 "path": "data/read/168_g_sahabi_abu_hurayra.js",
 "kind": "content",
-"bytes": 10737,
-"sha256": "ada419d8d2344d1022d532a4b61082501a2fb1fc8078ed86b27fb2e0ffeef224",
+"bytes": 12696,
+"sha256": "84f61b19a5f410a2a9b2f59cf07a8d09bcea082eda5878eea46f726b857d033d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/168_g_sahabi_abu_hurayra.js"
 },
 {
 "path": "data/read/169_g_sahabi_ibn_abbas.js",
 "kind": "content",
-"bytes": 9519,
-"sha256": "70c131c0d8fbc2a9f6ece548ab32aec2134bc6efe39be4e00a7d34ed461aa5dc",
+"bytes": 11068,
+"sha256": "3e5b414b5a6922fc151f3f167cc4100ad24196825e062fbf24c11dfc7dcc4113",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/169_g_sahabi_ibn_abbas.js"
 },
 {
 "path": "data/read/170_g_sahabi_ibn_masud.js",
 "kind": "content",
-"bytes": 9230,
-"sha256": "7fed2c8610b23258bb15aac3df73c72871842edb241950697b769948e9762d3d",
+"bytes": 11277,
+"sha256": "dea41c908584e29d779a18e4b29510dfc00af246a7a3c44e609e76140f778ff5",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/170_g_sahabi_ibn_masud.js"
 },
 {
 "path": "data/read/171_g_sahabi_muadh.js",
 "kind": "content",
-"bytes": 10025,
-"sha256": "e6766dbedf7b86991022f460b4c246276669e6648b878ebb06666fed2e3622b5",
+"bytes": 12492,
+"sha256": "de709e740dbbb13ee7ede2cb8917857e72473b0567f2eae2d0f1f69d99cbd013",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/171_g_sahabi_muadh.js"
 },
 {
 "path": "data/read/172_g_sahabi_zayd_thabit.js",
 "kind": "content",
-"bytes": 9755,
-"sha256": "56f9b649e51675f9658ec658ac8ed8034f271ee79ec5890bde2e9cf52991605d",
+"bytes": 12241,
+"sha256": "af1024f58888a334aadfed7388bc1c45512b77f430f6992b3ea181e05de8a711",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/172_g_sahabi_zayd_thabit.js"
 },
 {
 "path": "data/read/173_g_sahabi_saad_muadh.js",
 "kind": "content",
-"bytes": 9605,
-"sha256": "84ecb63032199034ed49e57fdc58a8af2443d76332db91ca19800672dc0b11df",
+"bytes": 10677,
+"sha256": "3c2e3ee09420bdd0a677742e99373e2dbbe20b322bfef86642ce8bc1698b8624",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/173_g_sahabi_saad_muadh.js"
 },
 {
 "path": "data/read/174_g_sahabi_abu_dhar.js",
 "kind": "content",
-"bytes": 10238,
-"sha256": "861ed7aac45c93f6312d1e47929bf62153dbd3187bfc1c955983892268dd9889",
+"bytes": 11471,
+"sha256": "3881d56ddf9b29033afddfb696a327b3409d9ed9d81666cd992d07b7c6d50611",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/174_g_sahabi_abu_dhar.js"
 },
 {
 "path": "data/read/175_g_sahabi_saad_abi_waqqas.js",
 "kind": "content",
-"bytes": 9113,
-"sha256": "f5b65959338f262d027928b154e27a830b756e24b6466e885c57aa4f034970f7",
+"bytes": 10069,
+"sha256": "63bcc7e80c955ea553064457eaa6815eba17d2adebcb2fa16a148b1f1c11a54a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/175_g_sahabi_saad_abi_waqqas.js"
 },
 {
@@ -2155,15 +2173,15 @@
 {
 "path": "data/read/177_g_sahabi_zubayr.js",
 "kind": "content",
-"bytes": 8309,
-"sha256": "87aa89618be82ac30fcd285c6bfb0ba9913fbcb7189c981eade9b4ee17ca357a",
+"bytes": 9343,
+"sha256": "cd619f2dceff56c9d0a9aeb7f610dc10d0036f918f6d797806782cd138fd5f21",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/177_g_sahabi_zubayr.js"
 },
 {
 "path": "data/read/178_g_sahabi_abdurrahman_awf.js",
 "kind": "content",
-"bytes": 8515,
-"sha256": "063604e22efcb91b68517facba6bb118d95d7e4155a45f5732037a980b300512",
+"bytes": 9582,
+"sha256": "7fd795d2d68f88ca1e75c9509c14678457a2b4859ac85301b8e42c2b5a4ad063",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/178_g_sahabi_abdurrahman_awf.js"
 },
 {
@@ -2176,8 +2194,8 @@
 {
 "path": "data/read/180_g_sahabi_anas.js",
 "kind": "content",
-"bytes": 8173,
-"sha256": "77c321e4f1c39f3f6a684a98a51818a30cddcc8f1bf382d5bc3b18b894afbc60",
+"bytes": 10177,
+"sha256": "bc381a24da84864abc0b37e2675042014210d5e6f73025d496a6c04e5317b883",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/180_g_sahabi_anas.js"
 },
 {
@@ -2204,15 +2222,15 @@
 {
 "path": "data/read/184_g_sahabi_ibn_omar.js",
 "kind": "content",
-"bytes": 8028,
-"sha256": "bd9bc84cd0041f62f7f963fd8f64adbbbd15b98f6cdb6729c603e9c37da65d3a",
+"bytes": 9207,
+"sha256": "86d71def10861e499076dee8c32c3fceb58e80ef12f48ffbc1e802144dc904df",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/184_g_sahabi_ibn_omar.js"
 },
 {
 "path": "data/read/185_g_sahabi_abu_ayyub.js",
 "kind": "content",
-"bytes": 8519,
-"sha256": "eac65a7045b5f8cdebc9169d4299025e9dff4c9b0457de92a662409d7a5e9033",
+"bytes": 9635,
+"sha256": "e15206f2c6777970686e556c7eeb331bf1cd5a83ad666e9c121e73d1e7a08573",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/185_g_sahabi_abu_ayyub.js"
 },
 {
@@ -2239,22 +2257,22 @@
 {
 "path": "data/read/189_g_sahabi_abdullah_salam.js",
 "kind": "content",
-"bytes": 8650,
-"sha256": "d7adeafaca32f84ad5dd445f180165466648335cc964b45ab0146ba05b680f30",
+"bytes": 9771,
+"sha256": "eac85f85ad73b429462b90681fef11a8cde5ccc1b5b0a0913200ebea87ce1a40",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/189_g_sahabi_abdullah_salam.js"
 },
 {
 "path": "data/read/190_g_sahabi_abu_darda.js",
 "kind": "content",
-"bytes": 7276,
-"sha256": "df61586122f4322c3ee522cb57a8bd02a5bb86032b590f8c593be39a11d2e27b",
+"bytes": 8358,
+"sha256": "54cf0309fa36833d0a764daff467f0b50e177f908c2ebf6fabda05d092c42ee8",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/190_g_sahabi_abu_darda.js"
 },
 {
 "path": "data/read/191_g_sahabi_ammar.js",
 "kind": "content",
-"bytes": 8476,
-"sha256": "cb08162606c44aeb4c02463699c676116313ffcb469e16ef02efb735a89d2d18",
+"bytes": 9547,
+"sha256": "2b8ad3009975be57649ba0aff88ce57f99718b27c5db58271a7934501eb92c6a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/191_g_sahabi_ammar.js"
 },
 {
@@ -2274,22 +2292,22 @@
 {
 "path": "data/read/194_g_sahabi_abu_musa.js",
 "kind": "content",
-"bytes": 7485,
-"sha256": "883eff8b4bce3b584adae23ddf1b9081996b8ca2d926ac67f4a22f6982683b88",
+"bytes": 8595,
+"sha256": "176d65125e6f2aed815fca222a6c39566b715805736bbe3adeaae9baa4749333",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/194_g_sahabi_abu_musa.js"
 },
 {
 "path": "data/read/195_g_sahabi_baraa.js",
 "kind": "content",
-"bytes": 7578,
-"sha256": "fed4b0e5945b0253c4d41dd5cea68319c27d8181b17eb75b9383530d48a7efdc",
+"bytes": 8732,
+"sha256": "d84a0f434dbdf7a8ba99e1ed41df1b59300492b080a3abf180b6e58db10519ec",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/195_g_sahabi_baraa.js"
 },
 {
 "path": "data/read/196_g_sahabi_asma.js",
 "kind": "content",
-"bytes": 8397,
-"sha256": "5d4cfa1e8aff9b37d932df7c884d01623cbe7147b575845da90398681f5721fd",
+"bytes": 9449,
+"sha256": "1a9d0aef99c8e3229ad369d507b3cd647509c80c3e59bf03bf6e60f23bbcb62d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/196_g_sahabi_asma.js"
 },
 {
@@ -2302,29 +2320,29 @@
 {
 "path": "data/read/198_g_sahabi_abu_talha.js",
 "kind": "content",
-"bytes": 7377,
-"sha256": "e0937381f89e79fc69cea45e31be5b07d1d78bbe8abc5cb796db9136ad4c1ed3",
+"bytes": 8444,
+"sha256": "82cab97cbe8addf75dd02a2ae71de8c72f33f34b9ee4534ecc2d7104b607c8b0",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/198_g_sahabi_abu_talha.js"
 },
 {
 "path": "data/read/199_g_sahabi_jabir.js",
 "kind": "content",
-"bytes": 7305,
-"sha256": "5204bb29196fbc00273f1aa4680a61f7a133262c5ce8fcc70ac5177bc44fa4b8",
+"bytes": 8334,
+"sha256": "ba3afb111c46fcb5466c4266eb0f7a291b006f236b0ddd90f83de466fdb1674a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/199_g_sahabi_jabir.js"
 },
 {
 "path": "data/read/200_g_sahabi_abu_saeed.js",
 "kind": "content",
-"bytes": 7776,
-"sha256": "3aec23b3f9e5e7eeb9012f493bd5cf88b46a595972312bf6b95e0ded94934f14",
+"bytes": 8949,
+"sha256": "346b0e8ffc98e540d722d3c7c5738b2a0e4dcfe0747cf9a46b985d29179a3eda",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/200_g_sahabi_abu_saeed.js"
 },
 {
 "path": "data/read/201_g_sahabi_hudhayfa.js",
 "kind": "content",
-"bytes": 7499,
-"sha256": "72b789f7770e4c9cc93d8e3954c898c648ea4f001a75a482a6072d34c4a6a802",
+"bytes": 8557,
+"sha256": "c44d42d19a53df4ce4e3a9d600fbb66786bae21a0986ade3ad52637427d2622a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/201_g_sahabi_hudhayfa.js"
 },
 {
@@ -2344,8 +2362,8 @@
 {
 "path": "data/read/204_g_sahabi_zayd_arqam.js",
 "kind": "content",
-"bytes": 7199,
-"sha256": "bb174a987e14403cf436f4904b5d7050d1b4964ede4dd8c50dae4b6a03934c85",
+"bytes": 7208,
+"sha256": "04fbae87d99281799f6f76ee5a0d99898c04b5155692495c1c39dafd0ea71021",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/204_g_sahabi_zayd_arqam.js"
 },
 {
@@ -2365,8 +2383,8 @@
 {
 "path": "data/read/207_g_sahabi_numan_bashir.js",
 "kind": "content",
-"bytes": 7203,
-"sha256": "c91b1bcd7fb1a0fbdcc4afc2f3024d2a17204645f5d0bcd1619af5e9862edac2",
+"bytes": 7218,
+"sha256": "f68899620a67be7cb8c54655109138f38a824dcb6f795750691b781be0929db9",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/207_g_sahabi_numan_bashir.js"
 },
 {
@@ -2379,15 +2397,15 @@
 {
 "path": "data/read/209_g_sahabi_amr_as.js",
 "kind": "content",
-"bytes": 7305,
-"sha256": "b6e39104be24cda375ebd0eb50343411761e39ba5e2195d0089f8601907cb1e3",
+"bytes": 8297,
+"sha256": "bfea7a90ce650dab49856485bc74f022844619d989dfacf4aa9d6447d0c67817",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/209_g_sahabi_amr_as.js"
 },
 {
 "path": "data/read/210_g_sahabi_mughira.js",
 "kind": "content",
-"bytes": 6382,
-"sha256": "cacd59124ebb1f987273f10c1c2efd99fbf1e9862c29c60f2a14709e72a49685",
+"bytes": 6384,
+"sha256": "cc6c853cb6d0a80d714db72cde5e573909b3a030a60bd11a0ed6a541551a88e0",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/210_g_sahabi_mughira.js"
 },
 {
@@ -6901,8 +6919,8 @@
 {
 "path": "ai/ai-engine.js",
 "kind": "ui",
-"bytes": 189674,
-"sha256": "7eee08799b3067ffa27b0e2176a20e83e2ebb18223a108c6b676c6f53d808341",
+"bytes": 220259,
+"sha256": "0b23b73136b3ac1cd9d3140f4c653aa605fc16350bb2592e0302a7c2a5b7c891",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/ai/ai-engine.js"
 },
 {
@@ -6915,15 +6933,15 @@
 {
 "path": "ai/ai-ui.js",
 "kind": "ui",
-"bytes": 44258,
-"sha256": "5fb216ca3a5cb78c3f6c8afaf900a1a0e1d46ca2d97fea1aea62221c505a2acb",
+"bytes": 56451,
+"sha256": "02ef311481f9bb4e81b40f522e6872df6d0d41f51b8c5bb6dd621b15a4a0a10a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/ai/ai-ui.js"
 },
 {
 "path": "ai/ai.css",
 "kind": "ui",
-"bytes": 5276,
-"sha256": "5dafbd8cf2ccd385391740286be4462d02e4ac4c3366ba74449925bd1483cf22",
+"bytes": 5802,
+"sha256": "28ea6f4912dd4587036f71b6b784dc62e7806dcf38869bde57f1920eedebea6d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/ai/ai.css"
 },
 {
@@ -8231,8 +8249,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 13154,
-"sha256": "e21516f3c5fe2006e9233152c99c84828ff81ee7e5f300f35e73a29f4bd7258d",
+"bytes": 13861,
+"sha256": "26f44e310e080d37e62f81bc7721cc292820d80e34f48c67ac768463e2d4bdb5",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
@@ -8329,8 +8347,8 @@
 {
 "path": "data/read/441_sahabi_sahabi_saad_ubada.js",
 "kind": "content",
-"bytes": 7830,
-"sha256": "a3c85bb979ee9bc7c5ef062a0edd89fe32dff5f8cd2b02ae55eee1e770185997",
+"bytes": 7796,
+"sha256": "53de6437838b6f2a419dd194df825fd1e083bb74c2a48ae911a501748dab5032",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/441_sahabi_sahabi_saad_ubada.js"
 },
 {
@@ -8350,15 +8368,15 @@
 {
 "path": "data/read/444_sahabi_sahabi_ibn_abi_aufi.js",
 "kind": "content",
-"bytes": 7535,
-"sha256": "222b1344bfacbab5861f878ff2585c83292cd599c68911e0241eafad164b6e74",
+"bytes": 8504,
+"sha256": "575b00f4c926beec681b1815f604bd56b72f5ca317cccbbd98d49252ec4eb0cb",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/444_sahabi_sahabi_ibn_abi_aufi.js"
 },
 {
 "path": "data/read/445_sahabi_sahabi_urwa_masud.js",
 "kind": "content",
-"bytes": 7805,
-"sha256": "6f55c7cdde73d26c5a2288df2746c43b3483f24d08efd71539e02081411e2b5a",
+"bytes": 7770,
+"sha256": "1478f52555993f6d477970c7e9e2b9746c10d069b651435eab7cf037e32514d0",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/445_sahabi_sahabi_urwa_masud.js"
 },
 {
@@ -8406,8 +8424,8 @@
 {
 "path": "data/read/452_sahabi_sahabi_ubada_samit.js",
 "kind": "content",
-"bytes": 8120,
-"sha256": "a215821020902bfe7e5c6f0e24ebd229b654c1fc340bdc197d1e10194942a6b4",
+"bytes": 8988,
+"sha256": "dd018594147eb06c85ddfdb50187ff46e5b31ba84d7f9a475dd50b7097558ac1",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/452_sahabi_sahabi_ubada_samit.js"
 },
 {
@@ -8441,8 +8459,8 @@
 {
 "path": "data/read/715_sahabi_sahabi_ibn_amr_as.js",
 "kind": "content",
-"bytes": 8438,
-"sha256": "1c600205e358d97951cd72d3852f1a5ee367ccd52aad55c56bf097b60dd22732",
+"bytes": 9407,
+"sha256": "78c55a293318356de9e28a19f5a246c653ddd69c4f1ec6a2961025533683543d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/715_sahabi_sahabi_ibn_amr_as.js"
 },
 {
@@ -8630,8 +8648,8 @@
 {
 "path": "ai/ai_features.json",
 "kind": "content",
-"bytes": 199832,
-"sha256": "fa2743e9570c0a901bf11abe9232d217a8418ce3861855374feceb1c536e2c10",
+"bytes": 200472,
+"sha256": "0b98c06c681a182bc197b8e43e1f745313a1d1552a4642b26b6c94dae5185059",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/ai/ai_features.json"
 },
 {
@@ -8640,6 +8658,132 @@
 "bytes": 3832740,
 "sha256": "751cad69effc3ca634c3c1e0edc82e5bfa38896512e321b5fbf00ad0b8fc83b3",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/chunks/games_content.js"
+},
+{
+"path": "data/read/1088_sahabi_shaddad_aws.js",
+"kind": "content",
+"bytes": 6078,
+"sha256": "f0122430183594881b633481b08bf57d3a574127cf1427e3dd8be03fa4ac7654",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1088_sahabi_shaddad_aws.js"
+},
+{
+"path": "data/read/1089_sahabi_awf_malik.js",
+"kind": "content",
+"bytes": 6331,
+"sha256": "00c8a2747e0d660e342b2c8b9aaa6d56adc221796909d1eb391ef29e99a2a31a",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1089_sahabi_awf_malik.js"
+},
+{
+"path": "data/read/1090_sahabi_abu_malik_ashari.js",
+"kind": "content",
+"bytes": 7055,
+"sha256": "73bec1a7deaba0ff228a88a86d04e0b82b21404a0e9567bb838cea363e163d99",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1090_sahabi_abu_malik_ashari.js"
+},
+{
+"path": "data/read/1091_sahabi_mahmud_labid.js",
+"kind": "content",
+"bytes": 6075,
+"sha256": "d797d7c186f7a094357a573022cfd7b81c3bc7274790f3af525f34e607fc3ceb",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1091_sahabi_mahmud_labid.js"
+},
+{
+"path": "data/read/1092_sahabi_kab_bahzi.js",
+"kind": "content",
+"bytes": 5379,
+"sha256": "32e699620c1ee67eb1ff43a3f535210ea3212870371b64993e90cb5a54b2a41a",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1092_sahabi_kab_bahzi.js"
+},
+{
+"path": "data/read/1093_sahabi_ibn_shakhir.js",
+"kind": "content",
+"bytes": 5332,
+"sha256": "aa3f172849c5755b71c8551c20b26af537cc6f36af6fdc3a1ecdc7b4c080e97f",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1093_sahabi_ibn_shakhir.js"
+},
+{
+"path": "data/read/1094_sahabi_farwa_musayk.js",
+"kind": "content",
+"bytes": 5526,
+"sha256": "6d642cf2083933becff26d0b710b6834628ab7259f44ba3749207dbb39e33e82",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1094_sahabi_farwa_musayk.js"
+},
+{
+"path": "data/read/1095_sahabi_aidh_muzani.js",
+"kind": "content",
+"bytes": 5450,
+"sha256": "81266a913230e10b585dfe4b4b1db8db77d9391b2161716ec83b85bf200071ef",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1095_sahabi_aidh_muzani.js"
+},
+{
+"path": "data/read/1096_sahabi_bilal.js",
+"kind": "content",
+"bytes": 3014,
+"sha256": "3b0907315e59eb876d6a8c404448cce13afea1cd64ca3e3187231c151121b366",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1096_sahabi_bilal.js"
+},
+{
+"path": "data/read/1097_sahabi_salman.js",
+"kind": "content",
+"bytes": 2645,
+"sha256": "f74735e1cc4af9028dd8a6cd8fceb7a557d3e656a6699f6ef7633d7d2c17c308",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1097_sahabi_salman.js"
+},
+{
+"path": "data/read/1098_sahabi_khalid.js",
+"kind": "content",
+"bytes": 2906,
+"sha256": "9dc4d4f9925a91e3a40c2f9a378e9f15e49db6ac172a4f1aca802baa20b3c639",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1098_sahabi_khalid.js"
+},
+{
+"path": "data/read/1099_sahabi_abu_ubaydah.js",
+"kind": "content",
+"bytes": 2936,
+"sha256": "72d1bf65c2edcfdb9941763181e4a4922b0217bf0687654c8bb58084622a2f68",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1099_sahabi_abu_ubaydah.js"
+},
+{
+"path": "data/read/1100_sahabi_hamza.js",
+"kind": "content",
+"bytes": 3063,
+"sha256": "5b4814b7266597adeac3bbe26f3cb86627461272f19a1d998ed91c5ce58eb0d0",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1100_sahabi_hamza.js"
+},
+{
+"path": "data/read/1101_sahabi_musab.js",
+"kind": "content",
+"bytes": 2713,
+"sha256": "5730067f75313696e2de75eb3a3bec8592a0881ba238a015dfcff6b8a7eeb327",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1101_sahabi_musab.js"
+},
+{
+"path": "data/read/1102_g_exp2_11782.js",
+"kind": "content",
+"bytes": 3881,
+"sha256": "2b36e486531453488afc19cb64a0de09ae468b2d2f4c3480ad15c33912a2e32a",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1102_g_exp2_11782.js"
+},
+{
+"path": "data/read/1103_g_exp2_11783.js",
+"kind": "content",
+"bytes": 3699,
+"sha256": "b7409ffcb9bf6d371870e8b4859893ce1a446e0ba92478159d205e117dcc4c3f",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1103_g_exp2_11783.js"
+},
+{
+"path": "data/read/1104_g_exp2_11784.js",
+"kind": "content",
+"bytes": 3968,
+"sha256": "c9e964e0591fa9b864e24df0768c2008db728fa0a20296ffbdd9363ed9fd78af",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1104_g_exp2_11784.js"
+},
+{
+"path": "data/read/1105_g_exp2_11787.js",
+"kind": "content",
+"bytes": 3860,
+"sha256": "48a30745ea3c85dcaa3447764a91f1d81279033932c9ee5f69e40d7ab25089a4",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1105_g_exp2_11787.js"
 }
 ]
 }
