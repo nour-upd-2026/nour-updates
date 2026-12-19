@@ -71,6 +71,115 @@
     return { moved: moved, freed: freed };
   }
 
+  /* بينضّف النسخ المنزّلة اللي بقت زي اللي جوه الـAPK — بيفضّي مكان من غير ما يخسّر حاجة */
+  function cleanup() {
+    var freed = 0, removed = 0;
+    var base = W.__UPD_BASELINE || {};
+    function sameAsBaked(path, hash) {
+      return !!(base[path] && hash && base[path] === hash);
+    }
+    /* localStorage */
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(FKEY) === 0) keys.push(k);
+      }
+      keys.forEach(function (k) {
+        var path = k.slice(FKEY.length);
+        var h = null;
+        try { h = localStorage.getItem(HKEY + path); } catch (e) {}
+        if (sameAsBaked(path, h)) {
+          var v = localStorage.getItem(k) || '';
+          freed += v.length;
+          try { localStorage.removeItem(k); removed++; } catch (e) {}
+        }
+      });
+    } catch (e) {}
+    /* IndexedDB */
+    var jobs = [];
+    for (var path2 in mem) {
+      var h2 = null;
+      try { h2 = localStorage.getItem(HKEY + path2); } catch (e) {}
+      if (sameAsBaked(path2, h2)) {
+        freed += (mem[path2] || '').length;
+        delete mem[path2];
+        removed++;
+        jobs.push(idbDel(path2));
+      }
+    }
+    return Promise.all(jobs).then(function () { return { removed: removed, freed: freed }; });
+  }
+  /* «فضّي المساحة»: بيشيل الملفات اللي نزّلتها من التحديث (بترجع تاني في التحديث الجاي).
+     بصمات الملفات اللي زي الـAPK بالظبط بنسيبها — عشان ما ينزّلهاش تاني من غير داعي. */
+  function clearAll() {
+    var n = 0, paths = {};
+    var base = W.__UPD_BASELINE || {};
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(FKEY) === 0) keys.push(k);
+      }
+      keys.forEach(function (k) {
+        paths[k.slice(FKEY.length)] = 1;
+        try { localStorage.removeItem(k); n++; } catch (e) {}
+      });
+    } catch (e) {}
+    for (var p in mem) { paths[p] = 1; delete mem[p]; }
+    /* البصمات: امسح بس اللي مش زي الـAPK، عشان ينزّلها تاني لما يحتاجها */
+    for (var p2 in paths) {
+      try {
+        var h = localStorage.getItem(HKEY + p2);
+        if (h && base[p2] !== h) localStorage.removeItem(HKEY + p2);
+      } catch (e) {}
+    }
+    return openDB().then(function (d) {
+      /* اقرا مفاتيح المخزن الأول عشان نمشي ورا بصماتها كمان */
+      return new Promise(function (res) {
+        try {
+          var tx = d.transaction(ST, 'readonly');
+          var rq = tx.objectStore(ST).getAllKeys();
+          rq.onsuccess = function () {
+            var ks = rq.result || [];
+            ks.forEach(function (p3) {
+              try {
+                var h3 = localStorage.getItem(HKEY + p3);
+                if (h3 && base[p3] !== h3) localStorage.removeItem(HKEY + p3);
+              } catch (e) {}
+            });
+            res(ks.length);
+          };
+          rq.onerror = function () { res(0); };
+        } catch (e) { res(0); }
+      }).then(function (idbCount) {
+        n += idbCount;
+        return new Promise(function (res) {
+          try {
+            var tx = d.transaction([ST, 'img'], 'readwrite');
+            tx.objectStore(ST).clear();
+            try { tx.objectStore('img').clear(); } catch (e) {}
+            tx.oncomplete = function () { res(n); };
+            tx.onerror = function () { res(n); };
+          } catch (e) { res(n); }
+        });
+      });
+    }).catch(function () { return n; });
+  }
+
+  function idbDel(path) {
+    return openDB().then(function (d) {
+      return new Promise(function (res) {
+        try {
+          var tx = d.transaction(ST, 'readwrite');
+          tx.objectStore(ST).delete(path);
+          tx.oncomplete = function () { res(1); };
+          tx.onerror = function () { res(0); };
+        } catch (e) { res(0); }
+      });
+    }).catch(function () { return 0; });
+  }
+
   function boot() {
     var mig = migrate();
     idbAll().then(function (all) {
@@ -152,6 +261,32 @@
       return 'fail';
     }
   }
+  var IMGEXT = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
+  function isImg(p) { return IMGEXT.test(String(p || '')); }
+  function putImg(path, blob) {
+    return new Promise(function (res) {
+      var r = W.indexedDB && W.indexedDB.open('noor_upd', 1);
+      if (!r) { res(false); return; }
+      r.onupgradeneeded = function () { try { r.result.createObjectStore('img'); } catch (e) {} };
+      r.onsuccess = function () {
+        try {
+          var t = r.result.transaction('img', 'readwrite');
+          t.objectStore('img').put(blob, path);
+          t.oncomplete = function () { res(true); };
+          t.onerror = function () { res(false); };
+          t.onabort = function () { res(false); };
+        } catch (e) { res(false); }
+      };
+      r.onerror = function () { res(false); };
+    });
+  }
+  function imgMime(p) {
+    var m = String(p).toLowerCase().match(/\.([a-z0-9]+)$/);
+    var x = m ? m[1] : '';
+    return { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp',
+             gif: 'image/gif', svg: 'image/svg+xml', avif: 'image/avif' }[x] || 'application/octet-stream';
+  }
+
   function get(path) {
     if (mem[path] != null) return mem[path];
     try { return localStorage.getItem(FKEY + path); } catch (e) { return null; }
@@ -178,6 +313,15 @@
           if (!buf.byteLength) throw new Error('empty');
           return sha(buf).then(function (h) {
             if (f.sha256 && h && h !== f.sha256) throw new Error('sha');
+            if (isImg(f.path)) {
+              return putImg(f.path, new W.Blob([buf], { type: imgMime(f.path) })).then(function (okImg) {
+                if (!okImg) throw new Error('space');
+                try { localStorage.setItem(HKEY + f.path, f.sha256 || h || ''); } catch (e) {}
+                ok++; bytesDone += (f.bytes || buf.byteLength);
+                if (onProg) onProg({ done: i, total: list.length, ok: ok, bytes: bytesDone, allBytes: total, path: f.path });
+                return step();
+              });
+            }
             var text = new TextDecoder('utf-8').decode(buf);
             return store(f.path, text).then(function (where) {
               if (where === 'fail') throw new Error('space');
@@ -212,7 +356,7 @@
         try {
           var dead = b.querySelectorAll('.exp');
           for (var d = 0; d < dead.length; d++) {
-            if ((dead[d].textContent || '').indexOf('جوه التطبيق بس') >= 0) dead[d].textContent = 'التحديث بينزل من غير ما تسيب التطبيق.';
+            if ((dead[d].textContent || '').indexOf('جوه التطبيق بس') >= 0) dead[d].textContent = 'تحديث المحتوى بينزل لوحده من فوق. تحديث التطبيق نفسه بينزل ملف صغير، وتثبته إنت.';
           }
         } catch (e) {}
         var btn = document.createElement('button');
@@ -255,6 +399,7 @@
   /* ---------- التشغيل ---------- */
   function run(onStatus) {
     var say = function (t) { if (onStatus) onStatus(t); paint(t); };
+    var cleaned = false;
     var U = W.NoorUpd;
     if (!U) { say('التحديث مش متاح في النسخة دي.'); return Promise.resolve({ error: 'no updater' }); }
     say('بيدوّر على التحديث…');
@@ -275,12 +420,24 @@
       }, BUDGET).then(function (res) {
         if (res.failed.length) {
           var why = res.failed[0].why;
+          if (why === 'space' && !cleaned) {
+            cleaned = true;
+            say('مساحة التخزين في التطبيق امتلت — بنشيل النسخ القديمة…');
+            return cleanup().then(function (c) {
+              say(c.removed
+                ? ('شيلنا ' + ar(c.removed) + ' نسخة قديمة من جوه التطبيق. دوس «كمّل التنزيل» وهنكمّل من حيث وقفنا.')
+                : 'مساحة التخزين في التطبيق امتلت ومفيش نسخ قديمة أشيلها. دوس «فضّي المساحة» في شاشة التحديث، وبعدها دوس «تحميل التحديث» تاني.');
+              res.left = res.left || 1;
+              return res;
+            });
+          }
           var msg = why === 'space'
             ? ('مساحة التخزين في التطبيق امتلت. نزّلنا ' + ar(res.ok) + ' ملف. اقفل وافتح التطبيق، وهنفضّي المكان ونكمّل.')
             : (why === 'empty' || why === 'http404')
               ? ('نزّلنا ' + ar(res.ok) + ' ملف، و' + ar(res.failed.length) + ' ملف مش موجود على السيرفر. هندّيهم في الموجة الجاية.')
-              : ('نزّلنا ' + ar(res.ok) + ' ملف، و' + ar(res.failed.length) + ' وقفوا بسبب الشبكة. دوس «كمّل التنزيل» وهيكمّل من حيث وقف.');
+              : ('اللي نزل نزل، والباقي هيكمل لما تحاول تاني.');
           say(msg);
+          res.left = res.failed.length;   /* عشان الزرار يقول «كمّل التنزيل» */
           try { localStorage.setItem('upd.pending', JSON.stringify(res.failed.slice(0, 40))); } catch (e) {}
           return res;
         }
@@ -293,12 +450,12 @@
         return res;
       });
     }).catch(function (e) {
-      say('مش قادر يوصل للسيرفر دلوقتي. التطبيق شغّال بالنسخة اللي معاه، وجرّب تاني لما النت يرجع.');
+      say('مفيش نت، جرّب تاني بعد شوية. التطبيق شغّال باللي معاه.');
       return { error: (e && e.message) || 'net' };
     });
   }
 
-  W.NoorUpd2 = { run: run, state: function () { return { idb: idbOK, files: Object.keys(mem).length, status: STATUS.text }; }, download: download };
+  W.NoorUpd2 = { clearAll: clearAll, run: run, state: function () { return { idb: idbOK, files: Object.keys(mem).length, status: STATUS.text }; }, download: download };
 
   /* منع النسخة القديمة من الكتابة في localStorage للملفات الكبيرة */
   try {
