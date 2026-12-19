@@ -129,11 +129,15 @@
                 if (k2 && k2.indexOf(HKEY) === 0) paths.push(k2.slice(HKEY.length));
               }
             } catch (e) {}
+            var base = W.__UPD_BASELINE || {};
             paths.forEach(function (p) {
               if (have[p]) return;
               var ls = null;
               try { ls = localStorage.getItem(FKEY + p); } catch (e) {}
               if (ls) return;
+              var h = null;
+              try { h = localStorage.getItem(HKEY + p); } catch (e) {}
+              if (!h || base[p] === h) return;
               try { localStorage.removeItem(HKEY + p); dropped++; } catch (e) {}
             });
             res(dropped);
