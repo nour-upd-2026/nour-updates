@@ -55,7 +55,7 @@
         if (!String(p).trim()) return;
         // سطر المصدر جوه المتن بيتخفي لما الكارت عنده حقل src (سطر المصدر تحت الكارت بيغطيه)
         if (c.src && /^\s*المصدر\s*:/.test(String(p))) return;
-        var html = esc(p).replace(/\*\*([^*]+)\*\*/g, '<b style="font-weight:700;color:#fff">$1</b>');
+        var html = esc(p).replace(/\*\*([^*]+)\*\*/g, '<b style="font-weight:800;color:#ffd166 !important">$1</b>');
         body.appendChild(el('<div class="ftrowt" style="font-weight:400;line-height:1.9;margin:6px 0">' + html + '</div>'));
       });
       v.appendChild(body);
