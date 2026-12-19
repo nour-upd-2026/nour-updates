@@ -315,7 +315,8 @@ window.G_READ = window.__READ_PARTS;
   "data/read/1103_g_exp2_11783.js",
   "data/read/1104_g_exp2_11784.js",
   "data/read/1105_g_exp2_11787.js",
-  "data/read/1106_g_salah.js"
+  "data/read/1106_g_salah.js",
+  "data/read/1107_g_siyam.js"
 ];
   /* قائمة المجموعات بتيجي من المانيفست كمان — مجموعة جديدة = ملف جديد + سطر في المانيفست، من غير APK */
   try {
