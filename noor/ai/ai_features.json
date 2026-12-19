@@ -1441,8 +1441,8 @@
   "sources": [
    "list208:85"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "timeBudget"
  },
  {
   "id": "AI-086",
@@ -1883,8 +1883,8 @@
   "sources": [
    "list208:111"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "speakSummary"
  },
  {
   "id": "AI-112",
@@ -2444,8 +2444,8 @@
   "sources": [
    "list208:144"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "questionCoverage+logQuestion"
  },
  {
   "id": "AI-145",
@@ -3159,8 +3159,8 @@
   "sources": [
    "list208:186"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "resurface"
  },
  {
   "id": "AI-187",
@@ -3295,8 +3295,8 @@
   "sources": [
    "list208:194"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "qaCards"
  },
  {
   "id": "AI-195",
@@ -4451,8 +4451,8 @@
   "sources": [
    "catalog:114"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "listenOnce (محرك الجهاز)"
  },
  {
   "id": "AI-263",
@@ -4757,8 +4757,8 @@
   "sources": [
    "batch:12"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "compoundPlan"
  },
  {
   "id": "AI-281",
@@ -4791,8 +4791,8 @@
   "sources": [
    "batch:14"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "gaps"
  },
  {
   "id": "AI-283",
@@ -4808,8 +4808,8 @@
   "sources": [
    "batch:15"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "fixTyping"
  },
  {
   "id": "AI-284",
@@ -4842,8 +4842,8 @@
   "sources": [
    "batch:17"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "twoCardQuestion"
  },
  {
   "id": "AI-286",
@@ -4893,8 +4893,8 @@
   "sources": [
    "batch:20"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "unifyNames"
  },
  {
   "id": "AI-289",
@@ -5233,8 +5233,8 @@
   "sources": [
    "batch:40"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "fixTerms"
  },
  {
   "id": "AI-309",
@@ -5318,8 +5318,8 @@
   "sources": [
    "batch:45"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "storyMap"
  },
  {
   "id": "AI-314",
@@ -5692,8 +5692,8 @@
   "sources": [
    "batch:68"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "brokenText"
  },
  {
   "id": "AI-336",
@@ -5709,8 +5709,8 @@
   "sources": [
    "batch:69"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "incompleteCards"
  },
  {
   "id": "AI-337",
@@ -5726,8 +5726,8 @@
   "sources": [
    "batch:70"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "opinionOrFact"
  },
  {
   "id": "AI-338",
@@ -5743,8 +5743,8 @@
   "sources": [
    "batch:71"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "israiliyat"
  },
  {
   "id": "AI-339",
@@ -5794,8 +5794,8 @@
   "sources": [
    "batch:74"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "gharibWords"
  },
  {
   "id": "AI-342",
@@ -5811,8 +5811,8 @@
   "sources": [
    "batch:75"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "dateMismatches"
  },
  {
   "id": "AI-343",
@@ -5828,8 +5828,8 @@
   "sources": [
    "batch:76"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "clarify"
  },
  {
   "id": "AI-344",
@@ -5930,8 +5930,8 @@
   "sources": [
    "batch:82"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "readingTime"
  },
  {
   "id": "AI-350",
@@ -5947,8 +5947,8 @@
   "sources": [
    "batch:83"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "glossary"
  },
  {
   "id": "AI-351",
@@ -5964,8 +5964,8 @@
   "sources": [
    "batch:84"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "quranExample"
  },
  {
   "id": "AI-352",
@@ -5981,8 +5981,8 @@
   "sources": [
    "batch:85"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "failingCards"
  },
  {
   "id": "AI-353",
@@ -6049,8 +6049,8 @@
   "sources": [
    "batch:89"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "verseByMeaning"
  },
  {
   "id": "AI-357",
@@ -6185,8 +6185,8 @@
   "sources": [
    "batch:172"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "exaggerations"
  },
  {
   "id": "AI-365",
@@ -6253,8 +6253,8 @@
   "sources": [
    "batch:176"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "suggestTitle"
  },
  {
   "id": "AI-369",
@@ -6338,8 +6338,8 @@
   "sources": [
    "batch:181"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "mixedCards"
  },
  {
   "id": "AI-374",
@@ -6474,8 +6474,8 @@
   "sources": [
    "batch:189"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "partial",
+  "engine": "dataFootprint"
  },
  {
   "id": "AI-382",
@@ -6491,8 +6491,8 @@
   "sources": [
    "batch:190"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "partial",
+  "engine": "dataFootprint"
  },
  {
   "id": "AI-383",
@@ -6508,8 +6508,8 @@
   "sources": [
    "batch:191"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "hintFor"
  },
  {
   "id": "AI-384",
@@ -6542,8 +6542,8 @@
   "sources": [
    "batch:193"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "badQuestions"
  },
  {
   "id": "AI-386",
@@ -6559,8 +6559,8 @@
   "sources": [
    "batch:194"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "difficultyForYou"
  },
  {
   "id": "AI-387",
@@ -6712,8 +6712,8 @@
   "sources": [
    "batch:203"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "adhkarOrder"
  },
  {
   "id": "AI-396",
@@ -6984,8 +6984,8 @@
   "sources": [
    "batch:219"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "pageIssues"
  },
  {
   "id": "AI-412",
@@ -7341,8 +7341,8 @@
   "sources": [
    "batch:240"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "saveExam+resumeExam"
  },
  {
   "id": "AI-433",
@@ -8412,8 +8412,8 @@
   "sources": [
    "batch:303"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "detectNegation"
  },
  {
   "id": "AI-496",
@@ -8463,8 +8463,8 @@
   "sources": [
    "batch:306"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "detectConditional"
  },
  {
   "id": "AI-499",
@@ -9177,8 +9177,8 @@
   "sources": [
    "list20:8"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "listenOnce + زر المايك"
  },
  {
   "id": "AI-541",
@@ -9279,8 +9279,8 @@
   "sources": [
    "list20:14"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "contentFixes"
  },
  {
   "id": "AI-547",
@@ -9296,8 +9296,8 @@
   "sources": [
    "list20:15"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "smartOrder"
  },
  {
   "id": "AI-548",
@@ -9602,8 +9602,8 @@
   "sources": [
    "chatlist:13"
   ],
-  "implemented": "no",
-  "engine": ""
+  "implemented": "full",
+  "engine": "parseQuizCommand+quizOnTopic"
  },
  {
   "id": "AI-566",
