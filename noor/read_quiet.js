@@ -5,7 +5,12 @@
   if (W.__NOOR_READQ__) return;
   W.__NOOR_READQ__ = 1;
 
-  var CSS = 'body.noor-reading #ftfab,body.noor-reading #aiFab,body.noor-reading #gpFab{display:none !important}';
+  var CSS = 'body.noor-reading #ftfab,body.noor-reading #aiFab,body.noor-reading #gpFab{display:none !important}' +
+            'body.noor-updview #aiFab,body.noor-updview #gpFab{display:none !important}' +
+            /* زر الرجوع في الهيدر كان أبيض على أبيض — بيتشال خلفيته */
+            '#topbar #backBtn{background:transparent !important;border:0 !important;box-shadow:none !important;color:inherit !important;font-size:0 !important}' +
+            '#topbar #backBtn::before{font-size:22px !important;line-height:1 !important}' +
+            '#gpFab{bottom:calc(20px + env(safe-area-inset-bottom)) !important}' + '#ftgrid{padding-bottom:76px}';
   try {
     var st = document.createElement('style');
     st.id = 'noor-readq-css';
@@ -24,8 +29,20 @@
     } catch (e) {}
     return false;
   }
+  /* شاشة التحديث: الزراير العايمة بتغطي سطر النص تحتها */
+  function updOpen() {
+    try {
+      var b = document.querySelector('[data-nupd]');
+      return !!(b && b.offsetParent !== null && b.getBoundingClientRect().width > 0);
+    } catch (e) { return false; }
+  }
   function sync() {
     try {
+      var uo = updOpen();
+      if (uo !== document.body.classList.contains('noor-updview')) {
+        if (uo) document.body.classList.add('noor-updview');
+        else document.body.classList.remove('noor-updview');
+      }
       var on = reading();
       var has = document.body.classList.contains('noor-reading');
       if (on !== has) {
