@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 38,
+"v": 39,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -1177,8 +1177,8 @@
 {
 "path": "data/read/044_g_compare.js",
 "kind": "content",
-"bytes": 1348687,
-"sha256": "9a755759284077d0a8ed88c2f08a0b0ebee6d2902bab87ef95f65ec69c91d915",
+"bytes": 1348206,
+"sha256": "cef5005c8c116fc8e729bbcee86a10c7f375f00cb7d558f83ce210225f0e103f",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/044_g_compare.js"
 },
 {
