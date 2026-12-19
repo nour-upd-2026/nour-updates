@@ -20,25 +20,32 @@
     return '';
   }
 
-  // ١) بنك الكروت
-  function fromMcq(win) {
+  // ١) بنك الكروت — محصّن: لو الشكل مش زي ما متوقع، بيتخطى الكروت وبس
+  function fromMcq(win, report) {
     var out = [];
+    var warns = [];
     var MCQ = win.MCQ_K, SECTIONS = win.SECTIONS, SECMETA = win.SECMETA;
-    if (!MCQ) return out;
+    if (!MCQ) { if (report) report.warnings.push('MCQ_K مش موجود'); return out; }
+    if (typeof MCQ !== 'object') { if (report) report.warnings.push('MCQ_K شكله غلط'); return out; }
     for (var kind in MCQ) {
       var block = MCQ[kind] || {};
-      var pool = block.s || [];
-      var rows = block.r || [];
+      if (!block.s || !block.r) { warns.push('kind «' + kind + '» ناقص s أو r'); continue; }
+      var pool = block.s, rows = block.r;
       var secs = (SECTIONS && SECTIONS[kind]) || [];
+      if (!rows.length) continue;
+      var bad = 0, oor = 0;
       for (var i = 0; i < rows.length; i++) {
-        var r = rows[i] || [];
-        var title = str(pool[r[0]]);
-        var body = str(pool[r[1]]);
-        var tags = r[2] || [];
-        var src = str(pool[r[3]]);
+        var r = rows[i];
+        if (!r || typeof r !== 'object') { bad++; continue; }
+        var ti = r[0], bi = r[1], si = r[3];
+        if ((typeof ti === 'number' && ti >= pool.length) || (typeof bi === 'number' && bi >= pool.length)) oor++;
+        var title = (typeof ti === 'number' && ti >= 0 && ti < pool.length) ? str(pool[ti]) : '';
+        var body = (typeof bi === 'number' && bi >= 0 && bi < pool.length) ? str(pool[bi]) : '';
+        if (!title && !body) { bad++; continue; }
+        var src = (typeof si === 'number' && si >= 0 && si < pool.length) ? str(pool[si]) : '';
+        var tags = Array.isArray(r[2]) ? r[2] : [];
         var secId = secs[i];
         var sec = secName(SECMETA, secId);
-        if (!title && !body) continue;
         out.push({
           id: 'k_' + kind + '_' + i,
           title: title.slice(0, 200),
@@ -46,11 +53,15 @@
           section: sec || str(kind),
           type: str(kind),
           source: src,
-          tags: Array.isArray(tags) ? tags : [],
+          tags: tags,
           raw: { kind: kind, secId: secId }
         });
       }
+      if (bad) warns.push('kind «' + kind + '»: ' + bad + ' صف مش مفهوم اتخطى');
+      if (oor) warns.push('kind «' + kind + '»: ' + oor + ' صف فيه فهرس خارج حدود s');
+      if (!secs.length) warns.push('kind «' + kind + '»: مفيش SECTIONS — القسم هيبقى اسم النوع');
     }
+    if (report) report.warnings = report.warnings.concat(warns);
     return out;
   }
 
@@ -146,27 +157,29 @@
   function buildItems(win, opts) {
     win = win || root;
     opts = opts || {};
+    var report = { warnings: [], errors: [] };
+    function safe(name, fn) {
+      try { return fn(win, report) || []; }
+      catch (e) { report.errors.push(name + ': ' + (e && e.message ? e.message : 'خطأ')); return []; }
+    }
     var parts = {
-      cards: fromMcq(win),
-      reading: fromRead(win),
-      hadith: fromHadith(win),
-      quran: fromQuran(win)
+      cards: safe('الكروت', fromMcq),
+      reading: safe('مكتبة القراية', fromRead),
+      hadith: safe('الأحاديث', fromHadith),
+      quran: safe('الآيات', fromQuran)
     };
     var all = parts.cards.concat(parts.reading, parts.hadith, parts.quran);
     var before = all.length;
     if (opts.dedupe !== false) all = dedupe(all);
-    return {
-      items: all,
-      report: {
-        raw: before,
-        unique: all.length,
-        duplicatesRemoved: before - all.length,
-        cards: parts.cards.length,
-        reading: parts.reading.length,
-        hadith: parts.hadith.length,
-        quran: parts.quran.length
-      }
-    };
+    report.raw = before;
+    report.unique = all.length;
+    report.duplicatesRemoved = before - all.length;
+    report.cards = parts.cards.length;
+    report.reading = parts.reading.length;
+    report.hadith = parts.hadith.length;
+    report.quran = parts.quran.length;
+    report.ok = all.length > 0;
+    return { items: all, report: report };
   }
 
   var API = {
@@ -174,6 +187,24 @@
     fromMcq: fromMcq, fromRead: fromRead, fromHadith: fromHadith, fromQuran: fromQuran,
     dedupe: dedupe, secName: secName
   };
+  function validateShapes(win) {
+    win = win || root;
+    var out = [];
+    function add(name, ok, detail) { out.push({ name: name, ok: !!ok, detail: detail || '' }); }
+    var M = win.MCQ_K;
+    var mOk = !!M && typeof M === 'object';
+    var firstKind = mOk ? Object.keys(M)[0] : null;
+    var kindOk = firstKind && M[firstKind] && Array.isArray(M[firstKind].s) && Array.isArray(M[firstKind].r);
+    add('MCQ_K', mOk && kindOk, mOk ? ('أنواع: ' + Object.keys(M).length + (kindOk ? ' · أول صف: ' + JSON.stringify((M[firstKind].r[0] || []).slice(0, 4)) : ' · شكل الصف مش مفهوم')) : 'مش موجود');
+    add('SECTIONS', !!win.SECTIONS, win.SECTIONS ? ('أنواع: ' + Object.keys(win.SECTIONS).length) : 'مش موجود');
+    add('SECMETA.p', !!(win.SECMETA && win.SECMETA.p), win.SECMETA && win.SECMETA.p ? ('أقسام: ' + win.SECMETA.p.length) : 'مش موجود');
+    add('G_READ', Array.isArray(win.G_READ), Array.isArray(win.G_READ) ? ('كتب: ' + win.G_READ.length) : 'مش موجود');
+    add('__HAD', !!win.__HAD, win.__HAD ? ('أبواب: ' + (win.__HAD_N || Object.keys(win.__HAD).length)) : 'مش موجود');
+    add('QTEXT', !!(win.QTEXT && win.QTEXT.s), win.QTEXT && win.QTEXT.s ? ('سور: ' + win.QTEXT.s.length) : 'مش موجود');
+    return out;
+  }
+
+  API.validateShapes = validateShapes;
   root.NoorAIContent = API;
   if (typeof module === 'object' && module.exports) module.exports = API;
 }(typeof self !== 'undefined' ? self : this));
