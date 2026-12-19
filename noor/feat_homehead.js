@@ -23,6 +23,8 @@
   }
   function features() { return (W.__FT_FEATURES || []).length || 0; }
   function categories() {
+    /* عدد الأقسام الحقيقي = عدد مجموعات المكتبة */
+    try { var gr = W.G_READ || []; if (gr.length) return gr.length; } catch (e) {}
     var cats = W.FT_CATS || null, seen = {}, n = 0;
     if (cats && typeof cats === 'object') {
       Object.keys(cats).forEach(function (k) {
@@ -61,7 +63,7 @@
       if (ex) {
         var cells = ex.querySelectorAll('.hh-cell b');
         if (cells.length === 3) {
-          var v0 = fmt(c.total), v1 = fmt(features()), v2 = fmt(categories());
+          var v0 = fmt(c.bank), v1 = fmt(c.readCards), v2 = fmt(features());
           if (cells[0].textContent !== v0) cells[0].textContent = v0;
           if (cells[1].textContent !== v1) cells[1].textContent = v1;
           if (cells[2].textContent !== v2) cells[2].textContent = v2;
@@ -73,11 +75,11 @@
         wrap.setAttribute('data-homehead', '1');
         wrap.innerHTML =
           '<div class="hh-row">' +
-          '<div class="hh-cell"><b>' + fmt(c.total) + '</b><span>سؤال وبطاقة</span></div>' +
+          '<div class="hh-cell"><b>' + fmt(c.bank) + '</b><span>سؤال</span></div>' +
+          '<div class="hh-cell"><b>' + fmt(c.readCards) + '</b><span>بطاقة</span></div>' +
           '<div class="hh-cell"><b>' + fmt(features()) + '</b><span>ميزة وشاشة</span></div>' +
-          '<div class="hh-cell"><b>' + fmt(categories()) + '</b><span>أقسام رئيسية</span></div>' +
           '</div>' +
-          '<div class="hh-note">كل ده جوّه التطبيق، من غير نت. الأرقام بتزيد لوحدها مع أي محتوى جديد.</div>';
+          '<div class="hh-note">' + fmt(categories()) + ' قسم · كل ده جوّه التطبيق، من غير نت. الأرقام بتزيد لوحدها مع أي محتوى جديد.</div>';
         if (grid.parentNode) grid.parentNode.insertBefore(wrap, grid);
       }
     } finally { busy = false; }
@@ -88,6 +90,12 @@
     setTimeout(attach, 1200);
     setTimeout(attach, 4000);
     document.addEventListener('click', function () { setTimeout(attach, 400); }, true);
+    /* البيانات بتترمي شوية شوية، وكل ملف جديد بيشيل الشريط — نرجّعه لحد ما تخلص */
+    var n = 0;
+    var iv = setInterval(function () {
+      attach();
+      if (++n > 45 || W.__NOOR_DATA_READY) { clearInterval(iv); if (W.__NOOR_DATA_READY) setTimeout(attach, 600); }
+    }, 2000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
