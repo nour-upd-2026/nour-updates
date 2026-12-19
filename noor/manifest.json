@@ -859,7 +859,8 @@
 "data/q2/s99600.js",
 "data/read/236_g_missing_new.js",
 "data/read/237_g_sections_b45.js",
-"data/read/239_g_more24.js"
+"data/read/239_g_more24.js",
+"data/read/240_g_master.js"
 ],
 "files": [
 {
@@ -893,8 +894,8 @@
 {
 "path": "data/read/004_g_angels.js",
 "kind": "content",
-"bytes": 30871,
-"sha256": "05ce9fe2c3713e27a1d75472408de6f30feb2a752d51c19add402a815ce1e6c4",
+"bytes": 77071,
+"sha256": "cc657bb708466d12e4d650e7a8704ae72ea0fdbaadf9b7bfa047664e586c69eb",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/004_g_angels.js"
 },
 {
@@ -935,232 +936,232 @@
 {
 "path": "data/read/010_g_cards10_26da54.js",
 "kind": "content",
-"bytes": 75186,
-"sha256": "536d3027c3137194722b4255991fe31d230c9b0981f813c34cc5a359c9d950db",
+"bytes": 75254,
+"sha256": "ae86d5f4807e6b5f3747b9e57e029eb1a758cc58f8c8f193dd8ba45f9f6d5faf",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/010_g_cards10_26da54.js"
 },
 {
 "path": "data/read/011_g_cards10_4db3ae.js",
 "kind": "content",
-"bytes": 55496,
-"sha256": "96ecd885d1ccfe5d61a0943edc3b276a695a6091d2dc3e785a009459f420f71b",
+"bytes": 55776,
+"sha256": "a7e1a8a702e67ae7e685b58747813c4dc35a36c47e61b0fa5b89c8d40dfad64e",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/011_g_cards10_4db3ae.js"
 },
 {
 "path": "data/read/012_g_cards10_7c922b.js",
 "kind": "content",
-"bytes": 76528,
-"sha256": "fbfa9790c8fb04f3f873700ce574a6ca9d0c2c3911e1e3eb0ea28bd947d8605e",
+"bytes": 76600,
+"sha256": "9159ad9782ef02109b5271f3200a2df6a2ad63390223742abf6bef03772545ef",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/012_g_cards10_7c922b.js"
 },
 {
 "path": "data/read/013_g_cards10_e89162.js",
 "kind": "content",
-"bytes": 62520,
-"sha256": "9abbace4ef873ec61101373070924105f6bf76a283b7afc83e2335218d4a64ce",
+"bytes": 62709,
+"sha256": "7d852f679c7fb248fedc59295bc7a48d595184ba282218a1bc0168b7ad691b50",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/013_g_cards10_e89162.js"
 },
 {
 "path": "data/read/014_g_cards_170e3e.js",
 "kind": "content",
-"bytes": 581075,
-"sha256": "2f2b0163863c1b6a0f019596f39232561566465ffb0932a59477d3a1381c554d",
+"bytes": 597805,
+"sha256": "462b25c2121b8a8c72ec18675b5933e3b3765aa7ab529c99f528b589a8eaa42e",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/014_g_cards_170e3e.js"
 },
 {
 "path": "data/read/015_g_cards_6934a3.js",
 "kind": "content",
-"bytes": 16382,
-"sha256": "423a1eaa17f0ba704e2e424b10c81ee445f125a16a56c732017a34f23120a948",
+"bytes": 16439,
+"sha256": "2931713501e197102d72c481a2310614dea5793c66ad663e4f312fa011d586d7",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/015_g_cards_6934a3.js"
 },
 {
 "path": "data/read/016_g_cards_a72f2b.js",
 "kind": "content",
-"bytes": 48581,
-"sha256": "8ba375fcb19d36d630b1a760062c3bb1689304557964d34df63342caf18c26c0",
+"bytes": 47938,
+"sha256": "2c0c49e29946e2667dc01681a6e43f56950a1fe60669e4b925a12aa0b0ffa0c1",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/016_g_cards_a72f2b.js"
 },
 {
 "path": "data/read/017_g_cards_01b3b1.js",
 "kind": "content",
-"bytes": 49751,
-"sha256": "951885d0cd7ec32a4f93183e3578bb0fbbf294393ade334c17a0b5d58a499330",
+"bytes": 49828,
+"sha256": "6c36a7dbf564d3e55e29043e28912da3b04a71996f76a7a44e772d0f3892a4ee",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/017_g_cards_01b3b1.js"
 },
 {
 "path": "data/read/018_g_cards_2c7f8b.js",
 "kind": "content",
-"bytes": 154680,
-"sha256": "d23cb4910b255c7824045209c375687a8f378fb30b4594ebc5dd0dcbc21bade4",
+"bytes": 154744,
+"sha256": "48a2ef228e856c321b55c2cded425a9d1059ab467e7c1f34c2bf809eeea55033",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/018_g_cards_2c7f8b.js"
 },
 {
 "path": "data/read/019_g_cards_614bd9.js",
 "kind": "content",
-"bytes": 8087,
-"sha256": "fc73c417dada92d519b37b3f9a120dc1bec98b00a1fbd651833c4dffce1bf2dc",
+"bytes": 8153,
+"sha256": "b75c18f7d4b91fa74faf58adb3c664da3f3b3ad0e2395284467e58cfb70437e9",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/019_g_cards_614bd9.js"
 },
 {
 "path": "data/read/020_g_cards_6c9e74.js",
 "kind": "content",
-"bytes": 70439,
-"sha256": "8376e27fa08021039b232e13a19bb2837d19ce134709ec3c09c500e185f9c3b3",
+"bytes": 98253,
+"sha256": "55f0fcb0d202735b2ad9032d4015efc9db49764aaf5e477a9e65b465575af30c",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/020_g_cards_6c9e74.js"
 },
 {
 "path": "data/read/021_g_cards_bcb5c8.js",
 "kind": "content",
-"bytes": 38066,
-"sha256": "c4da96be59c022794c74cbb74b585b79d8e5c1627f7db6db657e265686454e03",
+"bytes": 38130,
+"sha256": "b19c2a413926f1351ea1a745f93e25bb736cf64532a6eb2ae48985f2c0a3ee3e",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/021_g_cards_bcb5c8.js"
 },
 {
 "path": "data/read/022_g_cards_cedd1a.js",
 "kind": "content",
-"bytes": 28864,
-"sha256": "f2144b3e8eea96c643f8375301d66ddcd5bcf27698f9ec829d686d601db318d2",
+"bytes": 28934,
+"sha256": "293ffac22253bd98d9d6b75e7967e44d5edf4d21ece09bf602027e1ddd79e482",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/022_g_cards_cedd1a.js"
 },
 {
 "path": "data/read/023_g_cards_521173.js",
 "kind": "content",
-"bytes": 9113,
-"sha256": "90f5d1832341885ffe4ba3df52d0e522a4b6c4aa306a83d8551f62fdb7e28740",
+"bytes": 9168,
+"sha256": "4fc06f11698e2161c5646f43729a089a3979f7dd6eaeebf131292ec9dbcb4035",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/023_g_cards_521173.js"
 },
 {
 "path": "data/read/024_g_cards_95cef3.js",
 "kind": "content",
-"bytes": 72070,
-"sha256": "568ad7b2c7b62cd62e673f68e5ecd221dc94c437f073446fdfd38513b98edcf1",
+"bytes": 72134,
+"sha256": "bbd24d87f0e45ffe651f4d517e6f35ae105b3eba0c5a17cd252a1ea90e649dad",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/024_g_cards_95cef3.js"
 },
 {
 "path": "data/read/025_g_cards_47f3c0.js",
 "kind": "content",
-"bytes": 15016,
-"sha256": "dd957859cbbcd9c8d2f2972d72c237dec309b4f16d4466d841a459da66cfb411",
+"bytes": 15090,
+"sha256": "3d12970a4cf773d9c0cb71f7cc74eee90c7e0db503754f719549d57e7368ed1f",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/025_g_cards_47f3c0.js"
 },
 {
 "path": "data/read/026_g_cards_d86b1f.js",
 "kind": "content",
-"bytes": 19037,
-"sha256": "7a20d604abf68c0cc637eb4cf3417d731cee87c58db932a938c0f7032507030f",
+"bytes": 19105,
+"sha256": "850716a9af5873fb8c6319d3b050f6bfc5f03a844662fb99f40cba4a84e0b457",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/026_g_cards_d86b1f.js"
 },
 {
 "path": "data/read/027_g_cards_f3b9c7.js",
 "kind": "content",
-"bytes": 6442,
-"sha256": "704491a73b8502afe7e6be6abd2e20abbb9fac1ec6b6bca69c231d990ae6ad92",
+"bytes": 28363,
+"sha256": "b8534d44e84e754a102aa6c1b8f7de6b970b8e073df253719df649e0c21d89db",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/027_g_cards_f3b9c7.js"
 },
 {
 "path": "data/read/028_g_cards_1c6209.js",
 "kind": "content",
-"bytes": 28427,
-"sha256": "3a4923f2325fc8e578e98aab14f7c01ac92e05bb551ac41d8dca2dfd28468ee4",
+"bytes": 28514,
+"sha256": "072a6bc5d260f02c884a43f1815423b2c4b82a1c883dca6a13e5bb0acc66973e",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/028_g_cards_1c6209.js"
 },
 {
 "path": "data/read/029_g_cards_1c894d.js",
 "kind": "content",
-"bytes": 8515,
-"sha256": "83828f44a972c3afedfdce595fa75f117e593234d426ba51b47fbc93ddbd21ec",
+"bytes": 30549,
+"sha256": "5bf28615564ef714191e94a5eb19ead10220197be282f2fb4024cee4848bed2b",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/029_g_cards_1c894d.js"
 },
 {
 "path": "data/read/030_g_cards_4b70ed.js",
 "kind": "content",
-"bytes": 59522,
-"sha256": "96638e26709442225d92d5fec4a2f2630fff1553f88f01f32d24768eeb36bcac",
+"bytes": 59595,
+"sha256": "c8030780e60559af57aed7c0902c70e87fe0b969ac86f40d58ec82da2421d295",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/030_g_cards_4b70ed.js"
 },
 {
 "path": "data/read/031_g_cards_de0051.js",
 "kind": "content",
-"bytes": 22754,
-"sha256": "9dd2caa70672035cfbd8cc78c4c2346f580abd7d7d16d700e635ae083cdb1af8",
+"bytes": 22829,
+"sha256": "1e62efcff1443a5554379421ef8c97c7d4ca1c9d63304cadd8120ef27736648b",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/031_g_cards_de0051.js"
 },
 {
 "path": "data/read/032_g_cards_9ea6bf.js",
 "kind": "content",
-"bytes": 18442,
-"sha256": "e8261cde2dfc6f802c6bc8e50f9a28fe1680b5623a62396eb5d398b5d358d6fd",
+"bytes": 18509,
+"sha256": "03fa1fc61ff0af0f4b5bbb7bf6f2be407b563115cb2f57dcb313bb468d9231b0",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/032_g_cards_9ea6bf.js"
 },
 {
 "path": "data/read/033_g_cards_e8d27f.js",
 "kind": "content",
-"bytes": 27670,
-"sha256": "cd9905c91c7e5a8e01af42a184555da61e3fe728e252a97afcbd199795452c01",
+"bytes": 27750,
+"sha256": "92c009fccf194c00c0d26f5437b16cef3b156ce6b40c697f45ea397d1de583a2",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/033_g_cards_e8d27f.js"
 },
 {
 "path": "data/read/034_g_cards16_061818.js",
 "kind": "content",
-"bytes": 12943,
-"sha256": "10408fd5b1f278d28bb963d2339f97107ed6b2e6fdb9544119d3e28f01642274",
+"bytes": 12996,
+"sha256": "51eab6e6cc0afecfcc348dd1446ec362089df5dcd83cc0b69c3de06a16f7ed4d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/034_g_cards16_061818.js"
 },
 {
 "path": "data/read/035_g_cards16_beb7b5.js",
 "kind": "content",
-"bytes": 1227,
-"sha256": "0a7e262575100c4021f2227475dd9d0b3e3510179731ca477ee7861aa8ae649e",
+"bytes": 210277,
+"sha256": "2f8ad5a8b75681c99b6aa7ba3beb76423e518bd69f428c8693e9c54f14d8a73a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/035_g_cards16_beb7b5.js"
 },
 {
 "path": "data/read/036_g_cards16_44ce06.js",
 "kind": "content",
-"bytes": 17305,
-"sha256": "2bb4d9c92d046eb28d12d881a160e9624edcc87d17671a9325bb90d2e9ced9f3",
+"bytes": 257698,
+"sha256": "778c1b9fb03a1da9cc7b57e4b77a6966aba505ca22eb72b927d7c72866483939",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/036_g_cards16_44ce06.js"
 },
 {
 "path": "data/read/037_g_cards16_5fd847.js",
 "kind": "content",
-"bytes": 9669,
-"sha256": "b3225b208a4d7208b6b264de46163c2eb81cea0d7e80faf53e278c341839f551",
+"bytes": 9724,
+"sha256": "904330af8ea65415516e5bc876e1de210add6a56ed6ae0ae93389d318a0cc51a",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/037_g_cards16_5fd847.js"
 },
 {
 "path": "data/read/038_g_cards4_20486c.js",
 "kind": "content",
-"bytes": 119323,
-"sha256": "4f935fcaf39296edc71548337e21185979fd339ca308fa356bba35a2597bc178",
+"bytes": 119644,
+"sha256": "7409491ff0940662460b44bdf264064e324b0d573639038e63139d307a6fe5be",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/038_g_cards4_20486c.js"
 },
 {
 "path": "data/read/039_g_asma_allah.js",
 "kind": "content",
-"bytes": 78815,
-"sha256": "e26cf6fc17b2cb0917c3fb051a774377485ba189a7b57939c29b494937f6e58b",
+"bytes": 111775,
+"sha256": "5546fedae6b04ff3c51e0bb1840708fc82a3629bd933b4e9f978cf4136f3c1eb",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/039_g_asma_allah.js"
 },
 {
 "path": "data/read/040_g_cards8_17fb87.js",
 "kind": "content",
-"bytes": 14262,
-"sha256": "7e1c2b2e0608b1a5678ed17ebfacc5ef15a734787855caafa6eb337f8fbffd5a",
+"bytes": 14328,
+"sha256": "0f7ada9e0fd616ef123fe0e858fc3a7acf0ea234cc57d7d83415e061a7f33b79",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/040_g_cards8_17fb87.js"
 },
 {
 "path": "data/read/041_g_cards8_fa3017.js",
 "kind": "content",
-"bytes": 3758,
-"sha256": "ceb38b1dc60cc007abf891b55f6a3e61bce547076219a35ba55e4936c9e4407f",
+"bytes": 3826,
+"sha256": "f1396c81b310ceb8a772f4235ceaa6b078090a4b7e842d8c0253ba88b564e888",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/041_g_cards8_fa3017.js"
 },
 {
 "path": "data/read/042_g_cards8_eaac89.js",
 "kind": "content",
-"bytes": 5786,
-"sha256": "b14255f3f0fa1c0cee4d396ee1d14ff530659c6d88b1d8d972af786a0900e7f5",
+"bytes": 5872,
+"sha256": "ad7b5c39cf36104ef999b5b9b491477a38f7781180d6fd21fba836127eb211a7",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/042_g_cards8_eaac89.js"
 },
 {
@@ -1446,8 +1447,8 @@
 {
 "path": "data/read/083_g_created_barzakh.js",
 "kind": "content",
-"bytes": 4399,
-"sha256": "2c3e5efffb65ffc81b61a9ba20177de64a584eb45d8b6e8445e05e3cffc0002d",
+"bytes": 22039,
+"sha256": "462062a5e3cbd95a915148bbddf7e77a7ac1ff3ca93084c4efd44a82486f4862",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/083_g_created_barzakh.js"
 },
 {
@@ -1537,8 +1538,8 @@
 {
 "path": "data/read/096_g_qasas_4322f9.js",
 "kind": "content",
-"bytes": 626398,
-"sha256": "1607f5598382e029265505de440d2675772d014efaec201f9eec0d5fc60551b2",
+"bytes": 624362,
+"sha256": "2eb5bc59075e33be6bb0d725e86ba73e6dec957ec32f2ce148909c805a57564f",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/096_g_qasas_4322f9.js"
 },
 {
@@ -1747,8 +1748,8 @@
 {
 "path": "data/read/126_g_b2.js",
 "kind": "content",
-"bytes": 2150,
-"sha256": "78df239c76018926b4134dd693f6c3e079ea4d82e397380faca5811cf6d1ba76",
+"bytes": 164444,
+"sha256": "273c9e3259c3697ae4470efe25f6354dd90f564200cdce7f9aa22a04ed75929d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/126_g_b2.js"
 },
 {
@@ -8155,6 +8156,13 @@
 "bytes": 327630,
 "sha256": "305837eab7a57b8e81f74dd68e8e5012debd08cff087d331a65f7fa950a1e1e7",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/239_g_more24.js"
+},
+{
+"path": "data/read/240_g_master.js",
+"kind": "js",
+"bytes": 588962,
+"sha256": "2d89779f200feff60d4b42feeeec4dd3080dac085cdd7f19211174d363054aad",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/240_g_master.js"
 }
 ]
 }
