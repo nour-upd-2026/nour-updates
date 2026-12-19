@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 53,
+"v": 54,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8805,8 +8805,8 @@
 {
 "path": "data/read/1108_g_zakah.js",
 "kind": "content",
-"bytes": 5305,
-"sha256": "39b52d6480da8ec8f4e15c6fc0f10c20665bd267c02ec0c433765b74c7836344",
+"bytes": 23199,
+"sha256": "7990cbb0d96131ad6721bbe1a70c08b3c990d8335f0dc75a8eca6de57117e66b",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1108_g_zakah.js"
 }
 ]
