@@ -53,7 +53,10 @@
       var body = el('<div class="ftcard"></div>');
       String(c.b || '').split(/\n+/).forEach(function (p) {
         if (!String(p).trim()) return;
-        body.appendChild(el('<div class="ftrowt" style="font-weight:400;line-height:1.9;margin:6px 0">' + esc(p) + '</div>'));
+        // سطر المصدر جوه المتن بيتخفي لما الكارت عنده حقل src (سطر المصدر تحت الكارت بيغطيه)
+        if (c.src && /^\s*المصدر\s*:/.test(String(p))) return;
+        var html = esc(p).replace(/\*\*([^*]+)\*\*/g, '<b style="font-weight:700;color:#fff">$1</b>');
+        body.appendChild(el('<div class="ftrowt" style="font-weight:400;line-height:1.9;margin:6px 0">' + html + '</div>'));
       });
       v.appendChild(body);
       if (c.src) v.appendChild(el('<div class="fthint">المصدر: ' + esc(c.src) + '</div>'));
