@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 48,
+"v": 49,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8789,8 +8789,8 @@
 {
 "path": "data/read/1106_g_salah.js",
 "kind": "content",
-"bytes": 16939,
-"sha256": "e7b768dd43935257ad1e30c62d4682f9f77889248b5c512835318c7a3075d97c",
+"bytes": 26217,
+"sha256": "6db02080b162ed56d7d7344e246c1cd36a1cbe58c8f53e21a22cf65b916ac60f",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1106_g_salah.js"
 }
 ]
