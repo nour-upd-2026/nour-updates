@@ -207,6 +207,39 @@
     return out;
   }
 
+
+  /* ================= حزمة محتوى الألعاب المدمجة =================
+     ملف واحد فيه كل عنصر: [نص, الإجابة, القسم, المصدر, ترتيب].
+     بيتحمّل أول ما تفتح الألعاب بس (مش مع إقلاع التطبيق). */
+  var BUNDLE = null, BUNDLE_TRIED = false, BUNDLE_WAIT = [];
+  function bundleURL() { return W.NOOR_GAMES_CONTENT_URL || 'chunks/games_content.js'; }
+  function bundleCards() {
+    if (!BUNDLE) BUNDLE = arr(W.NOOR_GAMES_CONTENT);
+    return BUNDLE.map(function (r) {
+      return { title: String(r[1] || ''), body: String(r[0] || ''), group: String(r[2] || ''),
+               source: String(r[3] || ''), order: Number(r[4]) || 0, bundled: 1 };
+    }).filter(function (c) { return c.title && c.body && c.group; });
+  }
+  function ensureBundle(cb) {
+    if (arr(W.NOOR_GAMES_CONTENT).length) { if (cb) cb(true); return; }
+    if (typeof cb === 'function') BUNDLE_WAIT.push(cb);
+    if (BUNDLE_TRIED) return;
+    BUNDLE_TRIED = true;
+    var done = false;
+    function fire(ok) {
+      if (done) return; done = true;
+      var list = BUNDLE_WAIT; BUNDLE_WAIT = [];
+      list.forEach(function (f) { try { f(ok); } catch (e) {} });
+    }
+    try {
+      var sc = D.createElement('script');
+      sc.src = bundleURL();
+      sc.onload = sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); CACHE = {}; fire(arr(W.NOOR_GAMES_CONTENT).length > 0); };
+      (D.head || D.documentElement).appendChild(sc);
+    } catch (e) { fire(false); }
+    setTimeout(function () { fire(arr(W.NOOR_GAMES_CONTENT).length > 0); }, 8000);
+  }
+
   /* ---------- المصادر ---------- */
   function readCards() {
     return cached('read', function () {
@@ -226,7 +259,7 @@
       return dedupe(out);
     });
   }
-  function allCards() { return cached('all', function () { return dedupe(readCards().concat(hadithCards())); }); }
+  function allCards() { return cached('all', function () { return dedupe(readCards().concat(hadithCards(), bundleCards())); }); }
   function timeline() { return cached('tl', function () { return orderedGroup(/سيرة|زمن|تاريخ|غزو|هجرة/); }); }
   function seerah() { return cached('sr', function () { return orderedGroup(/سيرة|غزو|هجرة/); }); }
   function extras() { return cached('ex', function () { return hadithCards(); }); }
@@ -239,6 +272,7 @@
     var pickG = matched.length ? matched : (best ? [best] : []);
     var out = [];
     pickG.forEach(function (g) { out = out.concat(by[g]); });
+    out.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     return out;
   }
   /* بنك الأسئلة: MCQ_BANK الجاهز اللي buildBank() بتبنيه — مش الصفوف الخام */
@@ -707,7 +741,7 @@
     var sets = [timeline(), seerah(), orderedGroup(/./)].filter(function (s) { return s && s.length >= 12; });
     if (!sets.length) return [];
     var rounds = [], tries = 0;
-    while (rounds.length < 8 && tries++ < 200) {
+    while (rounds.length < 10 && tries++ < 300) {
       var set = sets[rounds.length % sets.length];
       var i = Math.floor(Math.random() * (set.length - 3));
       var j = i + 1 + Math.floor(Math.random() * Math.min(4, set.length - i - 1));
@@ -899,8 +933,8 @@
     var ok = groups.filter(function (g) { return byGroup[g].length >= 5; });
     if (!ok.length) return [];
     var games = [];
-    sample(ok, 6).forEach(function (g) {
-      if (games.length >= 3) return;
+    sample(ok, 8).forEach(function (g) {
+      if (games.length >= 4) return;
       var list = byGroup[g];
       var start = Math.floor(Math.random() * Math.max(1, list.length - 4));
       var seq = list.slice(start, start + 4).map(function (c, i) { return { text: c.title, pos: i }; });
@@ -1161,6 +1195,12 @@
   }
   function gSteps(part, n) {
     var a = salahSteps(part);
+    if (a.length < 4) {
+      var sec = part === 'وضوء' ? 'خطوات الوضوء' : 'خطوات الصلاة';
+      a = poolCards().filter(function (c) { return c.group === sec; })
+        .map(function (c) { return { n: c.order || 0, title: c.title }; })
+        .sort(function (x, y) { return x.n - y.n; });
+    }
     if (a.length < 4) return [];
     var take = a.slice(0, Math.min(n || 6, a.length));
     var seq = take.map(function (x, i) { return { text: String(x.title), pos: i }; });
@@ -1493,7 +1533,7 @@
     if (set.length < 40) set = orderedGroup(/./);
     if (set.length < 20) { var alt = gTitle(); if (alt.length) return alt; return []; }
     var rounds = [];
-    for (var k = 0; k < 40 && rounds.length < 8; k++) {
+    for (var k = 0; k < 60 && rounds.length < 10; k++) {
       var i = 2 + Math.floor(Math.random() * (set.length - 8));
       var base = set[i], near = set[i + 1 + Math.floor(Math.random() * 3)];
       var far = set[Math.min(set.length - 1, i + 8 + Math.floor(Math.random() * 6))];
@@ -1514,8 +1554,8 @@
     var ok = order.filter(function (g) { return byGroup[g].length >= 4; });
     if (ok.length < 5) { var alt = gOrder(); if (alt.length) return alt; return gTitle(); }
     var rounds = [];
-    sample(ok, 30).forEach(function (g) {
-      if (rounds.length >= 8) return;
+    sample(ok, 40).forEach(function (g) {
+      if (rounds.length >= 10) return;
       var list4 = byGroup[g];
       var first = list4[0];
       var others = sample(list4.slice(1), 3);
@@ -1575,11 +1615,24 @@
     var scr = shell('مراجعة أخطائي', home);
     var s = wrongStore();
     var list = arr(s.wrong).filter(function (x) { return x && x.q && x.a; });
+    var host = scr.body;
     if (!list.length) {
-      emptyState(scr, 'لسه مفيش أسئلة غلطت فيها. العب «سلّم النور» أو «سؤال مقلوب» وبعدين ارجع هنا.');
+      card(host, '<b>لسه مفيش أخطاء مسجّلة.</b><div class="gp-mut" style="margin-top:6px">خمس أسئلة سريعة، وأي غلطة فيها بتتسجّل هنا وترجع تراجعها بعدين.</div>');
+      button(host, 'مراجعة سريعة (٥ أسئلة)', function () {
+        scr.close();
+        var pool = sample(QA(), 5).map(function (c) {
+          var wrongs = sample(QA().filter(function (x) { return norm(x.a) !== norm(c.a) && x.a.length <= 60; }), 3).map(function (x) { return cut(x.a, 58); });
+          if (wrongs.length < 3) return null;
+          var o = shuffle([cut(c.a, 58)].concat(wrongs));
+          return { q: '<b>' + esc(c.q) + '</b>', opts: o, ans: o.indexOf(cut(c.a, 58)), ex: 'الصح: ' + esc(cut(c.a, 80)) };
+        }).filter(Boolean);
+        if (!pool.length) { home(); return; }
+        runQuiz({ id: 'wrong', title: 'مراجعة أخطائي', gen: function () { return pool; },
+          intro: 'أي غلطة هنا بتتسجّل وترجع تراجعها.', empty: 'مفيش أسئلة.' });
+      });
+      button(host, 'كل الألعاب', function () { scr.close(); home(); }, true);
       return;
     }
-    var host = scr.body;
     card(host, '<b>' + ar(list.length) + ' سؤال غلطت فيهم قبل كده.</b><div class="gp-mut" style="margin-top:6px">لو جاوبت صح، السؤال بيتشال من القايمة.</div>');
     button(host, 'ابدأ المراجعة', function () {
       scr.close();
@@ -1694,6 +1747,11 @@
   function home() {
     var scr = shell('الألعاب', null);
     var host = scr.body;
+    if (!arr(W.NOOR_GAMES_CONTENT).length) {
+      card(host, 'بيجهّز محتوى الألعاب…');
+      ensureBundle(function (ok) { scr.close(); if (ok) home(); else failed(); });
+      return;
+    }
     var list = availableGames();
     var done = 0, sumBest = 0;
     list.forEach(function (g) { var b = bestOf(g.id); if (b) { done++; sumBest += b.points; } });
@@ -1751,7 +1809,7 @@
 
   /* الحد الأدنى اللي تحته اللعبة مش بتظهر خالص */
   var MINS = { match: 4, 'mem-source': 4, 'mem-group': 4, 'steps-wudu': 1, 'steps-salah': 1,
-    wheel: 3, ladder: 4, wrong: 1, caliphs: 1, person: 4, 'adhkar-match': 4, order: 2 };
+    wheel: 3, ladder: 4, wrong: 0, caliphs: 1, person: 4, 'adhkar-match': 4, order: 2 };
 
   var WHY = {
     groups: 'G_READ (مجموعات)', before: 'G_READ (ترتيب)', source: 'G_READ (مصادر)', reverse: 'MCQ_K / G_READ',
@@ -1773,7 +1831,7 @@
   function availability() {
     var o = {};
     GAMES.forEach(function (g) {
-      var n = probeOf(g.id), min = MINS[g.id] || 4;
+      var n = probeOf(g.id), min = (g.id === 'wrong') ? 0 : (MINS[g.id] || 4);
       o[g.id] = { n: n, min: min, ok: n >= min };
     });
     return o;
@@ -1788,7 +1846,17 @@
     return out;
   }
 
-  function launch(key) { var g = byId[key]; if (!g) return false; g.run(); return true; }
+  function failed() {
+    var sc = shell('الألعاب');
+    card(sc.body, 'ملف محتوى الألعاب مش موجود في النسخة دي (chunks/games_content.js). لو الملف نزل مع التحديث، اقفل وافتح التطبيق تاني.');
+    button(sc.body, 'جرّب تاني', function () { sc.close(); BUNDLE_TRIED = false; home(); });
+  }
+  function launch(key) {
+    var g = byId[key];
+    if (!g) return false;
+    if (!arr(W.NOOR_GAMES_CONTENT).length) { ensureBundle(function () { g.run(); }); return true; }
+    g.run(); return true;
+  }
   W.NoorGamesPack = { version: VERSION, open: home, launch: launch, games: GAMES, audit: audit, counts: counts, available: availableGames, hidden: hiddenReport,
     list: function () { return GAMES.map(function (g) { return { id: g.id, title: g.title, sub: g.sub }; }); } };
 
