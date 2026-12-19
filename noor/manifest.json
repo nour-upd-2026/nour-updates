@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 21,
+"v": 22,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -2493,8 +2493,8 @@
 {
 "path": "data/read/234_g_asma.js",
 "kind": "content",
-"bytes": 23796,
-"sha256": "d7a9636a6e66df346fab3ceee271a165f4e78d63b3688660dd2026366b8ad888",
+"bytes": 30827,
+"sha256": "c383b7d19cd7572c82e0a11c983168186fa2677339cf51b026c837d4ebdb53e9",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/234_g_asma.js"
 },
 {
@@ -6903,8 +6903,8 @@
 {
 "path": "app.js",
 "kind": "ui",
-"bytes": 57901,
-"sha256": "50c2e68d1d36ccf1c55e3c9a5d58fde243e02507e25fbf07763535b5f602ea2b",
+"bytes": 58769,
+"sha256": "c60019dbce603138d120cfb45f237cba466fe14c9df0393d87c5baa65f8b590b",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/app.js"
 },
 {
@@ -6938,8 +6938,8 @@
 {
 "path": "feat.js",
 "kind": "ui",
-"bytes": 524971,
-"sha256": "c17b296f6b030a025a0074b83afc54f09a8c684647f49daff099303a5df1cf7d",
+"bytes": 525243,
+"sha256": "f4e1f81d948ed3d6d4b3f57b6405dcd75cbbecd3faf353f876c38b19b497e1dd",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/feat.js"
 },
 {
@@ -7407,8 +7407,8 @@
 {
 "path": "feat_homehead.js",
 "kind": "ui",
-"bytes": 4066,
-"sha256": "09014cee4a6d78c00beda60a7316b6e865f8f94a5a09c1ad09dd66c7f44f3db0",
+"bytes": 4586,
+"sha256": "bf38be4f242c58cea8bded1c9ae706d68f700413a2cf2548c7b99858f960a766",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/feat_homehead.js"
 },
 {
@@ -8065,8 +8065,8 @@
 {
 "path": "read_quiet.js",
 "kind": "ui",
-"bytes": 1716,
-"sha256": "ffde76cfaaee1e0ad1602f627cb5758f7b079a43b0ff4b20eadca134cd0ab544",
+"bytes": 2831,
+"sha256": "96b235b55c30118612a4f76a3b20ef0177b7f40538c712e0016831a8d36df618",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/read_quiet.js"
 },
 {
@@ -8107,8 +8107,8 @@
 {
 "path": "upd_fix.js",
 "kind": "ui",
-"bytes": 14277,
-"sha256": "24bcf718aa10d5c3aa7e59cd25c641e8027ee85a3b171783d11838d0bc4cb479",
+"bytes": 20930,
+"sha256": "546a59514ff624be9ac9d948b999fe0de3293676e8db738ecd6f7714e9efbbd1",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/upd_fix.js"
 },
 {
