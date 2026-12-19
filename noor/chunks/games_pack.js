@@ -1694,20 +1694,27 @@
   function home() {
     var scr = shell('الألعاب', null);
     var host = scr.body;
+    var list = availableGames();
     var done = 0, sumBest = 0;
-    GAMES.forEach(function (g) { var b = bestOf(g.id); if (b) { done++; sumBest += b.points; } });
+    list.forEach(function (g) { var b = bestOf(g.id); if (b) { done++; sumBest += b.points; } });
     card(host, '<div class="gp-hero" style="margin:0"><h2>ألعاب نور الإيمان</h2>' +
-      '<div class="gp-mut">' + ar(GAMES.length) + ' لعبة أوفلاين من محتوى التطبيق نفسه: مفيش أسئلة مخترعة، ومفيش نت، ومفيش إعلانات.</div>' +
-      '<div class="gp-mut" style="margin-top:6px">لعبت ' + ar(done) + ' من ' + ar(GAMES.length) + ' · مجموع أحسن نتايجك: ' + ar(sumBest) + '</div></div>');
+      '<div class="gp-mut">' + ar(list.length) + ' لعبة أوفلاين من محتوى التطبيق نفسه: مفيش أسئلة مخترعة، ومفيش نت، ومفيش إعلانات.</div>' +
+      (list.length ? '<div class="gp-mut" style="margin-top:6px">لعبت ' + ar(done) + ' من ' + ar(list.length) + ' · مجموع أحسن نتايجك: ' + ar(sumBest) + '</div>' : '') +
+      '</div>');
+    if (!list.length) {
+      card(host, 'المحتوى لسه بيتحمّل. استنى ثانية وافتح الألعاب تاني — الألعاب اللي محتاجة مصدر لسه مش جاهز مش بتظهر.');
+      button(host, 'جرّب تاني', function () { scr.close(); home(); });
+      return;
+    }
     CATS.forEach(function (cat) {
-      var list = GAMES.filter(function (g) { return (g.cat || 'content') === cat.id; });
-      if (!list.length) return;
+      var group = list.filter(function (g) { return (g.cat || 'content') === cat.id; });
+      if (!group.length) return;
       var h = D.createElement('div');
       h.style.cssText = 'margin:16px 0 4px;font-weight:800;color:var(--gold2,#f3d98b);font-size:17px';
-      h.textContent = cat.name + ' (' + ar(list.length) + ')';
+      h.textContent = cat.name + ' (' + ar(group.length) + ')';
       host.appendChild(h);
       tip(host, cat.note);
-      list.forEach(function (g) {
+      group.forEach(function (g) {
         var b = bestOf(g.id);
         var t = D.createElement('div'); t.className = 'gp-tile'; t.setAttribute('role', 'button');
         t.innerHTML = '<i>' + g.icon + '</i><div><b>' + esc(g.title) + '</b><span>' + esc(g.sub) +
@@ -1736,31 +1743,89 @@
   function counts() {
     var o = {};
     GAMES.forEach(function (g) {
-      try { var f = PROBES[g.id]; o[g.id] = f ? arr(f()).length : -1; }
-      catch (e) { o[g.id] = 'ERR:' + (e && e.message); }
+      try { o[g.id] = probeOf(g.id); } catch (e) { o[g.id] = 'ERR'; }
     });
     return o;
   }
 
+
+  /* الحد الأدنى اللي تحته اللعبة مش بتظهر خالص */
+  var MINS = { match: 4, 'mem-source': 4, 'mem-group': 4, 'steps-wudu': 1, 'steps-salah': 1,
+    wheel: 3, ladder: 4, wrong: 1, caliphs: 1, person: 4, 'adhkar-match': 4, order: 2 };
+
+  var WHY = {
+    groups: 'G_READ (مجموعات)', before: 'G_READ (ترتيب)', source: 'G_READ (مصادر)', reverse: 'MCQ_K / G_READ',
+    person: 'FT_PROPHETS / G_READ', place: 'G_READ (حقل المكان)', match: 'G_READ (مصادر أو نصوص)', odd: 'G_READ (مجموعات)',
+    ladder: 'MCQ_K', order: 'G_READ (مجموعات)', 'steps-wudu': 'SALAH_STEPS', 'steps-salah': 'SALAH_STEPS',
+    asma: 'ASMA', 'prophets-hints': 'FT_PROPHETS', caliphs: 'G_READ (الخلافة)', 'adhkar-match': 'G_READ (نصوص)',
+    title: 'G_READ (عناوين)', missing: 'G_READ (نصوص طويلة)', speed: 'G_READ (مجموعات)', mixed: 'أكتر من مصدر',
+    'mem-source': 'G_READ (مصادر)', 'mem-group': 'G_READ (مجموعات)', streak: 'MCQ_K', ten: 'MCQ_K',
+    inside: 'G_READ (مجموعات)', nearest: 'G_READ (ترتيب)', first: 'G_READ (مجموعات)', wheel: 'MCQ_K (مواضيع)',
+    wrong: 'سجل أخطاء اللاعب', double: 'MCQ_K'
+  };
+
+  function probeOf(id) {
+    var f = PROBES[id];
+    if (!f) return -1;
+    try { return arr(f()).length; } catch (e) { return 0; }
+  }
+  /* كل لعبة بتتحقق من مصدرها وقت التشغيل */
+  function availability() {
+    var o = {};
+    GAMES.forEach(function (g) {
+      var n = probeOf(g.id), min = MINS[g.id] || 4;
+      o[g.id] = { n: n, min: min, ok: n >= min };
+    });
+    return o;
+  }
+  function availableGames() {
+    var av = availability();
+    return GAMES.filter(function (g) { return av[g.id] && av[g.id].ok; });
+  }
+  function hiddenReport() {
+    var av = availability(), out = [];
+    GAMES.forEach(function (g) { if (!av[g.id].ok) out.push({ id: g.id, title: g.title, got: av[g.id].n, need: av[g.id].min, source: WHY[g.id] || '' }); });
+    return out;
+  }
+
   function launch(key) { var g = byId[key]; if (!g) return false; g.run(); return true; }
-  W.NoorGamesPack = { version: VERSION, open: home, launch: launch, games: GAMES, audit: audit, counts: counts,
+  W.NoorGamesPack = { version: VERSION, open: home, launch: launch, games: GAMES, audit: audit, counts: counts, available: availableGames, hidden: hiddenReport,
     list: function () { return GAMES.map(function (g) { return { id: g.id, title: g.title, sub: g.sub }; }); } };
 
-  try {
-    if (arr(W.GAMES).length) {
+  function registerGames() {
+    try {
+      if (!arr(W.GAMES).length) return 0;
       var names = {};
       W.GAMES.forEach(function (g) { if (g && g.name) names[norm(g.name)] = 1; });
-      GAMES.forEach(function (g) {
+      var list = availableGames(), added = 0;
+      list.forEach(function (g) {
         if (names[norm(g.title)]) return;
         W.GAMES.push({ id: 'GP_' + g.id, name: g.title, how: g.sub, key: 'gp:' + g.id, player: 'لاعب واحد' });
+        added++;
       });
-    }
-  } catch (e) {}
+      return added;
+    } catch (e) { return 0; }
+  }
+  registerGames();
+  try { D.addEventListener('noor-data-ready', function () { registerGames(); }, false); } catch (e) {}
+  setTimeout(function () { registerGames(); }, 4000);
+  setTimeout(function () { registerGames(); }, 15000);
   try {
     if (typeof W.__FT_OPEN === 'function' && !W.__FT_OPEN.__gpWrapped) {
       var orig = W.__FT_OPEN;
       var wrapped = function (k) {
-        if (String(k).indexOf('gp:') === 0) { launch(String(k).slice(3)); return true; }
+        if (String(k).indexOf('gp:') === 0) {
+          var id = String(k).slice(3);
+          var av = availability();
+          if (av[id] && !av[id].ok) {
+            /* اللعبة مش جاهزة: بنقول السبب بدل ما نفتح شاشة فاضية */
+            var sc = shell('لعبة مش جاهزة');
+            card(sc.body, 'اللعبة دي محتاجة محتوى من «' + esc(WHY[id] || 'التطبيق') + '» لسه مش محمّل في النسخة دي.');
+            button(sc.body, 'كل الألعاب', function () { sc.close(); home(); }, true);
+            return true;
+          }
+          launch(id); return true;
+        }
         return orig.apply(this, arguments);
       };
       wrapped.__gpWrapped = 1;
