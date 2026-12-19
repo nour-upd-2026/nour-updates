@@ -7439,6 +7439,8 @@
 
   /* ---------- بند ١٤٥: تحديث المحتوى + مفتاح إيقاف ---------- */
   FEATURES.push({ key: 'autoupdate', title: 'تحديث المحتوى', sub: 'مع مفتاح إيقاف', run: function () {
+    /* الشاشة الجديدة هي اللي فيها الزرار الشغال — بنروحلها بدل الشاشة القديمة */
+    try { if (W.FT_api && W.FT_api.go) { W.FT_api.go({ t: 'updateView' }, 'تحديث المحتوى'); return; } } catch (e) {}
     fscreen('تحديث المحتوى', function (v) {
       var on = ftStore('autoupdate') !== false;
       function draw() {
