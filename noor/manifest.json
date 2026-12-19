@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 90,
+"v": 91,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8837,8 +8837,8 @@
 {
 "path": "data/read/1112_g_dua_short.js",
 "kind": "content",
-"bytes": 32034,
-"sha256": "9e6bbfb2470e045f49f78a88687a5e43a77c7d7f7af8008f06dc48c917a5dae1",
+"bytes": 37922,
+"sha256": "d612106398cd904cc0b2f5019aa79631e13857af85d15eda6df05f201240fdd5",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1112_g_dua_short.js"
 }
 ]
