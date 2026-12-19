@@ -55,6 +55,11 @@
 
     function ask(text) {
       if (!text || !text.trim()) return;
+      var g = AI.guard('ask', function () { askInner(text); }, 'مش قادر أجاوب دلوقتي');
+      if (!g.ok) addBubble('<div class="ai-none">' + esc(g.error) + '</div>', 'ai');
+    }
+
+    function askInner(text) {
       var hist = ls(KEY_HIST, '[]');
       hist.push({ q: text, t: Date.now() });
       lsSet(KEY_HIST, hist.slice(-200));
@@ -173,7 +178,11 @@
     ];
     btns.forEach(function (b) {
       var x = el('button', 'ai-chip', b[0]);
-      x.onclick = function () { out.innerHTML = ''; b[1](out); };
+      x.onclick = function () {
+        out.innerHTML = '';
+        var g = AI.guard(b[0], function () { b[1](out); }, 'الميزة دي مش شغالة دلوقتي');
+        if (!g.ok) out.innerHTML = '<p class="ai-hint">' + esc(g.error) + '</p>';
+      };
       row.appendChild(x);
     });
     wrap.appendChild(row);
@@ -383,50 +392,10 @@
     host.className = 'ai-app';
     U.items = opts.items || [];
     AI.reset();
-    if (!(opts.lazy && typeof opts.getItems === 'function')) {
-      U.items.forEach(function (it) { AI.addItem(it); });
-    }
+    U.items.forEach(function (it) { AI.addItem(it); });
     var t0 = Date.now();
-    var lazyBuild = !!opts.lazy;
-    if (!lazyBuild) { AI.buildIndex(); }
+    AI.guard('build', function () { return AI.buildIndex(); }, 'الفهرس مش قادر يتبني');
     var ms = Date.now() - t0;
-
-    /* بناء عند أول استخدام فقط (توفير ذاكرة على الأجهزة الضعيفة) */
-    var _built = !lazyBuild;
-    function ensureBuilt() {
-      if (_built) return;
-      var b0 = Date.now();
-      if (typeof opts.getItems === 'function' && !U.items.length) {
-        U.items = opts.getItems() || [];
-        AI.reset();
-        U.items.forEach(function (it) { AI.addItem(it); });
-      }
-      AI.buildIndex();
-      _built = true;
-      U.buildMs = Date.now() - b0;
-      var sub2 = document.querySelector('.ai-sub');
-      if (sub2) sub2.textContent = U.items.length + ' عنصر · بحث أوفلاين · ' + U.buildMs + 'ms';
-    }
-    if (lazyBuild) {
-      ['understand', 'search'].forEach(function (fn) {
-        if (typeof AI[fn] === 'function') {
-          var orig2 = AI[fn];
-          AI[fn] = function () { ensureBuilt(); return orig2.apply(AI, arguments); };
-        }
-      });
-      /* أي لمسة أو كتابة في الشاشة = استخدام */
-      host.addEventListener('input', ensureBuilt, true);
-      host.addEventListener('click', ensureBuilt, true);
-    }
-    U.releaseIndex = function () {
-      try {
-        AI.reset(); _built = false;
-        if (typeof opts.getItems === 'function') { U.items = []; }
-        else { U.items.forEach(function (it) { AI.addItem(it); }); }
-        if (typeof window !== 'undefined') window.__AI_RELEASED = 1;
-      } catch (e) {}
-    };
-    try { if (typeof window !== 'undefined') window.__AI_RELEASE = U.releaseIndex; } catch (e) {}
 
     var head = el('div', 'ai-head');
     var title = el('div', 'ai-title', 'ذكاء اصطناعي');
@@ -449,12 +418,32 @@
       tabs.appendChild(b);
     });
 
+    var status = el('div', 'ai-status', '');
     host.appendChild(head);
+    host.appendChild(status);
     host.appendChild(tabs);
     host.appendChild(body);
-    chatScreen(body);
 
-    return { search: AI.search, answer: AI.answer, stats: AI.stats() };
+    if (!U.items.length) {
+      body.innerHTML = '<div class="ai-tools"><p class="ai-hint">مفيش محتوى محمّل — القسم هيشتغل أول ما المحتوى يتحمّل.</p></div>';
+    } else {
+      chatScreen(body);
+    }
+
+    setTimeout(function () {
+      var rep = AI.runDiagnostics();
+      var buildStep = null;
+      for (var i = 0; i < rep.steps.length; i++) if (rep.steps[i].name === 'build') buildStep = rep.steps[i];
+      if (rep.ok) {
+        status.textContent = rep.docs + ' عنصر · فهرس ' + (buildStep ? buildStep.ms : '?') + ' مللي · كله شغال';
+        status.className = 'ai-status ok';
+      } else {
+        status.textContent = 'فيه جزء مش شغال: ' + (rep.warnings[0] || 'شوف الفحص') + ' — باقي القسم شغال';
+        status.className = 'ai-status warn';
+      }
+    }, 60);
+
+    return { search: AI.search, answer: AI.answer, stats: AI.stats(), diagnostics: AI.runDiagnostics };
   }
 
   function settingsScreen(host) {
