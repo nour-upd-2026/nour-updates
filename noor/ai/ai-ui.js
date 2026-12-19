@@ -26,7 +26,7 @@
     });
   }
 
-  var U = { items: [], cfg: null, tab: 'chat', lastAsk: null };
+  var U = { items: [], cfg: null, tab: 'chat', lastAsk: null, report: null };
 
   /* ------------------------------------------------------------ الشات */
   function chatScreen(host) {
@@ -104,7 +104,8 @@
           }).join('') + '</div>';
       }
       var b = addBubble(html2, 'ai');
-      b.querySelector('[data-act="open"]').onclick = function () { openItem(a.id); };
+      try { AI.recordRead(a.id); AI.recordUsage('سؤال'); } catch (e0) {}
+      b.querySelector('[data-act="open"]').onclick = function () { AI.recordClick(text, a.id); openItem(a.id); };
       b.querySelector('[data-act="tts"]').onclick = function () { speak(a.text); };
       b.querySelector('[data-act="fav"]').onclick = function () {
         var f = ls(KEY_FAV, '[]');
@@ -125,6 +126,7 @@
     function openItem(id) {
       var rec = AI.items[AI.state.byId[id]];
       if (!rec) return;
+      try { AI.recordRead(id); } catch (e0) {}
       addBubble('<div class="ai-cardview"><div class="ai-ct">' + esc(rec.title) + '</div><div class="ai-cb">' +
         esc(rec.body) + '</div><div class="ai-src">' + esc(rec.source || 'مصدر غير مذكور') + '</div></div>', 'ai');
     }
@@ -151,44 +153,6 @@
   }
 
   /* ------------------------------------------------------------ الأدوات */
-  function toolsScreen(host) {
-    var wrap = el('div', 'ai-tools');
-    var out = el('div', 'ai-out');
-    var row = el('div', 'ai-chips');
-    var btns = [
-      ['اختبرني', quiz],
-      ['مراجعة اليوم', review],
-      ['قارن', compareTool],
-      ['خط زمني', timelineTool],
-      ['ملف شخصية', profileTool],
-      ['جودة المحتوى', qualityTool],
-      ['حدود المعرفة', boundsTool],
-      ['أسئلة مقترحة', suggestTool],
-      ['كروت النهاردة', dailyTool],
-      ['نقاط ضعفي', weakTool],
-      ['خط تعلم', pathTool],
-      ['صنّف سؤالك', classifyTool],
-      ['رقم مرجعي', refTool],
-      ['أسئلة ملتبسة', ambTool],
-      ['تقرير الجودة', reportTool],
-      ['امتحان متوازن', examTool],
-      ['جلسة ٣ دقايق', sessionTool],
-      ['أهم ١٠ للمحرر', editorTool],
-      ['فهرس الأحكام', rulingsTool]
-    ];
-    btns.forEach(function (b) {
-      var x = el('button', 'ai-chip', b[0]);
-      x.onclick = function () {
-        out.innerHTML = '';
-        var g = AI.guard(b[0], function () { b[1](out); }, 'الميزة دي مش شغالة دلوقتي');
-        if (!g.ok) out.innerHTML = '<p class="ai-hint">' + esc(g.error) + '</p>';
-      };
-      row.appendChild(x);
-    });
-    wrap.appendChild(row);
-    wrap.appendChild(out);
-    host.appendChild(wrap);
-  }
 
   function quiz(out) {
     var pool = AI.items.filter(function (r) { return r.body && r.body.length > 60; });
@@ -197,9 +161,7 @@
     var q = AI.makeQuestion(rec.id, ['mcq', 'tf', 'fill'][Math.floor(Math.random() * 3)]);
     if (!q) { out.innerHTML = '<p class="ai-hint">مش قادر أعمل سؤال من البطاقة دي.</p>'; return; }
     var html = '<div class="ai-qbox"><div class="ai-quizq">' + esc(q.q) + '</div><div class="ai-opts">';
-    q.options.forEach(function (o, i) {
-      html += '<button class="ai-opt" data-i="' + i + '">' + esc(o) + '</button>';
-    });
+    q.options.forEach(function (o, i) { html += '<button class="ai-opt" data-i="' + i + '">' + esc(o) + '</button>'; });
     html += '</div><div class="ai-fb"></div></div>';
     out.innerHTML = html;
     out.querySelectorAll('.ai-opt').forEach(function (b) {
@@ -221,10 +183,7 @@
     var now = Math.floor(Date.now() / 86400000);
     var due = [];
     for (var id in store) if ((store[id].due || 0) <= now) due.push(id);
-    if (!due.length) {
-      out.innerHTML = '<p class="ai-hint">مفيش مراجعة مستحقة النهاردة. اتعلم بطاقة جديدة من الشات وابدأ.</p>';
-      return;
-    }
+    if (!due.length) { out.innerHTML = '<p class="ai-hint">مفيش مراجعة مستحقة النهاردة.</p>'; return; }
     var id = due[0];
     var rec = AI.items[AI.state.byId[id]];
     if (!rec) { out.innerHTML = '<p class="ai-hint">البطاقة مش موجودة.</p>'; return; }
@@ -246,6 +205,7 @@
   }
 
   function compareTool(out) {
+    if (AI.items.length < 2) { out.innerHTML = '<p class="ai-hint">محتاج عنصرين على الأقل.</p>'; return; }
     var a = AI.items[0], b = AI.items[1];
     var res = AI.compare(a.id, b.id);
     out.innerHTML = '<div class="ai-cmp"><div><b>' + esc(res.a.title) + '</b><div class="ai-hint">' +
@@ -264,7 +224,7 @@
   }
 
   function profileTool(out) {
-    var name = AI.items[0] ? AI.items[0].title.split(' ')[1] || AI.items[0].title : '';
+    var name = AI.items[0] ? (AI.items[0].tags && AI.items[0].tags[0]) || AI.items[0].title.split(' ')[1] || AI.items[0].title : '';
     var p = AI.entityProfile(name);
     out.innerHTML = '<div class="ai-quizq">' + esc(name) + ' — ' + p.count + ' موضع</div>' +
       '<div class="ai-hint">' + Object.keys(p.sections).map(function (s) {
@@ -294,6 +254,230 @@
     out.innerHTML = '<div class="ai-sugg">' + qs.map(function (q) {
       return '<button class="ai-chip">' + esc(q) + '</button>';
     }).join('') + '</div>';
+  }
+
+  /* ---------- كتالوج الأدوات: كل أداة ليها اسم ومجموعة ودالة ---------- */
+  function toolCatalog() {
+    return [
+      // تعلّم
+      { g: 'تعلّم', n: 'اختبرني', f: quiz },
+      { g: 'تعلّم', n: 'امتحان متوازن', f: examTool },
+      { g: 'تعلّم', n: 'جلسة ٣ دقايق', f: sessionTool },
+      { g: 'تعلّم', n: 'مراجعة اليوم', f: review },
+      { g: 'تعلّم', n: 'كروت النهاردة', f: dailyTool },
+      { g: 'تعلّم', n: 'خط تعلم', f: pathTool },
+      { g: 'تعلّم', n: 'خطة أسبوعين', f: function (o) { o.innerHTML = rows(AI.twoWeekPlan(''), ['day', 'count', 'first']); } },
+      { g: 'تعلّم', n: 'مسار ٣٠ يوم', f: function (o) { o.innerHTML = rows(AI.thirtyDayPath(), ['day', 'count', 'first']); } },
+      { g: 'تعلّم', n: 'تحدي يومي', f: function (o) { var d = AI.dailyChallenge(); o.innerHTML = d.note + rows(d.questions.map(function (q, i) { return { n: i + 1, q: q.q }; }), ['n', 'q']); } },
+      { g: 'تعلّم', n: 'أسئلة من غلطاتي', f: function (o) { o.innerHTML = rows(AI.questionsFromMistakes(localStorage, 10).map(function (q, i) { return { n: i + 1, q: q.q }; }), ['n', 'q']); } },
+      { g: 'تعلّم', n: 'تحديد المستوى', f: function (o) { var p = AI.placementTest(); o.innerHTML = p.note + rows(p.stages.map(function (x) { return { stage: x.stage, q: x.question ? x.question.q : '—' }; }), ['stage', 'q']); } },
+      { g: 'تعلّم', n: 'سؤال اليوم', f: function (o) { var q = AI.questionOfDay(); o.innerHTML = q ? '<div class="ai-quizq">' + esc(q.question.q) + '</div>' : '<p class="ai-hint">مفيش</p>'; } },
+      { g: 'تعلّم', n: 'كلمة اليوم', f: function (o) { var w = AI.wordOfDay(); o.innerHTML = w ? '<div class="ai-quizq">' + esc(w.word) + '</div><div class="ai-cb">' + esc(w.meaning) + '</div><div class="ai-src">' + esc(w.source) + '</div>' : ''; } },
+      { g: 'تعلّم', n: 'قسم الأسبوع', f: function (o) { var s = AI.sectionOfWeek(); o.innerHTML = s ? '<div class="ai-quizq">' + esc(s.section) + ' — ' + s.items + ' عنصر</div>' : ''; } },
+
+      // أنا
+      { g: 'أنا', n: 'نقاط ضعفي', f: weakTool },
+      { g: 'أنا', n: 'خريطة تقدمي', f: function (o) { var p = AI.progressMap(localStorage); o.innerHTML = rows([p], ['items', 'asked', 'askedPercent', 'dueToday']); } },
+      { g: 'أنا', n: 'الالتزام', f: function (o) { var p = AI.planAdherence(localStorage); o.innerHTML = '<div class="ai-hint">أيام نشاط: ' + p.activeDays + ' · سلسلة: ' + p.streak + '</div>' + rows(p.lastDays, ['day', 'questions']); } },
+      { g: 'أنا', n: 'أين توقفت', f: function (o) { var w = AI.whereStopped(localStorage); o.innerHTML = '<div class="ai-hint">' + esc(w.note) + '</div>'; } },
+      { g: 'أنا', n: 'جدول الأسبوع', f: function (o) { o.innerHTML = rows(AI.weeklySchedule(localStorage), ['day', 'cards']); } },
+      { g: 'أنا', n: 'قوة الذاكرة', f: function (o) { o.innerHTML = rows(AI.memoryStrength(localStorage), ['section', 'cards', 'strength']); } },
+      { g: 'أنا', n: 'اللي بنساه بسرعة', f: function (o) { o.innerHTML = rows(AI.fastForgetting(localStorage), ['id', 'ease', 'interval']); } },
+      { g: 'أنا', n: 'أدواتي المستخدمة', f: function (o) { o.innerHTML = rows(AI.usedFeatures(localStorage), ['tool', 'uses']); } },
+      { g: 'أنا', n: 'مؤشر التخمين', f: function (o) { var g = AI.guessingIndex(localStorage); o.innerHTML = '<div class="ai-hint">' + esc(g.note) + '</div>' + rows([g], ['quickAnswers', 'answers', 'ratio']); } },
+      { g: 'أنا', n: 'توزيع الوقت', f: function (o) { o.innerHTML = rows(AI.timeDistribution(localStorage), ['section', 'answers']); } },
+
+      // محتوى
+      { g: 'محتوى', n: 'جودة المحتوى', f: qualityTool },
+      { g: 'محتوى', n: 'تقرير الجودة', f: reportTool },
+      { g: 'محتوى', n: 'أهم ١٠ للمحرر', f: editorTool },
+      { g: 'محتوى', n: 'أضعف الأقسام', f: function (o) { o.innerHTML = rows(AI.weakSectionsWhy(5).map(function (x) { return { section: x.section, score: x.score, reasons: x.reasons.join(' · ') }; }), ['section', 'score', 'reasons']); } },
+      { g: 'محتوى', n: 'جاهزية الأقسام', f: function (o) { o.innerHTML = rows(AI.sectionsReadiness(20), ['section', 'score', 'status']); } },
+      { g: 'محتوى', n: 'فهرس الأحكام', f: rulingsTool },
+      { g: 'محتوى', n: 'المصطلحات', f: function (o) { o.innerHTML = rows(AI.glossaryIndex(30).map(function (g) { return { term: g.term, def: g.def.slice(0, 80), source: g.source }; }), ['term', 'def', 'source']); } },
+      { g: 'محتوى', n: 'كلمات غريبة', f: function (o) { o.innerHTML = rows(AI.rareWordsIndex(30), ['word', 'df']); } },
+      { g: 'محتوى', n: 'كروت مكررة', f: function (o) { o.innerHTML = rows(AI.duplicates(0.6).slice(0, 20), ['a', 'b', 'similarity']); } },
+      { g: 'محتوى', n: 'بلا مصدر', f: function (o) { o.innerHTML = rows(AI.missingSource().slice(0, 30), ['title', 'type']); } },
+      { g: 'محتوى', n: 'مقطوع/ناقص', f: function (o) { o.innerHTML = rows(AI.brokenItems().slice(0, 30), ['title', 'why']); } },
+      { g: 'محتوى', n: 'حشو', f: function (o) { o.innerHTML = rows(AI.padding().slice(0, 20), ['title', 'word', 'times']); } },
+      { g: 'محتوى', n: 'أرقام متضاربة', f: function (o) { var c = AI.numberConflicts(); o.innerHTML = rows(c.map(function (x) { return { topic: x.topic, items: x.items.length }; }), ['topic', 'items']); } },
+      { g: 'محتوى', n: 'تغطية الأقسام', f: function (o) { o.innerHTML = rows(AI.coverage().slice(0, 20), ['section', 'items', 'pct']); } },
+      { g: 'محتوى', n: 'توازن الأقسام', f: function (o) { var b = AI.balanceIndex(); o.innerHTML = b ? rows([b], ['sections', 'max', 'min', 'avg', 'balanced']) : ''; } },
+      { g: 'محتوى', n: 'خريطة ذهنية', f: function (o) { o.innerHTML = rows(AI.mindMap(10).map(function (x) { return { section: x.section, branches: x.branches.map(function (b) { return b.tag; }).join(' · ') }; }), ['section', 'branches']); } },
+      { g: 'محتوى', n: 'ناقص لكل نبي', f: function (o) { o.innerHTML = rows(AI.prophetGaps(), ['name', 'items', 'status']); } },
+      { g: 'محتوى', n: 'إملاء وترقيم', f: function (o) { o.innerHTML = rows(AI.punctuationIssues().slice(0, 20).map(function (x) { return { title: x.title, issues: x.issues.join(' · ') }; }), ['title', 'issues']); } },
+      { g: 'محتوى', n: 'جمل طويلة', f: function (o) { o.innerHTML = rows(AI.longSentences(15), ['title', 'words']); } },
+      { g: 'محتوى', n: 'تعميم زايد', f: function (o) { o.innerHTML = rows(AI.overgeneralization(15).map(function (x) { return { text: x.text.slice(0, 90), source: x.source }; }), ['text', 'source']); } },
+      { g: 'محتوى', n: 'أثقل العناصر', f: function (o) { var h = AI.heavyItems(15); o.innerHTML = '<div class="ai-hint">الإجمالي ' + h.totalKB + ' كيلوبايت</div>' + rows(h.items, ['title', 'chars']); } },
+
+      // بحث
+      { g: 'بحث', n: 'ملف شخصية', f: profileTool },
+      { g: 'بحث', n: 'خريطة علاقات', f: function (o) { var g = AI.graph(AI.items[0] ? AI.items[0].title.split(' ')[1] || '' : ''); o.innerHTML = rows(g.neighbours, ['name', 'weight']); } },
+      { g: 'بحث', n: 'مقارنة', f: compareTool },
+      { g: 'بحث', n: 'خط زمني', f: timelineTool },
+      { g: 'بحث', n: 'رقم مرجعي', f: refTool },
+      { g: 'بحث', n: 'صنّف سؤالك', f: classifyTool },
+      { g: 'بحث', n: 'كلمة في الأقسام', f: function (o) { var q = prompt('اكتب كلمة:'); if (!q) return; o.innerHTML = rows(AI.wordSpread(q), ['section', 'count']); } },
+      { g: 'بحث', n: 'شبكة الجذور', f: function (o) { var q = prompt('اكتب كلمة:'); if (!q) return; var r = AI.rootNetwork(q); o.innerHTML = '<div class="ai-hint">الجذر: ' + esc(r.root) + '</div>' + rows(r.forms, ['term', 'df']); } },
+      { g: 'بحث', n: 'بحث متقدم', f: function (o) { var q = prompt('اكتب بحث:'); if (!q) return; var r = AI.searchAdvanced(q, { hasSource: true, sort: 'shortest', limit: 15 }); o.innerHTML = rows(r.results, ['title', 'section', 'source']); } },
+
+      // تشخيص
+      { g: 'تعلّم', n: 'تحدي الأسبوع', f: function (o) {
+          var w = AI.weeklyChallenge();
+          if (!w.questions.length) { o.innerHTML = '<p class="ai-hint">محتوى قليل لعمل تحدي.</p>'; return; }
+          o.innerHTML = '<div class="ai-hint">تحدي الأسبوع ' + esc(w.week) + ' — ' + w.days + ' أسئلة</div>' + quizBody(w.questions, o);
+        } },
+      { g: 'تعلّم', n: 'اختبرني على اللي قريته', f: function (o) {
+          var qs = AI.quizFromRecent(3);
+          if (!qs.length) { o.innerHTML = '<p class="ai-hint">لسه مفيش حاجة قريتها.</p>'; return; }
+          o.innerHTML = '<div class="ai-hint">من آخر اللي فتحته:</div>' + quizBody(qs, o);
+        } },
+      { g: 'تعلّم', n: 'أسئلة من بنك التطبيق', f: function (o) {
+          var qs = AI.nativeQuiz(5);
+          if (!qs.length) { o.innerHTML = '<p class="ai-hint">مفيش أسئلة جاهزة في المحتوى المحمّل.</p>'; return; }
+          o.innerHTML = '<div class="ai-hint">' + qs.length + ' سؤال من بنك التطبيق نفسه:</div>' + quizBody(qs, o);
+        } },
+      { g: 'محتوى', n: 'خطأ شائع وتصحيحه', f: function (o) {
+          var m = AI.commonMistakes(10);
+          if (!m.length) { o.innerHTML = '<p class="ai-hint">مفيش بطاقات فيها «خطأ شائع» في المحتوى.</p>'; return; }
+          o.innerHTML = m.map(function (x) {
+            return '<div class="ai-qbox"><div class="ai-ct">' + esc(x.title) + '</div><div class="ai-cb">' + esc(x.body) + '</div>' +
+              '<div class="ai-src">' + esc(x.section) + (x.source ? ' · ' + esc(x.source) : '') + '</div></div>';
+          }).join('');
+        } },
+      { g: 'محتوى', n: 'شرح متكرر', f: function (o) {
+          var sh = AI.sharedExplanations(8);
+          if (!sh.length) { o.innerHTML = '<p class="ai-hint">مفيش شرح مكرر بين الأقسام.</p>'; return; }
+          o.innerHTML = sh.map(function (x) {
+            return '<div class="ai-qbox"><div class="ai-cb">' + esc(x.text) + '…</div><div class="ai-hint">في ' + x.count + ' أقسام: ' + esc(x.sections.join(' · ')) + '</div></div>';
+          }).join('');
+        } },
+      { g: 'محتوى', n: 'أسماء متشابهة', f: function (o) {
+          var sn = AI.similarNames(8);
+          if (!sn.length) { o.innerHTML = '<p class="ai-hint">مفيش أسماء متشابهة لدرجة الالتباس.</p>'; return; }
+          o.innerHTML = rows(sn, ['a', 'b', 'distance']);
+        } },
+      { g: 'محتوى', n: 'حوّل درس لكروت', f: function (o) {
+          var t = prompt('الصق الدرس أو النص اللي عايز تقسّمه كروت:');
+          if (!t) return;
+          var cards = AI.splitToCards(t, 220);
+          o.innerHTML = '<div class="ai-hint">' + cards.length + ' كارت:</div>' + cards.map(function (c) {
+            return '<div class="ai-qbox"><div class="ai-ct">' + esc(c.title) + '</div><div class="ai-cb">' + esc(c.body) + '</div></div>';
+          }).join('');
+        } },
+      { g: 'محتوى', n: 'خطوات مرقمة', f: function (o) {
+          var t = prompt('الصق نص فيه خطوات مرقمة:');
+          if (!t) return;
+          var st = AI.steps(t);
+          o.innerHTML = st.length ? st.map(function (x) { return '<div class="ai-hint">' + x.n + '. ' + esc(x.text) + '</div>'; }).join('') : '<p class="ai-hint">مفيش خطوات مرقمة في النص.</p>';
+        } },
+      { g: 'أنا', n: 'غبت فترة؟', f: function (o) {
+          var b = AI.afterBreak();
+          if (!b.needed) { o.innerHTML = '<p class="ai-hint">مراجعة خفيفة: ' + esc(b.reason) + '</p>'; return; }
+          o.innerHTML = '<div class="ai-hint">' + esc(b.reason) + ' — نبدأ بـ ٣ كروت:</div>' +
+            (b.cards || []).map(function (c) { return '<div class="ai-hint">· ' + esc(c.title) + '</div>'; }).join('') +
+            (b.questions && b.questions.length ? quizBody(b.questions, o) : '');
+        } },
+      { g: 'أنا', n: 'آخر اللي قريته', f: function (o) {
+          var a = AI.lastRead(8);
+          o.innerHTML = a.length ? a.map(function (x) { return '<div class="ai-hint">· ' + esc(x.title) + ' <span class="ai-src">' + esc(x.section) + '</span></div>'; }).join('') : '<p class="ai-hint">لسه مفتحتش حاجة.</p>';
+        } },
+      { g: 'تشخيص', n: 'تقرير الاستخدام', f: function (o) {
+          var u = AI.usageReport(5);
+          if (!u.distinct) { o.innerHTML = '<p class="ai-hint">لسه مفيش استخدام مسجل.</p>'; return; }
+          o.innerHTML = rows(u.top, ['action', 'count']) + (u.rare.length ? '<div class="ai-hint">الأقل استخدامًا:</div>' + rows(u.rare, ['action', 'count']) : '');
+        } },
+      { g: 'تشخيص', n: 'أبطأ الأقسام', f: function (o) {
+          var sl = AI.slowestSections(8);
+          o.innerHTML = sl.length ? rows(sl, ['section', 'avg', 'n']) : '<p class="ai-hint">لسه مفيش أوقات مسجلة.</p>';
+        } },
+      { g: 'تشخيص', n: 'تقرير المحتوى', f: function (o) {
+          var r = U.report;
+          if (!r) { o.innerHTML = '<p class="ai-hint">مفيش تقرير — المحتوى وصل من غير تفاصيل.</p>'; return; }
+          var src = [['كروت', r.cards], ['قراية', r.reading], ['أحاديث', r.hadith], ['آيات', r.quran]];
+          var h = '<div class="ai-hint">المصادر اللي وصلت واللي منها بطاقات:</div><table class="ai-tbl"><tr><th>المصدر</th><th>بطاقات</th></tr>';
+          for (var i = 0; i < src.length; i++) h += '<tr><td>' + src[i][0] + '</td><td>' + (src[i][1] || 0) + '</td></tr>';
+          h += '<tr><td><b>الإجمالي</b></td><td><b>' + (r.unique || 0) + '</b></td></tr></table>';
+          h += '<div class="ai-hint">صفوف مقروءة: ' + (r.raw || 0) + ' · مكرر: ' + Math.max(0, (r.raw || 0) - (r.unique || 0)) + '</div>';
+          if (r.warnings && r.warnings.length) {
+            h += '<div class="ai-hint">تحذيرات:</div><pre class="ai-pre">' + esc(r.warnings.slice(0, 12).join('\n')) + '</pre>';
+          } else h += '<div class="ai-hint">مفيش تحذيرات — كل المصادر اتقرأت صح.</div>';
+          if (r.errors && r.errors.length) h += '<pre class="ai-pre">' + esc(r.errors.slice(0, 6).join('\n')) + '</pre>';
+          o.innerHTML = h;
+        } },
+      { g: 'تشخيص', n: 'حدود المعرفة', f: boundsTool },
+      { g: 'تشخيص', n: 'أسئلة مقترحة', f: suggestTool },
+      { g: 'تشخيص', n: 'أسئلة ملتبسة', f: ambTool },
+      { g: 'تشخيص', n: 'فحص ذاتي', f: function (o) {
+          var rep = AI.runDiagnostics();
+          var lines = rep.steps.map(function (s) { return (s.ok ? '✓ ' : '✗ ') + s.name + ' — ' + s.ms + ' مللي' + (s.error ? ' (' + s.error + ')' : ''); });
+          o.innerHTML = '<div class="ai-hint">' + (rep.ok ? 'كله شغال' : 'فيه مشكلة') + ' · ' + rep.docs + ' عنصر</div><pre class="ai-pre">' + esc(lines.join('\n')) + '</pre>';
+        } },
+      { g: 'تشخيص', n: 'سلامة الفهرس', f: function (o) { var c = AI.indexChecksum(); o.innerHTML = rows([c], ['docs', 'terms', 'postings', 'checksum']); } },
+      { g: 'تشخيص', n: 'بصمة نص', f: function (o) { var f = AI.textFingerprint(AI.items[0] && AI.items[0].id); o.innerHTML = f ? rows([f], ['id', 'shingles', 'fingerprint']) : ''; } }
+    ];
+  }
+
+  function rows(list, cols) {
+    if (!list || !list.length) return '<p class="ai-hint">مفيش نتايج.</p>';
+    var h = '<table class="ai-tbl"><tr>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
+    for (var i = 0; i < list.length; i++) {
+      h += '<tr>' + cols.map(function (c) {
+        var v = list[i][c];
+        if (v === undefined || v === null) v = '';
+        if (typeof v === 'object') v = JSON.stringify(v);
+        return '<td>' + esc(String(v).slice(0, 90)) + '</td>';
+      }).join('') + '</tr>';
+    }
+    return h + '</table>';
+  }
+
+  function toolsScreen(host) {
+    var wrap = el('div', 'ai-tools');
+    var out = el('div', 'ai-out');
+    var search = el('input', 'ai-input');
+    search.placeholder = 'دوّر على أداة…';
+    var groups = el('div', '');
+    wrap.appendChild(search);
+    wrap.appendChild(out);      // نتيجة الأداة بتظهر فوق عشان تبان على طول
+    wrap.appendChild(groups);
+
+    var cat = toolCatalog();
+    var lastTool = '';
+
+    function render(filter) {
+      groups.innerHTML = '';
+      var byG = {};
+      cat.forEach(function (t) {
+        if (filter && t.n.indexOf(filter) < 0) return;
+        if (!byG[t.g]) byG[t.g] = [];
+        byG[t.g].push(t);
+      });
+      Object.keys(byG).forEach(function (g) {
+        var box = el('div', 'ai-group');
+        box.appendChild(el('div', 'ai-gtitle', g));
+        var row = el('div', 'ai-chips');
+        byG[g].forEach(function (t) {
+          var b = el('button', 'ai-chip', t.n);
+          b.onclick = function () {
+            lastTool = t.n;
+            try { AI.recordUsage(t.n); } catch (e0) {}
+            out.innerHTML = '';
+            try { localStorage.setItem('noor_ai_tools', JSON.stringify((JSON.parse(localStorage.getItem('noor_ai_tools') || '[]')).concat([t.n]).slice(-200))); } catch (e) {}
+            var r = AI.guard(t.n, function () { t.f(out); }, 'الأداة دي مش شغالة دلوقتي');
+            if (!r.ok) out.innerHTML = '<p class="ai-hint">' + esc(r.error) + '</p>';
+            try { out.scrollIntoView({ block: 'start' }); } catch (e) { window.scrollTo(0, 0); }
+          };
+          row.appendChild(b);
+        });
+        box.appendChild(row);
+        groups.appendChild(box);
+      });
+      if (!groups.children.length) groups.innerHTML = '<p class="ai-hint">مفيش أداة بالاسم ده.</p>';
+    }
+    search.oninput = function () { render(search.value.trim()); };
+    render('');
+    host.appendChild(wrap);
   }
 
   function dailyTool(out) {
@@ -386,23 +570,83 @@
   }
 
   /* ------------------------------------------------------------ التركيب */
-  function mount(host, opts) {
-    opts = opts || {};
-    host.innerHTML = '';
-    host.className = 'ai-app';
-    U.items = opts.items || [];
-    AI.reset();
-    U.items.forEach(function (it) { AI.addItem(it); });
-    var t0 = Date.now();
-    AI.guard('build', function () { return AI.buildIndex(); }, 'الفهرس مش قادر يتبني');
-    var ms = Date.now() - t0;
-
+  function headBlock(items, ms, note) {
     var head = el('div', 'ai-head');
     var title = el('div', 'ai-title', 'ذكاء اصطناعي');
-    var sub = el('div', 'ai-sub', U.items.length + ' عنصر · بحث أوفلاين · ' + ms + 'ms');
+    var txt = items.toLocaleString('en') + ' بطاقة · بحث أوفلاين · ' + ms + ' مللي';
+    if (note) txt += ' · ' + note;
+    var sub = el('div', 'ai-sub', txt);
     head.appendChild(title);
     head.appendChild(sub);
+    return head;
+  }
 
+  // يبني الفهرس: الأول بيجرّب فهرس محفوظ (سريع)، وبعدها يبني بالتدريج مع شريط تقدّم.
+  function ensureIndex(items, host, cb) {
+    U.items = items;
+    AI.reset();
+    items.forEach(function (it) { AI.addItem(it); });
+
+    var wait = el('div', 'ai-wait', 'بيفهرس ' + items.length.toLocaleString('en') + ' بطاقة… ٠٪');
+    host.innerHTML = '';
+    host.className = 'ai-app';
+    host.appendChild(headBlock(items.length, 0, 'بيفهرس'));
+    host.appendChild(wait);
+    var t0 = Date.now();
+
+    function buildFresh() {
+      AI.guard('build', function () {
+        if (typeof AI.buildIndexAsync !== 'function') return AI.buildIndex();
+        AI.buildIndexAsync(function (r) {
+          if (typeof AI.saveIndexToIDB === 'function') AI.saveIndexToIDB(function () {});
+          go(Date.now() - t0, '');
+        }, {
+          batch: 3000,
+          onProgress: function (done, total) {
+            var pc = total ? Math.floor(done * 100 / total) : 0;
+            wait.textContent = 'بيفهرس ' + total.toLocaleString('en') + ' بطاقة… ' + pc + '٪';
+          }
+        });
+      }, 'الفهرس مش قادر يتبني');
+      if (typeof AI.buildIndexAsync !== 'function') go(Date.now() - t0, '');
+    }
+
+    var started = false;
+    function go(ms, note) { if (started) return; started = true; cb(ms, note); }
+
+    // المحتوى الصغير بيتبني في أجزاء من الثانية — مش محتاج فهرس محفوظ ولا استنى IndexedDB.
+    if (items.length >= 3000 && typeof AI.loadIndexFromIDB === 'function') {
+      // شبكة أمان: لو IndexedDB علّق، نبني على طول بدل ما نقعد مستنيين.
+      var safety = setTimeout(function () { buildFresh(); }, 800);
+      AI.loadIndexFromIDB(function (r) {
+        clearTimeout(safety);
+        if (started) return;
+        if (r && r.ok && r.docs === items.length) { go(Date.now() - t0, 'من فهرس محفوظ'); return; }
+        buildFresh();
+      });
+      return;
+    }
+    buildFresh();
+  }
+
+  function renderAll(host, opts) {
+    opts = opts || {};
+    var items = opts.items || [];
+    U.report = opts.report || null;
+    host.innerHTML = '';
+    host.className = 'ai-app';
+    ensureIndex(items, host, function (ms, note) {
+      drawApp(host, items, ms, note);
+    });
+    return { indexing: true };
+  }
+
+  function drawApp(host, items, ms, note) {
+    host.innerHTML = '';
+    host.className = 'ai-app';
+    U.items = items;
+
+    var head = headBlock(items.length, ms, note);
     var tabs = el('div', 'ai-tabs');
     var body = el('div', 'ai-body');
     ['الشات', 'الأدوات', 'الإعدادات'].forEach(function (t, i) {
@@ -411,9 +655,14 @@
         tabs.querySelectorAll('.ai-tab').forEach(function (x) { x.classList.remove('on'); });
         b.classList.add('on');
         body.innerHTML = '';
-        if (i === 0) chatScreen(body);
-        else if (i === 1) toolsScreen(body);
-        else settingsScreen(body);
+        try {
+          if (i === 0) chatScreen(body);
+          else if (i === 1) toolsScreen(body);
+          else settingsScreen(body);
+        } catch (err) {
+          body.innerHTML = '<div class="ai-tools"><p class="ai-hint">الشاشة دي مش شغالة دلوقتي: ' +
+            esc(err && err.message ? err.message : 'خطأ') + '</p></div>';
+        }
       };
       tabs.appendChild(b);
     });
@@ -472,5 +721,39 @@
     };
   }
 
-  root.NoorAIUI = { mount: mount, speak: speak };
+  function mount(host, opts) {
+    opts = opts || {};
+    if (opts.items && opts.items.length) return renderAll(host, { items: opts.items, report: opts.report });
+
+    var src = opts.source || (typeof window !== 'undefined' ? window : null);
+    if (!root.NoorAIContent) {
+      host.innerHTML = '<div class="ai-wait warn">محتاج تحميل content-adapter.js قبل ai-ui.js عشان القسم يقرا المحتوى.</div>';
+      return { error: 'no-adapter' };
+    }
+    if (!src) return renderAll(host, { items: opts.items || [] });
+
+    host.innerHTML = '';
+    host.className = 'ai-app';
+    var wait = el('div', 'ai-wait', 'بيستنى المحتوى يتحمّل…');
+    host.appendChild(wait);
+
+    root.NoorAIContent.whenReady(src, function (res) {
+      if (!res.items.length) {
+        wait.textContent = 'مفيش محتوى وصل — القسم هيشتغل أول ما المحتوى يتحمّل.';
+        wait.className = 'ai-wait warn';
+        return;
+      }
+      renderAll(host, { items: res.items, report: res.report });
+    }, {
+      interval: opts.interval || 250,
+      maxTries: opts.maxTries || 120,
+      onProgress: function (seen) {
+        var total = seen.cards + seen.reading + seen.hadith + seen.quran;
+        wait.textContent = 'بيستنى المحتوى… (' + total + ')';
+      }
+    });
+    return { waiting: true };
+  }
+
+  root.NoorAIUI = { mount: mount, renderAll: renderAll, speak: speak };
 }(typeof self !== 'undefined' ? self : this));
