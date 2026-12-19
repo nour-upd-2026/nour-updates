@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 34,
+"v": 35,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8191,8 +8191,8 @@
 {
 "path": "data/read/243_g_nabi.js",
 "kind": "js",
-"bytes": 39179,
-"sha256": "630de1ba14de8f682acf505c3e459aefd8b6f6d181ce1255cf057b3fd7b13372",
+"bytes": 54016,
+"sha256": "e860556c5140510d24c385c00ba022f3c4eaa3e77aee965bc17778569258053c",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/243_g_nabi.js"
 }
 ]
