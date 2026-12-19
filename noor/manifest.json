@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 59,
+"v": 60,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8813,8 +8813,8 @@
 {
 "path": "data/read/1109_g_hajj.js",
 "kind": "content",
-"bytes": 29372,
-"sha256": "538833db4417dd65510c711743f239f0e4ced2b6d8a2e78ad85924ce9ad12d41",
+"bytes": 40834,
+"sha256": "4eadb8c2846eedbc8f2e8f35a8b5ce4c4fd36de2deb8c364deb213f0e01d13f5",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1109_g_hajj.js"
 }
 ]
