@@ -1,0 +1,9676 @@
+[
+ {
+  "id": "AI-001",
+  "name": "المصنّف التلقائي للكروت الجديدة",
+  "desc": "أي كارت جديد بيدخل التطبيق، التطبيق يحدد لوحده القسم الصح بتاعه من الـ٢٬٢٣٩ قسم، ويحطه…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:1"
+  ],
+  "implemented": "full",
+  "engine": "classify"
+ },
+ {
+  "id": "AI-002",
+  "name": "كاشف الكروت المتكررة الصامت",
+  "desc": "بيدوّر على الكروت اللي بتقول نفس الكلام بصياغة مختلفة ويشيل المكرر أو يدمجه، من غير أي…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:2"
+  ],
+  "implemented": "full",
+  "engine": "duplicates"
+ },
+ {
+  "id": "AI-003",
+  "name": "البحث اللي بيفهم شكل الكلمة العربي",
+  "desc": "المستخدم يكتب «الصلاه» أو «صلاة» أو «صلا» أو «إبراهيم» أو «ابراهيم» ويلاقي نفس النتيجة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:3"
+  ],
+  "implemented": "full",
+  "engine": "normalize"
+ },
+ {
+  "id": "AI-004",
+  "name": "البحث بالمعنى التقريبي",
+  "desc": "لو المستخدم كتب بكلامه («حكم اللي بيصلي وهو ناسي ركعة») التطبيق يلاقي الكروت اللي معناها…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:4"
+  ],
+  "implemented": "partial",
+  "engine": "SYNONYMS+BM25"
+ },
+ {
+  "id": "AI-005",
+  "name": "اقتراحات وإكمال الكلمة وقت الكتابة",
+  "desc": "أول ما يكتب ٣ حروف، التطبيق يقترح عليه أهم الكلمات والموضوعات اللي بادئة بنفس الحروف.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:5"
+  ],
+  "implemented": "full",
+  "engine": "suggest"
+ },
+ {
+  "id": "AI-006",
+  "name": "مولّد أسئلة اختيار من متعدد",
+  "desc": "من أي كارت معلوماتي، التطبيق يعمل سؤال بأربع اختيارات: الإجابة الصح + ٣ إجابات غلط مقنعة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:6"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion mcq"
+ },
+ {
+  "id": "AI-007",
+  "name": "مولّد أسئلة صح وغلط",
+  "desc": "كارت صح يتحوّل لسؤال «صح ولا غلط»، والنسخة الغلط بتتعمل بتغيير محسوب: رقم، اسم، مكان، أو…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:7"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion tf"
+ },
+ {
+  "id": "AI-008",
+  "name": "مولّد أسئلة «أكمل الفراغ»",
+  "desc": "بيحوّل الكارت لسؤال فيه مكان فاضي، والمستخدم يختار أو يكتب الكلمة الناقصة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:8"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion fill"
+ },
+ {
+  "id": "AI-009",
+  "name": "مولّد أسئلة التوصيل والمطابقة",
+  "desc": "يعرض عمودين، واحد فيه أسماء/عناوين والتاني فيه المعاني/الأحداث، والمستخدم يوصّل كل واحد…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:9"
+  ],
+  "implemented": "partial",
+  "engine": "distractors"
+ },
+ {
+  "id": "AI-010",
+  "name": "مدقّق الإملاء والنص الداخلي",
+  "desc": "بيمشي على كل المحتوى ويلاقي الأخطاء المطبعية والكلمات المقطوعة والمسافات الزايدة والتشكيل…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:10"
+  ],
+  "implemented": "full",
+  "engine": "spellIssues"
+ },
+ {
+  "id": "AI-011",
+  "name": "كاشف التعارض في الأرقام والمعلومات",
+  "desc": "بيلاقي كروت بتتكلم عن نفس الموضوع وبتقول رقمين مختلفين (عدد الصلوات، عدد الأنبياء، عدد…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:11"
+  ],
+  "implemented": "full",
+  "engine": "numberConflicts"
+ },
+ {
+  "id": "AI-012",
+  "name": "مُلخّص القسم",
+  "desc": "لكل قسم من الـ٢٬٢٣٩ قسم، ملخص قصير (٥ لـ١٠ نقاط) بيقول أهم اللي فيه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:12"
+  ],
+  "implemented": "full",
+  "engine": "summarize"
+ },
+ {
+  "id": "AI-013",
+  "name": "وضع «القسم في دقيقة»",
+  "desc": "زرار واحد يعرض أهم ٥ نقاط في القسم بترتيب منطقي، ويتقرأ في دقيقة واحدة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:13"
+  ],
+  "implemented": "full",
+  "engine": "summarize"
+ },
+ {
+  "id": "AI-014",
+  "name": "موصّي «كروت النهاردة»",
+  "desc": "كل يوم يقترح للمستخدم ٥ لـ١٠ كروت مناسبة له: من الأقسام اللي بيتفاعل معاها، والكروت اللي…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:14"
+  ],
+  "implemented": "full",
+  "engine": "dailyCards"
+ },
+ {
+  "id": "AI-015",
+  "name": "مسار تعلّم مقترح لكل قسم",
+  "desc": "بيدّي المستخدم ترتيب مقترح لكروت القسم: من الأساسي للتفصيلي، بدل ترتيب عشوائي.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:15"
+  ],
+  "implemented": "full",
+  "engine": "learningPath"
+ },
+ {
+  "id": "AI-016",
+  "name": "كاشف الكروت اليتيمة والوسوم التلقائية",
+  "desc": "بيلاقي الكروت اللي بلا قسم أو بلا وسوم، ويقترح لها ٣ لـ٥ وسوم تلقائيًا عشان تلاقيها…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:16"
+  ],
+  "implemented": "partial",
+  "engine": "missingSource"
+ },
+ {
+  "id": "AI-017",
+  "name": "تقدير صعوبة السؤال من إجاباتك",
+  "desc": "كل سؤال بياخد درجة صعوبة حقيقية محسوبة من ناس بتحله، مش تخمين من طوله.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:17"
+  ],
+  "implemented": "full",
+  "engine": "empiricalDifficulty"
+ },
+ {
+  "id": "AI-018",
+  "name": "جدول المراجعة على حساب النسيان",
+  "desc": "كل كارت شافه المستخدم بيتحدد له ميعاد مراجعة تاني: قريب لو كان صعب، وبعيد لو كان سهل…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:18"
+  ],
+  "implemented": "full",
+  "engine": "srs.grade"
+ },
+ {
+  "id": "AI-019",
+  "name": "دفتر غلطاتي وتحليل الأخطاء",
+  "desc": "بيجمع كل غلطة المستخدم، ويطلع له أسبابها: قسم معيّن ضعيف، نوع سؤال معيّن بيتلخبط فيه…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:19"
+  ],
+  "implemented": "partial",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-020",
+  "name": "درجة إتقان لكل موضوع",
+  "desc": "لكل قسم أو موضوع، نسبة إتقان من ١٠٠٪ بتتحرك مع إجاباتك، بتقول لك إنت فين فعلًا.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:20"
+  ],
+  "implemented": "partial",
+  "engine": "weakSpots accuracy"
+ },
+ {
+  "id": "AI-021",
+  "name": "مولّد كروت من النصوص الطويلة",
+  "desc": "أي نص طويل (كتاب، باب، صفحة) بيتقسّم لكروت صغيرة كل واحدة فكرة واحدة، بدل كارت طويل…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:21"
+  ],
+  "implemented": "full",
+  "engine": "splitToCards"
+ },
+ {
+  "id": "AI-022",
+  "name": "كروت ذات صلة لكل كارت",
+  "desc": "تحت أي كارت، ٥ كروت تانية قريبة منه في المعنى عشان المستخدم يكمّل من غير ما يتوه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:22"
+  ],
+  "implemented": "full",
+  "engine": "related"
+ },
+ {
+  "id": "AI-023",
+  "name": "فهرس الأعلام والأماكن التلقائي",
+  "desc": "بيستخرج من المحتوى كل الأسماء (أنبياء، صحابة، ملائكة، أماكن، أمم) ويعمل لكل واحد صفحة…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:23"
+  ],
+  "implemented": "full",
+  "engine": "entities"
+ },
+ {
+  "id": "AI-024",
+  "name": "خط زمني تلقائي للأحداث",
+  "desc": "يرتّب الأحداث اللي في المحتوى على خط زمني (قبل البعثة، بعدها، أحداث الأمم…) ويوريه…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:24"
+  ],
+  "implemented": "full",
+  "engine": "timeline"
+ },
+ {
+  "id": "AI-025",
+  "name": "فهرس المصطلحات بشرح مختصر",
+  "desc": "أي مصطلح غريب في المحتوى (الوقف، الإسناد، التجويد، الناسخ والمنسوخ) ياخد مدخل قصير: تعريف…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:25"
+  ],
+  "implemented": "full",
+  "engine": "glossaryIndex"
+ },
+ {
+  "id": "AI-026",
+  "name": "بحث بجذر الكلمة",
+  "desc": "البحث بكلمة يلاقي كل مشتقاتها: «صبر» تلاقي «الصابرين، اصبروا، صبرًا».",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:26"
+  ],
+  "implemented": "full",
+  "engine": "rootKey"
+ },
+ {
+  "id": "AI-027",
+  "name": "تصحيح سؤال البحث وتخمين المقصود",
+  "desc": "لو المستخدم كتب كلمة غلط أو ناقصة، البحث يقول له «يمكن تقصد كذا» ويرجع نتايج.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:27"
+  ],
+  "implemented": "full",
+  "engine": "correctWord+nearest"
+ },
+ {
+  "id": "AI-028",
+  "name": "كاشف الفجوات في التغطية",
+  "desc": "بيقارن الأقسام ببعض ويقول إيه الناقص: موضوع ليه ٤ كروت بس في قسم فيه ٣٠٠، أو موضوع مذكور…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:28"
+  ],
+  "implemented": "full",
+  "engine": "coverage"
+ },
+ {
+  "id": "AI-029",
+  "name": "كاشف الكروت المقطوعة أو الناقصة أو بلا مصدر",
+  "desc": "بيلاقي الكارت اللي جملته مقطوعة، أو اللي بادئ بحرف جر، أو اللي فيه علامة استفهام بلا…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:29"
+  ],
+  "implemented": "full",
+  "engine": "missingSource"
+ },
+ {
+  "id": "AI-030",
+  "name": "كاشف الأسئلة الملتبسة",
+  "desc": "بيلاقي السؤال اللي فيه أكتر من إجابة صح، أو اللي الاختيارات الغلط فيه ممكن تكون صح…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:30"
+  ],
+  "implemented": "full",
+  "engine": "ambiguous"
+ },
+ {
+  "id": "AI-031",
+  "name": "بناء امتحان متوازن تلقائي",
+  "desc": "يعمل امتحان من عدد تحدده: تغطية لكل الأقسام المختارة، صعوبة متدرجة، وأنواع أسئلة متنوعة…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:31"
+  ],
+  "implemented": "full",
+  "engine": "makeExam"
+ },
+ {
+  "id": "AI-032",
+  "name": "فرق المحتوى بين الإصدارات",
+  "desc": "كل تحديث محتوى، يقول بالظبط إيه اللي زاد واتغير واتشال، ويمنع إن كارت قديم يتمسح بالغلط.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:32"
+  ],
+  "implemented": "full",
+  "engine": "diffDatasets"
+ },
+ {
+  "id": "AI-033",
+  "name": "مساعد أسئلة وأجوبة من المحتوى",
+  "desc": "المستخدم يسأل بسؤاله هو، والتطبيق يرجّع أقرب كارت/كروت كإجابة مع مصدرها، بدل قايمة نتايج…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:33"
+  ],
+  "implemented": "full",
+  "engine": "answer"
+ },
+ {
+  "id": "AI-034",
+  "name": "ملخص بدرجات أهمية لكل قسم",
+  "desc": "لكل قسم، ملخص من ٥ لـ١٠ نقاط مرتّبة بالأهمية، مع إمكانية «القسم في دقيقة» من ٣ نقاط.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:34"
+  ],
+  "implemented": "full",
+  "engine": "summarizeByImportance"
+ },
+ {
+  "id": "AI-035",
+  "name": "بنك أسئلة بيغطي كل كارت",
+  "desc": "بيمشي على المحتوى ويولّد سؤال لكل كارت مش ليه سؤال، ويقول نسبة التغطية.",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "توليد/فهم حر يحتاج موديل",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:35"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-036",
+  "name": "كاشف تكرار الإجابات",
+  "desc": "بيلاقي أسئلة مختلفة إجابتها واحدة، أو إجابات مكررة بصيغ مختلفة، وينبّه قبل ما بنك الأسئلة…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:36"
+  ],
+  "implemented": "full",
+  "engine": "duplicates"
+ },
+ {
+  "id": "AI-037",
+  "name": "ترتيب الكروت بالصعوبة",
+  "desc": "بيعمل لكل قسم ترتيب من الأسهل للأصعب، عشان المستخدم يبدأ صح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:37"
+  ],
+  "implemented": "full",
+  "engine": "learningPath"
+ },
+ {
+  "id": "AI-038",
+  "name": "تقدير وقت القراءة لكل قسم",
+  "desc": "بيقول «القسم ده حوالي ٧ دقايق» قبل ما المستخدم يبدأ.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:38"
+  ],
+  "implemented": "full",
+  "engine": "sectionReadingTime"
+ },
+ {
+  "id": "AI-039",
+  "name": "خريطة ذهنية من بنية الأقسام",
+  "desc": "بتحوّل الأقسام والأقسام الفرعية لمخطط شجري بيتنقّل فيه بالدوس.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:39"
+  ],
+  "implemented": "full",
+  "engine": "mindMap"
+ },
+ {
+  "id": "AI-040",
+  "name": "فهرس موضوعي للآيات",
+  "desc": "لكل موضوع (صبر، رحمة، عدل…) بيجمع الآيات والأحاديث اللي اتكلمت عنه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:40"
+  ],
+  "implemented": "full",
+  "engine": "quranTopics"
+ },
+ {
+  "id": "AI-041",
+  "name": "اقتراح أفضل وقت للمراجعة",
+  "desc": "بيقول للمستخدم امتى يفتح التطبيق للمراجعة بناءً على عادته هو.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:41"
+  ],
+  "implemented": "full",
+  "engine": "bestReviewTime"
+ },
+ {
+  "id": "AI-042",
+  "name": "كاشف الأسئلة اللي شرحها ناقص",
+  "desc": "بيلاقي سؤال إجابته صح بس مفيش شرح (أو شرحه قصير جدًا)، ويقترح كارت يكمّل الشرح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:42"
+  ],
+  "implemented": "full",
+  "engine": "explanationQuality"
+ },
+ {
+  "id": "AI-043",
+  "name": "توليد تمارين تطبيقية من الكروت",
+  "desc": "بيحوّل الكارت لحالة عملية: «لو حصل كذا، تعمل إيه؟» من محتوى الكارت نفسه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:43"
+  ],
+  "implemented": "full",
+  "engine": "practicalExercises"
+ },
+ {
+  "id": "AI-044",
+  "name": "بطاقة معكوسة (سؤال من الإجابة)",
+  "desc": "نفس الكارت بيتسأل في الاتجاه التاني: مدى الإجابة، والمستخدم يختار السؤال.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:44"
+  ],
+  "implemented": "full",
+  "engine": "reverseCard"
+ },
+ {
+  "id": "AI-045",
+  "name": "دمج الكروت القصيرة المتشابهة",
+  "desc": "بيدمج كروت قصيرة جدًا بتقول نفس الفكرة في كارت واحد أغنى بدل ٣ كروت ناقصة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:45"
+  ],
+  "implemented": "full",
+  "engine": "mergeCandidates"
+ },
+ {
+  "id": "AI-046",
+  "name": "ترتيب الأقسام حسب اهتمام المستخدم",
+  "desc": "بيعرض الأقسام اللي بيستخدمها فوق، والأقسام اللي مفتحهاش تحت مع علامة «جديد».",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:46"
+  ],
+  "implemented": "full",
+  "engine": "sectionsByInterest"
+ },
+ {
+  "id": "AI-047",
+  "name": "كاشف الأقسام الميتة",
+  "desc": "بيلاقي أقسام مفيش حد بيفتحها (أو مفتوحة بالغلط)، وبيقول للمحرر يراجعها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:47"
+  ],
+  "implemented": "full",
+  "engine": "deadSections"
+ },
+ {
+  "id": "AI-048",
+  "name": "اختبار تشخيصي سريع",
+  "desc": "١٠ أسئلة مختارة بذكاء تحدد مستوى المستخدم في ٣ دقايق وتقترح له مسار.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:48"
+  ],
+  "implemented": "full",
+  "engine": "diagnostic"
+ },
+ {
+  "id": "AI-049",
+  "name": "«إيه الفرق بين الكارتين»",
+  "desc": "يقارن كارتين ويقول إيه المشترك وإيه المختلف فيهم، عشان المستخدم ما يخلطش بينهم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:49"
+  ],
+  "implemented": "full",
+  "engine": "compare"
+ },
+ {
+  "id": "AI-050",
+  "name": "أسئلة من الأخطاء الشائعة",
+  "desc": "بيركّز الأسئلة على الكروت اللي الناس بتغلط فيها أكتر، ويعمل منها بنك «صعب».",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:50"
+  ],
+  "implemented": "full",
+  "engine": "questionsFromMistakes"
+ },
+ {
+  "id": "AI-051",
+  "name": "فهرس الأرقام في المحتوى",
+  "desc": "بيجمع كل الأرقام المذكورة (عدد الركعات، الأنبياء، السور، الأيام) في صفحة واحدة مع مكان كل…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:51"
+  ],
+  "implemented": "partial",
+  "engine": "numberConflicts"
+ },
+ {
+  "id": "AI-052",
+  "name": "كاشف الأرقام المتضاربة بين الأقسام",
+  "desc": "لو نفس الموضوع اتذكر برقمين مختلفين في قسمين، بينبّه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:52"
+  ],
+  "implemented": "full",
+  "engine": "numberConflicts"
+ },
+ {
+  "id": "AI-053",
+  "name": "تحليل طول الجمل واقتراح تبسيط",
+  "desc": "بيلاقي الجمل الطويلة جدًا (أكتر من ٣٥ كلمة) والجمل اللي فيها أكتر من فكرة، ويقترح تقسيمها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:53"
+  ],
+  "implemented": "full",
+  "engine": "longSentences"
+ },
+ {
+  "id": "AI-054",
+  "name": "بطاقة سريعة من كل جملة",
+  "desc": "بيحوّل أي جملة طويلة لبطاقة سؤال/جواب قصيرة، عشان تتحفظ بسرعة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:54"
+  ],
+  "implemented": "full",
+  "engine": "sentenceCards"
+ },
+ {
+  "id": "AI-055",
+  "name": "ترتيب حسب كثرة الظهور",
+  "desc": "بيرتّب الكروت اللي بتظهر في أسئلة كتير الأول، لأنها الأهم في التقييم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:55"
+  ],
+  "implemented": "full",
+  "engine": "rankByFrequency"
+ },
+ {
+  "id": "AI-056",
+  "name": "توحيد المصطلحات المتشابهة",
+  "desc": "بيلاقي المصطلحات اللي بتتكتب بصيغ مختلفة (الوقف / الوقف والابتداء) ويقترح صيغة واحدة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:56"
+  ],
+  "implemented": "full",
+  "engine": "termVariants"
+ },
+ {
+  "id": "AI-057",
+  "name": "اقتراح أقسام جديدة من الكلمات غير المصنفة",
+  "desc": "بيجمّع الكروت اللي في «متفرقات» أو بلا قسم ويقترح تجميعات (عناقيد) تبقى أقسام جديدة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:57"
+  ],
+  "implemented": "full",
+  "engine": "suggestedSections"
+ },
+ {
+  "id": "AI-058",
+  "name": "لوحة تغطية لكل نبي وموضوع",
+  "desc": "جدول بيقول كل نبي/موضوع عنده كام كارت وكام سؤال وكام شرح، وأي واحد ناقص.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:58"
+  ],
+  "implemented": "partial",
+  "engine": "coverage"
+ },
+ {
+  "id": "AI-059",
+  "name": "«سؤال اليوم»",
+  "desc": "كل يوم بيختار سؤال واحد مناسب للمستخدم ويظهر له في التطبيق.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:59"
+  ],
+  "implemented": "full",
+  "engine": "questionOfDay"
+ },
+ {
+  "id": "AI-060",
+  "name": "تحليل جودة الشرح",
+  "desc": "بيقيّم شرح كل سؤال: قصير جدًا؟",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:60"
+  ],
+  "implemented": "full",
+  "engine": "qualityReport"
+ },
+ {
+  "id": "AI-061",
+  "name": "كاشف السؤال اللي إجابته في نصه",
+  "desc": "بيلاقي أسئلة الإجابة موجودة حرفيًا في نص السؤال، فالسؤال بيبقى بلا قيمة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:61"
+  ],
+  "implemented": "full",
+  "engine": "answerInQuestion"
+ },
+ {
+  "id": "AI-062",
+  "name": "اختبار «كم تعرف عن القسم ده»",
+  "desc": "اختبار قصير من ٥ أسئلة لكل قسم، وبعدها درجة ونصيحة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:62"
+  ],
+  "implemented": "partial",
+  "engine": "quality"
+ },
+ {
+  "id": "AI-063",
+  "name": "فهرس الكلمات الغريبة ومعانيها",
+  "desc": "أي كلمة غريبة في المحتوى تاخد مدخل: معناها وأول كارت بيشرحها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:63"
+  ],
+  "implemented": "full",
+  "engine": "rareWordsIndex"
+ },
+ {
+  "id": "AI-064",
+  "name": "لوحة «حصيلتك»",
+  "desc": "صفحة واحدة بتقول للمستخدم: كام كارت شفته، كام متقن، كام لسه، وأكتر ٣ أقسام اشتغل فيها…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:64"
+  ],
+  "implemented": "partial",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-065",
+  "name": "تصحيح الإجابة المكتوبة بالعامية",
+  "desc": "لو المستخدم كتب الإجابة بكلامه (مش اختيار من متعدد)، التطبيق يقبلها لو المعنى صح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:65"
+  ],
+  "implemented": "full",
+  "engine": "checkAnswer + DIALECT"
+ },
+ {
+  "id": "AI-066",
+  "name": "كاشف الكروت اللي فيها حكم بدون دليل",
+  "desc": "بيلاقي الكروت اللي فيها «يجوز/لا يجوز/واجب/حرام» من غير ما يكون معاها مصدر أو شرح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:66"
+  ],
+  "implemented": "full",
+  "engine": "rulingsWithoutEvidence"
+ },
+ {
+  "id": "AI-067",
+  "name": "تقرير أسبوعي شخصي",
+  "desc": "كل أسبوع صفحة تقول: كام كارت جديد شفته، كام راجعت، أقوى قسم، أضعف قسم، وخطة الأسبوع الجاي.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:67"
+  ],
+  "implemented": "partial",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-068",
+  "name": "مقارنة قسمين متشابهين",
+  "desc": "بيوريك أي قسمين بيتشابهوا في المحتوى ونسبة التشابه، عشان تعرف تدمجهم ولا تسيبهم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:68"
+  ],
+  "implemented": "full",
+  "engine": "compare"
+ },
+ {
+  "id": "AI-069",
+  "name": "ترتيب الأقسام بحسب الجاهزية",
+  "desc": "كل قسم بياخد حالة: جاهز / ناقص شرح / ناقص أسئلة / فيه تكرار.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:69"
+  ],
+  "implemented": "full",
+  "engine": "sectionsReadiness"
+ },
+ {
+  "id": "AI-070",
+  "name": "مؤشر جودة القسم من ١٠٠",
+  "desc": "رقم واحد لكل قسم يقول جودته، عشان تقارن الأقسام بسرعة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:70"
+  ],
+  "implemented": "full",
+  "engine": "quality"
+ },
+ {
+  "id": "AI-071",
+  "name": "كاشف الحشو وتكرار المعنى",
+  "desc": "بيلاقي الجمل اللي فيها كلمتين لنفس المعنى أو كلمات ملهاش لازمة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:71"
+  ],
+  "implemented": "full",
+  "engine": "padding + duplicates"
+ },
+ {
+  "id": "AI-072",
+  "name": "فهرس الأحكام العملية",
+  "desc": "صفحة فيها كل «يجب / لا يجوز / يستحب / مكروه» مع موضوعها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:72"
+  ],
+  "implemented": "full",
+  "engine": "extractRulings"
+ },
+ {
+  "id": "AI-073",
+  "name": "بطاقات «نعم/لا» للأحكام",
+  "desc": "بتحوّل الأحكام لأسئلة سريعة بجواب نعم أو لا.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:73"
+  ],
+  "implemented": "full",
+  "engine": "rulingsAsYesNo"
+ },
+ {
+  "id": "AI-074",
+  "name": "جلسة مراجعة ٣ دقايق",
+  "desc": "زرار واحد يعمل جلسة قصيرة: ٥ أسئلة من أضعف نقطة عندك وتنتهي بملخص.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:74"
+  ],
+  "implemented": "full",
+  "engine": "quickSession"
+ },
+ {
+  "id": "AI-075",
+  "name": "توحيد صيغ الأسماء",
+  "desc": "بيلاقي الاسم الواحد المكتوب بصيغ مختلفة (محمد/محمّد) ويقترح توحيده.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:75"
+  ],
+  "implemented": "full",
+  "engine": "nameVariants"
+ },
+ {
+  "id": "AI-076",
+  "name": "مؤشر تشابه الأقسام ببعض",
+  "desc": "بيقول أي قسم بياخد محتواه من قسم تاني بنسبة كام، عشان تنقل أو تدمج.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:76"
+  ],
+  "implemented": "full",
+  "engine": "sectionSimilarity"
+ },
+ {
+  "id": "AI-077",
+  "name": "أسئلة «رتّب الأحداث»",
+  "desc": "يعرض ٤ أحداث والمستخدم يرتبهم بالترتيب الصح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:77"
+  ],
+  "implemented": "full",
+  "engine": "orderEvents"
+ },
+ {
+  "id": "AI-078",
+  "name": "توحيد شكل الأرقام",
+  "desc": "بيلاقي الأرقام المكتوبة بصيغ مختلفة (هندية أو عربية أو بالحروف) ويوحّد عرضها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:78"
+  ],
+  "implemented": "full",
+  "engine": "digitVariants"
+ },
+ {
+  "id": "AI-079",
+  "name": "بطاقة واحدة للحفظ اليومي",
+  "desc": "كل يوم بطاقة واحدة مختارة للحفظ، بتظهر في الأعلى وبتفضل لحد ما تتقنها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:79"
+  ],
+  "implemented": "full",
+  "engine": "cardOfDay"
+ },
+ {
+  "id": "AI-080",
+  "name": "«إيه الجديد في التحديث»",
+  "desc": "بعد كل تحديث محتوى، صفحة صغيرة تقول: اتضاف كام كارت، اتحسّن كام سؤال، واتشال إيه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:80"
+  ],
+  "implemented": "full",
+  "engine": "whatChanged"
+ },
+ {
+  "id": "AI-081",
+  "name": "بطاقات «إيه الحكم في…»",
+  "desc": "بتجمّع الكروت العملية اللي فيها حكم وبتعرضها في شكل سؤال مباشر: «إيه الحكم في كذا؟».",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:81"
+  ],
+  "implemented": "full",
+  "engine": "rulingQuiz"
+ },
+ {
+  "id": "AI-082",
+  "name": "كاشف التكرار داخل نفس القسم",
+  "desc": "بيلاقي الجمل المتكررة حرفيًا جوه القسم الواحد، مش بس بين الكروت.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:82"
+  ],
+  "implemented": "full",
+  "engine": "duplicatesWithinSection"
+ },
+ {
+  "id": "AI-083",
+  "name": "أسئلة «أكمل الآية/الحديث»",
+  "desc": "بيعرض أول جزء من آية أو حديث والمستخدم يكمّل.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:83"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion fill"
+ },
+ {
+  "id": "AI-084",
+  "name": "تحليل صعوبة القسم واقتراح تقسيمه",
+  "desc": "لو قسم كبير أوي أو صعب، بيقترح يقسّمه لأقسام أصغر بموضوعات.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:84"
+  ],
+  "implemented": "full",
+  "engine": "splitSectionAdvice"
+ },
+ {
+  "id": "AI-085",
+  "name": "مؤشر «وقت مستقطع»",
+  "desc": "بيقول للمستخدم: عندك دقيقتين؟",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:85"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-086",
+  "name": "مراجعة موصولة بأسئلة أمس",
+  "desc": "بيفتكر الكروت اللي غلطت فيها أمس ويرجّعها في بداية اليوم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:86"
+  ],
+  "implemented": "partial",
+  "engine": "questionsFromMistakes"
+ },
+ {
+  "id": "AI-087",
+  "name": "كاشف اختلاف الأسلوب",
+  "desc": "بيلاقي الكروت اللي مكتوبة بغير أسلوب التطبيق (عامية وسط فصحى، أو طويلة أوي).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:87"
+  ],
+  "implemented": "full",
+  "engine": "styleMismatch"
+ },
+ {
+  "id": "AI-088",
+  "name": "قصة من الكروت المترابطة",
+  "desc": "بيجمع كروت مترابطة في تسلسل يقرأ كقصة قصيرة (زي قصة نبي من كروته).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:88"
+  ],
+  "implemented": "full",
+  "engine": "storyFromCards"
+ },
+ {
+  "id": "AI-089",
+  "name": "تنويع التمارين اليومية",
+  "desc": "كل يوم تمارين من ٣ أقسام مختلفة بدل قسم واحد، عشان ما تملّش.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:89"
+  ],
+  "implemented": "full",
+  "engine": "dailyMix"
+ },
+ {
+  "id": "AI-090",
+  "name": "توحيد أسماء الأنبياء والأماكن",
+  "desc": "بيلاقي «يوسف / يوسُف / سيدنا يوسف» ويقترح صيغة واحدة للفهرس والبحث.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:90"
+  ],
+  "implemented": "full",
+  "engine": "nameVariants"
+ },
+ {
+  "id": "AI-091",
+  "name": "تغطية الأسئلة لكل مستوى صعوبة",
+  "desc": "بيقول كل قسم عنده كام سؤال سهل وكام متوسط وكام صعب، والناقص فين.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:91"
+  ],
+  "implemented": "full",
+  "engine": "difficultyCoverage"
+ },
+ {
+  "id": "AI-092",
+  "name": "بطاقة قبل النوم",
+  "desc": "٣ كروت قصيرة قبل النوم، بتراجعها في أقل من دقيقة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:92"
+  ],
+  "implemented": "full",
+  "engine": "nightCard"
+ },
+ {
+  "id": "AI-093",
+  "name": "كاشف الجمل المقطوعة",
+  "desc": "بيلاقي الجمل اللي فيها «إلخ» أو بتنتهي بنقط أو بحرف عطف، يعني ناقصة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:93"
+  ],
+  "implemented": "full",
+  "engine": "brokenSentences"
+ },
+ {
+  "id": "AI-094",
+  "name": "اقتراح تقليل الحجم بالدمج",
+  "desc": "بيقول كام كارت ممكن يتدمج وكام ميجا هيتوفر، قبل أي قرار.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:94"
+  ],
+  "implemented": "full",
+  "engine": "mergeSavings"
+ },
+ {
+  "id": "AI-095",
+  "name": "اختبار ٣ أسئلة بعد كل قسم",
+  "desc": "أول ما تخلص قسم، ٣ أسئلة سريعة تأكد إنك استوعبت.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:95"
+  ],
+  "implemented": "full",
+  "engine": "makeExam(sections)"
+ },
+ {
+  "id": "AI-096",
+  "name": "تحليل الميزات المستخدمة",
+  "desc": "بيقول أي ميزة في التطبيق محدش بيفتحها، وأي واحدة بتستخدم دايمًا.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:96"
+  ],
+  "implemented": "full",
+  "engine": "usedFeatures"
+ },
+ {
+  "id": "AI-097",
+  "name": "مؤشر قوة الذاكرة لكل قسم",
+  "desc": "بيقول لك أي قسم ذاكرتك فيه قوية وأي قسم محتاج إعادة، برقم من ١٠٠.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:97"
+  ],
+  "implemented": "full",
+  "engine": "memoryStrength"
+ },
+ {
+  "id": "AI-098",
+  "name": "كاشف الكروت اللي فيها سؤال",
+  "desc": "بيلاقي كارت جواه علامة استفهام من غير جواب، أو كارت بصيغة سؤال.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:98"
+  ],
+  "implemented": "full",
+  "engine": "questionInBody"
+ },
+ {
+  "id": "AI-099",
+  "name": "بطاقات القواعد المجمعة",
+  "desc": "بيجمّع القواعد الصغيرة المتفرقة في بطاقة واحدة (زي شروط الصلاة، مبطلات الوضوء).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:99"
+  ],
+  "implemented": "full",
+  "engine": "ruleCards"
+ },
+ {
+  "id": "AI-100",
+  "name": "أسماء خارج فهرس الأعلام",
+  "desc": "بيلاقي أسماء أشخاص/أماكن في المحتوى مش موجودة في فهرس الأعلام، ويقترح ضمّها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:100"
+  ],
+  "implemented": "full",
+  "engine": "unknownNames"
+ },
+ {
+  "id": "AI-101",
+  "name": "خطة «مراجعة قبل الاختبار»",
+  "desc": "المستخدم يقول عنده ١٠ دقايق، والتطبيق يعمل خطة: أي أقسام وأي كروت بالترتيب.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:101"
+  ],
+  "implemented": "full",
+  "engine": "examPlan"
+ },
+ {
+  "id": "AI-102",
+  "name": "مؤشر تشتت القسم",
+  "desc": "بيقول القسم فيه كام موضوع مختلف، ولو كتير يقترح تقسيمه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:102"
+  ],
+  "implemented": "full",
+  "engine": "sectionSpread"
+ },
+ {
+  "id": "AI-103",
+  "name": "أسئلة «مين فعل كذا»",
+  "desc": "بيسأل عن صاحب الفعل أو القول من الكروت اللي فيها أسماء.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:103"
+  ],
+  "implemented": "full",
+  "engine": "whoDidIt"
+ },
+ {
+  "id": "AI-104",
+  "name": "كاشف تناقض الألقاب",
+  "desc": "بيلاقي الاسم الواحد بلقبين مختلفين (النبي إدريس / إدريس عليه السلام بألقاب مختلفة).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:104"
+  ],
+  "implemented": "full",
+  "engine": "titleConflicts"
+ },
+ {
+  "id": "AI-105",
+  "name": "أهم ١٠ حاجات للمحرر",
+  "desc": "قائمة أولويات: أهم ١٠ إصلاحات في المحتوى بالأرقام (تكرار، أخطاء، فجوات، أسئلة بلا شرح).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:105"
+  ],
+  "implemented": "full",
+  "engine": "editorTop10"
+ },
+ {
+  "id": "AI-106",
+  "name": "مؤشر سهولة القراءة",
+  "desc": "رقم لكل قسم يقول قراءته سهلة ولا صعبة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:106"
+  ],
+  "implemented": "full",
+  "engine": "readability"
+ },
+ {
+  "id": "AI-107",
+  "name": "بطاقة «خطأ شائع وتصحيحه»",
+  "desc": "بتعرض المعلومة الغلط الشائعة وتصحيحها في بطاقة واحدة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:107"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-108",
+  "name": "كاشف أحكام التضعيف",
+  "desc": "بيلاقي الكروت اللي فيها «ضعيف/لم يثبت/لا يصح» ويتأكد إنها مكتوبة كتصحيح مش كحكم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:108"
+  ],
+  "implemented": "full",
+  "engine": "hadithGradeIssues"
+ },
+ {
+  "id": "AI-109",
+  "name": "مسار أول ٣٠ يوم للمبتدئ",
+  "desc": "خطة يومية بسيطة لأول شهر: كل يوم قسم صغير + ٥ أسئلة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:109"
+  ],
+  "implemented": "full",
+  "engine": "thirtyDayPath"
+ },
+ {
+  "id": "AI-110",
+  "name": "خريطة الكلمات المنتشرة",
+  "desc": "بيقول أي كلمات موجودة في كل الأقسام (كلمات عامة) وأي كلمات مميزة لكل قسم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:110"
+  ],
+  "implemented": "full",
+  "engine": "wordSpread"
+ },
+ {
+  "id": "AI-111",
+  "name": "نص مختصر يقرأه صوت الجهاز",
+  "desc": "بيحوّل ملخص القسم لنص قصير يقرأه صوت الجهاز (بدون تحميل أي صوت من النت).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:111"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-112",
+  "name": "تقرير «أين توقفت»",
+  "desc": "صفحة فيها آخر ٥ مواضع وقفت فيها في التطبيق، ودوسة واحدة ترجعك.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:112"
+  ],
+  "implemented": "full",
+  "engine": "whereStopped"
+ },
+ {
+  "id": "AI-113",
+  "name": "أضعف ٣ أقسام مع السبب",
+  "desc": "بيعرض أضعف ٣ أقسام عندك، وكل واحد معاه سبب: نسبة غلط عالية، أو مفيش مراجعة من مدة، أو…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:113"
+  ],
+  "implemented": "full",
+  "engine": "weakSectionsWhy"
+ },
+ {
+  "id": "AI-114",
+  "name": "أسئلة يتيمة بلا كارت",
+  "desc": "بيلاقي أسئلة مش مرتبطة بكارت مصدر، ويقترح لها الكارت الأنسب.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:114"
+  ],
+  "implemented": "full",
+  "engine": "orphanQuestions"
+ },
+ {
+  "id": "AI-115",
+  "name": "بطاقة مقارنة بين مفهومين",
+  "desc": "بطاقة واحدة تقارن مفهومين متشابهين (الفرق بين الوضوء والتيمم مثلًا).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:115"
+  ],
+  "implemented": "full",
+  "engine": "compareConcepts"
+ },
+ {
+  "id": "AI-116",
+  "name": "جدول مراجعة أسبوعي",
+  "desc": "يقسّم الأسبوع: كل يوم قسم أو اتنين، وبيتكيّف لو فوّت يوم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:116"
+  ],
+  "implemented": "full",
+  "engine": "weeklySchedule"
+ },
+ {
+  "id": "AI-117",
+  "name": "مؤشر جودة الشرح لكل قسم",
+  "desc": "رقم لكل قسم يقول شرح أسئلته كافي ولا لأ.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:117"
+  ],
+  "implemented": "full",
+  "engine": "explanationQuality"
+ },
+ {
+  "id": "AI-118",
+  "name": "تكرار الأسئلة بصيغ مختلفة",
+  "desc": "بيلاقي نفس السؤال مكتوب بصيغتين، ويقترح دمجهم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:118"
+  ],
+  "implemented": "full",
+  "engine": "questionVariants"
+ },
+ {
+  "id": "AI-119",
+  "name": "سؤال عكسي من الإجابة",
+  "desc": "بيعرض الإجابة ويطلب من المستخدم يختار السؤال الصح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:119"
+  ],
+  "implemented": "full",
+  "engine": "reverseCard"
+ },
+ {
+  "id": "AI-120",
+  "name": "كلمات في الأسئلة مش في الكروت",
+  "desc": "بيلاقي كلمات مستخدمة في الأسئلة ومش موجودة في المحتوى، وده معناه سؤال مبني على معلومة…",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:120"
+  ],
+  "implemented": "full",
+  "engine": "questionWordsMissing"
+ },
+ {
+  "id": "AI-121",
+  "name": "تغطية الفهرس الموضوعي",
+  "desc": "بيقول كل موضوع عنده كام كارت، والموضوعات اللي لسه فاضية.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:121"
+  ],
+  "implemented": "full",
+  "engine": "topicCoverage"
+ },
+ {
+  "id": "AI-122",
+  "name": "كروت معلومة ناقصة",
+  "desc": "بيلاقي الكروت اللي بتبدأ بـ«وهو» أو «ومن» أو بضمير من غير مرجع، يعني مقطوعة من سياقها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:122"
+  ],
+  "implemented": "full",
+  "engine": "brokenItems"
+ },
+ {
+  "id": "AI-123",
+  "name": "تمرين توصيل ٣×٣",
+  "desc": "٣ عناصر في عمود و٣ في التاني، والمستخدم يوصّل.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:123"
+  ],
+  "implemented": "full",
+  "engine": "matchingExercise"
+ },
+ {
+  "id": "AI-124",
+  "name": "اقتراح حذف أسئلة ضعيفة",
+  "desc": "قايمة أسئلة ضعيفة: بلا شرح، وسهلة أوي، ومكررة، عشان تتحذف أو تتحسن.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:124"
+  ],
+  "implemented": "full",
+  "engine": "weakQuestionSuggestions"
+ },
+ {
+  "id": "AI-125",
+  "name": "مؤشر سرعة الإجابة",
+  "desc": "بيقيس متوسط وقت إجابتك لكل قسم، ويقول فين بتفكر بسرعة وفين بتتلخبط.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:125"
+  ],
+  "implemented": "full",
+  "engine": "answerSpeed"
+ },
+ {
+  "id": "AI-126",
+  "name": "بطاقة تحدي",
+  "desc": "سؤال صعب مقابل نقاط، مع سلسلة أيام متتالية.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:126"
+  ],
+  "implemented": "full",
+  "engine": "challengeCard"
+ },
+ {
+  "id": "AI-127",
+  "name": "كاشف التعميم الزايد",
+  "desc": "بيلاقي الكروت اللي فيها «كل»، «دائمًا»، «أبدًا» في سياق ممكن يكون تعميم غلط.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:127"
+  ],
+  "implemented": "full",
+  "engine": "overgeneralization"
+ },
+ {
+  "id": "AI-128",
+  "name": "تقرير «إيه الناقص لكل نبي»",
+  "desc": "لكل نبي: كام كارت، كام سؤال، كام شرح، وإيه الناقص.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:128"
+  ],
+  "implemented": "full",
+  "engine": "prophetGaps"
+ },
+ {
+  "id": "AI-129",
+  "name": "مؤشر الاتساق",
+  "desc": "بيعرض سلسلة الأيام اللي فتحت فيها التطبيق، وأطول سلسلة وصلت لها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:129"
+  ],
+  "implemented": "full",
+  "engine": "consistencyIndex"
+ },
+ {
+  "id": "AI-130",
+  "name": "تكرار بين الأقسام بعد التوحيد",
+  "desc": "بيلاقي نفس الكارت موجود في قسمين مختلفين (نفس النص بعد التوحيد).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:130"
+  ],
+  "implemented": "full",
+  "engine": "crossSectionDuplicates"
+ },
+ {
+  "id": "AI-131",
+  "name": "بطاقة تذكير بثلاث معلومات",
+  "desc": "بطاقة واحدة فيها ٣ معلومات قصيرة من قسم واحد، تتراجع في ٣٠ ثانية.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:131"
+  ],
+  "implemented": "full",
+  "engine": "threeFacts"
+ },
+ {
+  "id": "AI-132",
+  "name": "أثر التحديث على الحجم",
+  "desc": "بيقول كل تحديث محتوى زوّد كام كيلوبايت، وإيه اللي كبّر الحجم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:132"
+  ],
+  "implemented": "full",
+  "engine": "sizeImpact"
+ },
+ {
+  "id": "AI-133",
+  "name": "محتوى ما بعد الانقطاع",
+  "desc": "لو المستخدم غاب فترة، التطبيق يبدأ بمراجعة خفيفة بدل ما يفتح على كل حاجة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:133"
+  ],
+  "implemented": "full",
+  "engine": "afterBreak"
+ },
+ {
+  "id": "AI-134",
+  "name": "قوة الشرح بالمقارنة",
+  "desc": "بيقارن شرح السؤال بكارت الشرح في نفس القسم ويقول لو الشرح مختصر أوي.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:134"
+  ],
+  "implemented": "full",
+  "engine": "explanationStrength"
+ },
+ {
+  "id": "AI-135",
+  "name": "أسئلة فيها إجابتين معقولتين",
+  "desc": "بيلاقي الأسئلة اللي أكتر من اختيار فيها اتختار بنسب متقاربة، يعني السؤال ملتبس.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:135"
+  ],
+  "implemented": "full",
+  "engine": "twoPlausibleAnswers"
+ },
+ {
+  "id": "AI-136",
+  "name": "خطة أسبوعين لقسم كبير",
+  "desc": "قسم فيه ٣٠٠ كارت؟",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:136"
+  ],
+  "implemented": "full",
+  "engine": "twoWeekPlan"
+ },
+ {
+  "id": "AI-137",
+  "name": "كلمات مفتاحية ناقصة في العناوين",
+  "desc": "بيلاقي أقسام عنوانها مش فيه أهم كلمة فيها، ويقترح تحسين العنوان.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:137"
+  ],
+  "implemented": "full",
+  "engine": "missingKeywords"
+ },
+ {
+  "id": "AI-138",
+  "name": "مؤشر التوازن بين الأقسام",
+  "desc": "بيعرض عدد الكروت لكل قسم في مخطط، ويقول الأقسام اللي كبيرة أوي أو صغيرة أوي.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:138"
+  ],
+  "implemented": "full",
+  "engine": "balanceIndex"
+ },
+ {
+  "id": "AI-139",
+  "name": "ملخص مقارن بين قسمين",
+  "desc": "صفحة تقارن قسمين: عدد الكروت، الأسئلة، الشرح، وأوجه التشابه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:139"
+  ],
+  "implemented": "full",
+  "engine": "sectionCompare"
+ },
+ {
+  "id": "AI-140",
+  "name": "تكرار الشرح",
+  "desc": "بيلاقي نفس الشرح مستخدم لأكتر من سؤال، وده معناه شرح مش مخصص.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:140"
+  ],
+  "implemented": "full",
+  "engine": "repeatedExplanation"
+ },
+ {
+  "id": "AI-141",
+  "name": "تبسيط الواجهة بأرقام",
+  "desc": "بيقول أكتر ٥ إجراءات بتعملها، وأي إجراء نادر، ويقترح ترتيب الواجهة على أساسها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:141"
+  ],
+  "implemented": "full",
+  "engine": "usageReport"
+ },
+ {
+  "id": "AI-142",
+  "name": "أقسام ما اتفتحتش",
+  "desc": "بيعرض الأقسام اللي عمرك ما فتحتها، ويقترح ٣ منها تناسب مستواك.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:142"
+  ],
+  "implemented": "full",
+  "engine": "deadSections"
+ },
+ {
+  "id": "AI-143",
+  "name": "بطاقات «كلمة ومعناها»",
+  "desc": "بطاقة لكل مصطلح: الكلمة في وش، والمعنى في ضهرها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:143"
+  ],
+  "implemented": "full",
+  "engine": "wordMeaningCards"
+ },
+ {
+  "id": "AI-144",
+  "name": "إيه اللي بيتكرر في الاختبارات",
+  "desc": "بيقول أي أقسام بتظهر أكتر في أسئلتك، وأي أقسام مش بتظهر خالص.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:144"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-145",
+  "name": "مؤشر جودة الوسوم",
+  "desc": "بيقول نسبة الكروت اللي ليها وسوم، والأقسام اللي وسومها ضعيفة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:145"
+  ],
+  "implemented": "full",
+  "engine": "tagsQuality"
+ },
+ {
+  "id": "AI-146",
+  "name": "أسئلة متعددة لنفس الكارت",
+  "desc": "بيلاقي الكروت اللي ليها أكتر من سؤال، ويقول هل ده تكرار مفيد ولا زيادة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:146"
+  ],
+  "implemented": "full",
+  "engine": "multiQuestionsPerCard"
+ },
+ {
+  "id": "AI-147",
+  "name": "سؤال مقارنة «أيهما أصح»",
+  "desc": "بيعرض جملتين والمستخدم يختار الأصح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:147"
+  ],
+  "implemented": "full",
+  "engine": "whichIsMoreCorrect"
+ },
+ {
+  "id": "AI-148",
+  "name": "توزيع الأسئلة على الأقسام الفارغة",
+  "desc": "بيقول الأقسام اللي مالهاش أسئلة ويقترح عدد أسئلة لكل واحد.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:148"
+  ],
+  "implemented": "full",
+  "engine": "emptySectionDistribution"
+ },
+ {
+  "id": "AI-149",
+  "name": "الوقت لأول إجابة صح",
+  "desc": "بيقيس كام سؤال احتجت قبل ما تجاوب صح في كل قسم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:149"
+  ],
+  "implemented": "full",
+  "engine": "timeToFirstCorrect"
+ },
+ {
+  "id": "AI-150",
+  "name": "أرقام غير منطقية",
+  "desc": "بيلاقي الكروت اللي فيها أرقام مستحيلة أو غريبة (٥٠٠ ركعة، ٣٠٠ سورة).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:150"
+  ],
+  "implemented": "full",
+  "engine": "oddNumbers"
+ },
+ {
+  "id": "AI-151",
+  "name": "تحدي يومي بثلاث نجوم",
+  "desc": "تحدي يومي: ٣ أسئلة، لو كلهم صح تاخد ٣ نجوم، والنجوم بتتجمع.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:151"
+  ],
+  "implemented": "full",
+  "engine": "dailyChallenge"
+ },
+ {
+  "id": "AI-152",
+  "name": "كلمات أجنبية في المحتوى",
+  "desc": "بيلاقي الكلمات الأجنبية أو الحروف اللاتينية اللي دخلت في نص عربي.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:152"
+  ],
+  "implemented": "full",
+  "engine": "foreignWords"
+ },
+ {
+  "id": "AI-153",
+  "name": "تغطية الشرح للأسئلة الصعبة",
+  "desc": "بيقول الأسئلة الصعبة عندك نسبة اللي ليها شرح كام.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:153"
+  ],
+  "implemented": "full",
+  "engine": "hardCoverage"
+ },
+ {
+  "id": "AI-154",
+  "name": "سؤال بثلاث مستويات",
+  "desc": "نفس الموضوع بثلاث صعوبات: تعريف، تفصيل، تطبيق.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:154"
+  ],
+  "implemented": "full",
+  "engine": "threeLevelQuestion"
+ },
+ {
+  "id": "AI-155",
+  "name": "الكروت اللي بتتنسى أسرع",
+  "desc": "بيلاقي الكروت اللي بترجع تغلط فيها بعد ما كنت عارفها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:155"
+  ],
+  "implemented": "full",
+  "engine": "fastForgetting"
+ },
+ {
+  "id": "AI-156",
+  "name": "مراجعة الصباح",
+  "desc": "٣ كروت قصيرة أول ما تفتح التطبيق في الصباح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:156"
+  ],
+  "implemented": "full",
+  "engine": "morningReview"
+ },
+ {
+  "id": "AI-157",
+  "name": "علامات ترقيم غريبة",
+  "desc": "بيلاقي «؟؟»، «!!»، النقط الكتير، والمسافات قبل علامات الترقيم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:157"
+  ],
+  "implemented": "full",
+  "engine": "punctuationIssues"
+ },
+ {
+  "id": "AI-158",
+  "name": "اتساع الموضوعات في القسم",
+  "desc": "بيقول القسم فيه كام موضوع فرعي، وهل ده مناسب لحجمه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:158"
+  ],
+  "implemented": "full",
+  "engine": "sectionSpread"
+ },
+ {
+  "id": "AI-159",
+  "name": "كروت محتاجة مصدر",
+  "desc": "بيعد الكروت اللي مالهاش مصدر وبيقول توزيعها على الأقسام.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:159"
+  ],
+  "implemented": "full",
+  "engine": "missingSource"
+ },
+ {
+  "id": "AI-160",
+  "name": "خطة أسبوعية مختلطة",
+  "desc": "أسبوع فيه: ٣ أيام مراجعة، يومين أسئلة جديدة، ويوم سؤال اليوم بس، ويوم راحة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:160"
+  ],
+  "implemented": "full",
+  "engine": "mixedWeeklyPlan"
+ },
+ {
+  "id": "AI-161",
+  "name": "نسبة الكروت اللي ليها سؤال",
+  "desc": "لكل قسم، نسبة الكروت اللي عندها سؤال واحد على الأقل.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:161"
+  ],
+  "implemented": "full",
+  "engine": "questionRatio"
+ },
+ {
+  "id": "AI-162",
+  "name": "كروت فيها فكرتين مش مترابطتين",
+  "desc": "بيلاقي الكارت اللي فيه جملتين عن موضوعين مختلفين، ويقترح تقسيمه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:162"
+  ],
+  "implemented": "full",
+  "engine": "twoIdeasCards"
+ },
+ {
+  "id": "AI-163",
+  "name": "سؤال من العنوان",
+  "desc": "بيحوّل عنوان الكارت لسؤال والإجابة تبقى مضمون الكارت.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:163"
+  ],
+  "implemented": "full",
+  "engine": "questionFromTitle"
+ },
+ {
+  "id": "AI-164",
+  "name": "دمج الأقسام الصغيرة",
+  "desc": "بيلاقي الأقسام اللي أقل من ١٠ كروت ويقترح دمجها مع قسم قريب.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:164"
+  ],
+  "implemented": "full",
+  "engine": "smallSectionsMerge"
+ },
+ {
+  "id": "AI-165",
+  "name": "تنوع مصادر القسم",
+  "desc": "بيقول القسم معتمد على كام مصدر، وهل كله من مصدر واحد.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:165"
+  ],
+  "implemented": "full",
+  "engine": "sourceDiversity"
+ },
+ {
+  "id": "AI-166",
+  "name": "إجابة أطول من السؤال",
+  "desc": "بيلاقي أسئلة إجابتها أطول بكتير من السؤال، وغالبًا السؤال ناقص تفاصيل.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:166"
+  ],
+  "implemented": "full",
+  "engine": "answerLongerThanQuestion"
+ },
+ {
+  "id": "AI-167",
+  "name": "خريطة تقدم بالأرقام",
+  "desc": "شريط لكل قسم فيه نسبة الإتقان، مرتّب من الأضعف للأقوى.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:167"
+  ],
+  "implemented": "full",
+  "engine": "progressMap"
+ },
+ {
+  "id": "AI-168",
+  "name": "سؤال الأسبوع",
+  "desc": "سؤال واحد صعب من أضعف قسم بيتعرض طول الأسبوع.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:168"
+  ],
+  "implemented": "full",
+  "engine": "questionOfWeek"
+ },
+ {
+  "id": "AI-169",
+  "name": "شرح منسوخ من الإجابة",
+  "desc": "بيلاقي شرحه هو نفسه نص الإجابة أو السؤال، وده شرح بلا قيمة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:169"
+  ],
+  "implemented": "full",
+  "engine": "explanationCopied"
+ },
+ {
+  "id": "AI-170",
+  "name": "جاذبية العنوان",
+  "desc": "بيقيّم عناوين الأقسام: قصير أوي، غامض، أو فيه كلمات عامة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:170"
+  ],
+  "implemented": "full",
+  "engine": "titleAttractiveness"
+ },
+ {
+  "id": "AI-171",
+  "name": "بطاقة قاعدة شرطية",
+  "desc": "بتحوّل الكروت اللي فيها «إذا/من/لو» لقاعدة واضحة: الشرط ← النتيجة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:171"
+  ],
+  "implemented": "full",
+  "engine": "conditionalRuleCard"
+ },
+ {
+  "id": "AI-172",
+  "name": "كارت فيه معلومتين",
+  "desc": "بيلاقي الكروت اللي فيها رقمين أو حكمين مختلفين ويقترح تقسيمها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "list208:172",
+   "batch:46"
+  ],
+  "implemented": "full",
+  "engine": "twoFactsCard"
+ },
+ {
+  "id": "AI-173",
+  "name": "تكرار الشرح بين الأقسام",
+  "desc": "بيلاقي نفس الشرح مستخدم في أقسام مختلفة، وده غالبًا شرح عام.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:173"
+  ],
+  "implemented": "full",
+  "engine": "sharedExplanations"
+ },
+ {
+  "id": "AI-174",
+  "name": "اختبار من أصعب الأسئلة",
+  "desc": "اختبار من ١٠ أسئلة هي الأصعب عندك (أعلى نسبة غلط).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:174"
+  ],
+  "implemented": "full",
+  "engine": "hardestExam"
+ },
+ {
+  "id": "AI-175",
+  "name": "تغيّر جودة القسم بين نسختين",
+  "desc": "بيقول مؤشر جودة القسم زاد ولا قل بعد التحديث، وليه.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:175"
+  ],
+  "implemented": "full",
+  "engine": "qualityChange"
+ },
+ {
+  "id": "AI-176",
+  "name": "تذكير بمراجعة قسم",
+  "desc": "تذكير محلي بمراجعة قسم معيّن بعد مدة اختارها المستخدم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:176"
+  ],
+  "implemented": "full",
+  "engine": "sectionReminder"
+ },
+ {
+  "id": "AI-177",
+  "name": "مؤشر التغطية اليومية",
+  "desc": "بيقول هل التطبيق بيضيف محتوى جديد بانتظام ولا واقف.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:177"
+  ],
+  "implemented": "full",
+  "engine": "dailyCoverage"
+ },
+ {
+  "id": "AI-178",
+  "name": "سؤال من الشرح",
+  "desc": "بيعمل سؤال من نص الشرح نفسه، عشان يتأكد إن المستخدم فهم مش حفظ.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:178"
+  ],
+  "implemented": "full",
+  "engine": "questionFromBody"
+ },
+ {
+  "id": "AI-179",
+  "name": "صعوبة القسم الإجمالية",
+  "desc": "رقم لكل قسم يقول صعب ولا سهل، قبل ما تدخله.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:179"
+  ],
+  "implemented": "full",
+  "engine": "sectionDifficultyAvg"
+ },
+ {
+  "id": "AI-180",
+  "name": "كلمات غامضة",
+  "desc": "بيلاقي الكروت اللي فيها كلمات غامضة («كذا»، «بعض الأمور»، «فلان») ويقترح تحديدها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:180"
+  ],
+  "implemented": "full",
+  "engine": "vagueWords"
+ },
+ {
+  "id": "AI-181",
+  "name": "بطاقة ملخص لنبي",
+  "desc": "بطاقة واحدة فيها أهم ٥ معلومات عن نبي من كروته.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:181"
+  ],
+  "implemented": "full",
+  "engine": "prophetSummary"
+ },
+ {
+  "id": "AI-182",
+  "name": "أقسام للمراجعة السريعة",
+  "desc": "بيقترح ٣ أقسام صغيرة تقدر تخلصهم في ١٠ دقايق.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:182"
+  ],
+  "implemented": "full",
+  "engine": "quickReviewSections"
+ },
+ {
+  "id": "AI-183",
+  "name": "كاشف «كل ما سبق»",
+  "desc": "بيلاقي الاختيارات اللي فيها «كل ما سبق» أو «لا شيء مما سبق».",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:183"
+  ],
+  "implemented": "full",
+  "engine": "allOfAbove"
+ },
+ {
+  "id": "AI-184",
+  "name": "مؤشر الاعتماد على التخمين",
+  "desc": "بيلاقي الإجابات السريعة الغلط (أقل من ٣ ثواني) ويقول نسبتك.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:184"
+  ],
+  "implemented": "full",
+  "engine": "guessingIndex"
+ },
+ {
+  "id": "AI-185",
+  "name": "سؤال من الفرق بين كارتين",
+  "desc": "بيسأل «إيه الفرق بين كذا وكذا؟» باختيارات من الكارتين.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:185"
+  ],
+  "implemented": "full",
+  "engine": "questionFromTwo"
+ },
+ {
+  "id": "AI-186",
+  "name": "رجوع لموضوع قديم بدون إشارة",
+  "desc": "بيلاقي كارت بيكمل موضوع متكلم عنه في مكان تاني من غير أي إشارة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:186"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-187",
+  "name": "تغطية العصور",
+  "desc": "بيقول المحتوى متوزع إزاي على العصور (قبل البعثة، بعدها، الخلفاء…).",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:187"
+  ],
+  "implemented": "full",
+  "engine": "eraCoverage"
+ },
+ {
+  "id": "AI-188",
+  "name": "كلمة اليوم",
+  "desc": "كلمة غريبة واحدة كل يوم مع معناها من المحتوى.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:188"
+  ],
+  "implemented": "full",
+  "engine": "wordOfDay"
+ },
+ {
+  "id": "AI-189",
+  "name": "أسماء مبهمة",
+  "desc": "بيلاقي كروت فيها «رجل»، «فلان»، «شخص» من غير تحديد.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:189"
+  ],
+  "implemented": "full",
+  "engine": "ambiguousNames"
+ },
+ {
+  "id": "AI-190",
+  "name": "نسبة الكروت اللي اتسألت",
+  "desc": "بيعرض نسبة كروت كل قسم اللي اتعرضت عليها أسئلة منك فعلًا.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:190"
+  ],
+  "implemented": "full",
+  "engine": "askedRatio"
+ },
+ {
+  "id": "AI-191",
+  "name": "اختبار تحديد المستوى بثلاث مراحل",
+  "desc": "٣ مراحل قصيرة: سهل، متوسط، صعب، وبعدهم مستوى تقريبي.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:191"
+  ],
+  "implemented": "full",
+  "engine": "placementTest"
+ },
+ {
+  "id": "AI-192",
+  "name": "إيه اللي بيزحم التطبيق",
+  "desc": "أكبر ٥ أقسام بالحجم وعدد الكروت، وأثرهم على التطبيق.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:192"
+  ],
+  "implemented": "full",
+  "engine": "heavyItems"
+ },
+ {
+  "id": "AI-193",
+  "name": "الأسئلة اللي بتتكرر في الجلسات",
+  "desc": "بيلاقي الأسئلة اللي بتظهر لك كتير في الجلسات، ولو مالهاش فايدة يتشال.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:193"
+  ],
+  "implemented": "full",
+  "engine": "repeatedInSessions"
+ },
+ {
+  "id": "AI-194",
+  "name": "كروت فيها سؤال وجواب مع بعض",
+  "desc": "بيلاقي الكروت اللي فيها سؤال وجوابه في نفس النص، ويقترح فصلهم لبطاقة سؤال وبطاقة جواب.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:194"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-195",
+  "name": "تحدي أسبوعي من ٧ أسئلة",
+  "desc": "٧ أسئلة على ٧ أيام، كل يوم سؤال، وفي آخر الأسبوع نتيجة.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:195"
+  ],
+  "implemented": "full",
+  "engine": "weeklyChallenge"
+ },
+ {
+  "id": "AI-196",
+  "name": "أقسام قريبة من الإتقان",
+  "desc": "بيعرض الأقسام اللي وصلت ٩٠٪ إتقان، عشان تخلّصها وتقفلها.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:196"
+  ],
+  "implemented": "full",
+  "engine": "nearMastery"
+ },
+ {
+  "id": "AI-197",
+  "name": "توزيع الوقت على الأقسام",
+  "desc": "بيقول أي قسم خد أكبر وقت منك، وأي قسم مهمل.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:197"
+  ],
+  "implemented": "full",
+  "engine": "timeDistribution"
+ },
+ {
+  "id": "AI-198",
+  "name": "كروت فيها «إلى آخره» بدون تفصيل",
+  "desc": "بيلاقي الكروت اللي بتقول «وغيرها» أو «إلى آخره» من غير ما تعدد.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:198"
+  ],
+  "implemented": "full",
+  "engine": "openEndedCards"
+ },
+ {
+  "id": "AI-199",
+  "name": "اختبار مقارنة قسمين",
+  "desc": "اختبار من ٦ أسئلة، ٣ من قسم و٣ من قسم تاني، والنتيجة تقارن مستواك فيهم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:199"
+  ],
+  "implemented": "full",
+  "engine": "sectionCompareQuiz"
+ },
+ {
+  "id": "AI-200",
+  "name": "الأسئلة بلا موضوع",
+  "desc": "بيعد الأسئلة اللي حقل الموضوع فيها فاضي، ويقول نسبة كل قسم.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:200"
+  ],
+  "implemented": "full",
+  "engine": "questionsWithoutTopic"
+ },
+ {
+  "id": "AI-201",
+  "name": "شرح = السؤال",
+  "desc": "بيلاقي الأسئلة اللي شرحها هو نفسه نص السؤال، ويقترح شرح حقيقي أو كارت مصدر.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:201"
+  ],
+  "implemented": "full",
+  "engine": "explanationEqualsQuestion"
+ },
+ {
+  "id": "AI-202",
+  "name": "بطاقة مقلوبة (جواب في الوش)",
+  "desc": "البطاقة بتعرض الجواب الأول، والمستخدم يفتكر السؤال.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:202"
+  ],
+  "implemented": "full",
+  "engine": "reverseCard"
+ },
+ {
+  "id": "AI-203",
+  "name": "قسم الأسبوع",
+  "desc": "كل أسبوع قسم واحد يبقى «قسم الأسبوع» ويظهر في الأعلى.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:203"
+  ],
+  "implemented": "full",
+  "engine": "sectionOfWeek"
+ },
+ {
+  "id": "AI-204",
+  "name": "تغطية الموضوعات داخل القسم",
+  "desc": "بيقول القسم فيه كام موضوع، وكل موضوع عنده كام سؤال.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:204"
+  ],
+  "implemented": "full",
+  "engine": "topicCoverageInSection"
+ },
+ {
+  "id": "AI-205",
+  "name": "تواريخ غير محددة",
+  "desc": "بيلاقي الكروت اللي فيها «سنة كذا» أو «عام كذا» بدون تحديد، ويقترح توضيح.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:205"
+  ],
+  "implemented": "full",
+  "engine": "vagueDates"
+ },
+ {
+  "id": "AI-206",
+  "name": "سلسلة تعلّم من ٣ كروت",
+  "desc": "٣ كروت متسلسلة تبدأ بتعريف وتنتهي بتطبيق.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:206"
+  ],
+  "implemented": "full",
+  "engine": "learningChain"
+ },
+ {
+  "id": "AI-207",
+  "name": "أي قسم بياخد أكتر وقت في المراجعة",
+  "desc": "بيقول الأقسام اللي بتقعد فيها طويل، وده ممكن يكون صعوبة أو محتوى طويل.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:207"
+  ],
+  "implemented": "full",
+  "engine": "recordTime+slowestSections"
+ },
+ {
+  "id": "AI-208",
+  "name": "الالتزام بالخطة",
+  "desc": "نسبة الأيام اللي خلّصت فيها مهام الخطة، وسلسلة الالتزام.",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list208:208"
+  ],
+  "implemented": "full",
+  "engine": "planAdherence"
+ },
+ {
+  "id": "AI-209",
+  "name": "تطبيع النص العربي",
+  "desc": "يوحد الهمزات والألفات والتاء المربوطة ويتجاهل التشكيل أثناء المطابقة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "ساعتين",
+  "size": "+60 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:61"
+  ],
+  "implemented": "full",
+  "engine": "normalize"
+ },
+ {
+  "id": "AI-210",
+  "name": "إزالة السوابق واللواحق",
+  "desc": "يطابق صيغ الكلمة المختلفة بإزالة حروف زائدة شائعة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "3 ساعات",
+  "size": "+80 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:62"
+  ],
+  "implemented": "full",
+  "engine": "stem"
+ },
+ {
+  "id": "AI-211",
+  "name": "البحث بالجذر",
+  "desc": "قاموس جذور مستخرج من كلمات محتوى التطبيق نفسه",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يومين",
+  "size": "+2.4 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:63"
+  ],
+  "implemented": "partial",
+  "engine": "rootKey"
+ },
+ {
+  "id": "AI-212",
+  "name": "التصحيح الإملائي",
+  "desc": "يقترح أقرب كلمة موجودة في الفهرس عند الخطأ في الكتابة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "4 ساعات",
+  "size": "+150 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:64"
+  ],
+  "implemented": "full",
+  "engine": "correctWord"
+ },
+ {
+  "id": "AI-213",
+  "name": "البحث بالحروف الناقصة",
+  "desc": "يطابق أجزاء الكلمات بتقنية N-gram",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+4 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:65"
+  ],
+  "implemented": "full",
+  "engine": "ngram/suggest"
+ },
+ {
+  "id": "AI-214",
+  "name": "الإكمال التلقائي",
+  "desc": "يقترح كلمات وعناوين من الفهرس أثناء الكتابة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+1.8 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:66"
+  ],
+  "implemented": "full",
+  "engine": "suggest"
+ },
+ {
+  "id": "AI-215",
+  "name": "ترتيب BM25",
+  "desc": "يرتب النتائج حسب تكرار الكلمات وندرتها وطول المقطع",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "4 ساعات",
+  "size": "+90 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:67"
+  ],
+  "implemented": "full",
+  "engine": "scoreDoc BM25"
+ },
+ {
+  "id": "AI-216",
+  "name": "إعادة ترتيب النتائج",
+  "desc": "نموذج صغير يوازن تطابق العنوان والقسم والعبارة وطول النص",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+120 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:68"
+  ],
+  "implemented": "partial",
+  "engine": "title/section boost"
+ },
+ {
+  "id": "AI-217",
+  "name": "البحث بالعبارة والقرب",
+  "desc": "يفضل المقاطع التي تظهر فيها كلمات السؤال متجاورة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "3 ساعات",
+  "size": "+70 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:69"
+  ],
+  "implemented": "full",
+  "engine": "proximityScore"
+ },
+ {
+  "id": "AI-218",
+  "name": "توسيع الاستعلام",
+  "desc": "يضيف كلمات مرتبطة مستخرجة من ظهورها المشترك داخل المحتوى",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "يومين",
+  "size": "+3.5 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:70"
+  ],
+  "implemented": "partial",
+  "engine": "SYNONYMS"
+ },
+ {
+  "id": "AI-219",
+  "name": "فهم نوع السؤال",
+  "desc": "يميز أسئلة من ومتى وأين وكم ويوجه البحث لنوع المقطع المناسب",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+200 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:71"
+  ],
+  "implemented": "full",
+  "engine": "understand.qtype"
+ },
+ {
+  "id": "AI-220",
+  "name": "استخراج الكيانات",
+  "desc": "يتعرف على الأشخاص والأماكن والأزمنة الموجودة في المحتوى",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يومين",
+  "size": "+1.2 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:72"
+  ],
+  "implemented": "partial",
+  "engine": "entityProfile"
+ },
+ {
+  "id": "AI-221",
+  "name": "ربط الكيان بمواضعه",
+  "desc": "يجمع كل المواضع المرتبطة بشخص أو مكان واحد",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "يوم",
+  "size": "+900 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:73"
+  ],
+  "implemented": "full",
+  "engine": "entityProfile"
+ },
+ {
+  "id": "AI-222",
+  "name": "حل الضمائر",
+  "desc": "يفهم أن «هو» أو «هي» في سؤال المتابعة يقصد آخر كيان مذكور",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "5 ساعات",
+  "size": "+100 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:74"
+  ],
+  "implemented": "full",
+  "engine": "resolveFollowUp"
+ },
+ {
+  "id": "AI-223",
+  "name": "ذاكرة سياق المحادثة",
+  "desc": "يحتفظ محليًا بموضوع الأسئلة السابقة لتحسين المتابعة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "4 ساعات",
+  "size": "+80 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:75"
+  ],
+  "implemented": "full",
+  "engine": "ask + ctx"
+ },
+ {
+  "id": "AI-224",
+  "name": "درجة الثقة",
+  "desc": "يعرض قوة تطابق الإجابة مع السؤال",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "3 ساعات",
+  "size": "+50 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:76"
+  ],
+  "implemented": "full",
+  "engine": "confidence"
+ },
+ {
+  "id": "AI-225",
+  "name": "الرفض عند غياب الدليل",
+  "desc": "يقول «غير مذكور» بدل تخمين إجابة غير موجودة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "ساعتين",
+  "size": "+40 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:77"
+  ],
+  "implemented": "full",
+  "engine": "answer غير مذكور"
+ },
+ {
+  "id": "AI-226",
+  "name": "شرح سبب الإجابة",
+  "desc": "يبرز كلمات المطابقة ويعرض مصدر المقطع",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "3 ساعات",
+  "size": "+60 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:78"
+  ],
+  "implemented": "full",
+  "engine": "bestPassage.why"
+ },
+ {
+  "id": "AI-227",
+  "name": "الإجابة القصيرة الحرفية",
+  "desc": "يعرض أقصر مقطع كافٍ من المحتوى مع زر للتفاصيل",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "5 ساعات",
+  "size": "+110 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:79"
+  ],
+  "implemented": "full",
+  "engine": "bestPassage"
+ },
+ {
+  "id": "AI-228",
+  "name": "التلخيص الاستخراجي",
+  "desc": "يختار الجمل الحرفية الأعلى صلة دون إعادة صياغة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "يوم",
+  "size": "+180 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:80"
+  ],
+  "implemented": "full",
+  "engine": "summarize"
+ },
+ {
+  "id": "AI-229",
+  "name": "البحث الدلالي المضغوط",
+  "desc": "متجهات 32 بُعدًا بصيغة int8 لكل عنصر من عناصر الفهرس",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "متجهات دلالية لكل المحتوى",
+  "priority": 1,
+  "effort": "3 أيام",
+  "size": "+6.4 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:81"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-230",
+  "name": "البحث التقريبي السريع",
+  "desc": "يقسم المتجهات مجموعات ليناسب ذاكرة 3 جيجا",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يومين",
+  "size": "+700 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:82"
+  ],
+  "implemented": "full",
+  "engine": "search + ngram"
+ },
+ {
+  "id": "AI-231",
+  "name": "العناصر المشابهة",
+  "desc": "يعرض أقرب المقاطع معنى للمقطع الحالي",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "يومين",
+  "size": "+6.6 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:83"
+  ],
+  "implemented": "full",
+  "engine": "related"
+ },
+ {
+  "id": "AI-232",
+  "name": "تجميع المواضيع",
+  "desc": "يجمع العناصر المتقاربة في مجموعات موضوعية تلقائيًا",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "يومين",
+  "size": "+2 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:84"
+  ],
+  "implemented": "partial",
+  "engine": "topicClusters"
+ },
+ {
+  "id": "AI-233",
+  "name": "التصنيف التلقائي",
+  "desc": "مصنف Naive Bayes يحدد قسم التطبيق المناسب للسؤال",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+600 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:85"
+  ],
+  "implemented": "full",
+  "engine": "classify"
+ },
+ {
+  "id": "AI-234",
+  "name": "الوسوم التلقائية",
+  "desc": "يستخرج كلمات مفتاحية لكل عنصر من نصه نفسه",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+2.8 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:86"
+  ],
+  "implemented": "full",
+  "engine": "autoTags"
+ },
+ {
+  "id": "AI-235",
+  "name": "كشف النصوص المتشابهة",
+  "desc": "بصمات MinHash لاكتشاف التكرار والتقارب بين المقاطع",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+1.6 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:87"
+  ],
+  "implemented": "full",
+  "engine": "duplicates"
+ },
+ {
+  "id": "AI-236",
+  "name": "البحث العكسي عن اقتباس",
+  "desc": "تلصق نصًا فيجد موضعه ومصدره داخل التطبيق",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "6 ساعات",
+  "size": "+300 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:88"
+  ],
+  "implemented": "full",
+  "engine": "quoteCheck"
+ },
+ {
+  "id": "AI-237",
+  "name": "التحقق من نسبة الاقتباس",
+  "desc": "يقارن النص المنسوب بالمصدر الموجود داخل المحتوى فقط",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+250 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:89"
+  ],
+  "implemented": "full",
+  "engine": "quoteCheck.coverage"
+ },
+ {
+  "id": "AI-238",
+  "name": "مقارنة مقطعين",
+  "desc": "يعرض الفروق بين نصين أو روايتين كلمة بكلمة دون ترجيح",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "5 ساعات",
+  "size": "+140 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:90"
+  ],
+  "implemented": "full",
+  "engine": "compare"
+ },
+ {
+  "id": "AI-239",
+  "name": "الخط الزمني التلقائي",
+  "desc": "يرتب الأحداث المؤرخة في المحتوى من الأقدم للأحدث",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "يومين",
+  "size": "+800 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:91"
+  ],
+  "implemented": "full",
+  "engine": "timeline"
+ },
+ {
+  "id": "AI-240",
+  "name": "البحث بالتاريخ للذكاء",
+  "desc": "يفهم التاريخ الهجري والميلادي ويحول بينهما للبحث",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "4 ساعات",
+  "size": "+90 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:92"
+  ],
+  "implemented": "full",
+  "engine": "hijri/hijriToGreg"
+ },
+ {
+  "id": "AI-241",
+  "name": "خريطة العلاقات",
+  "desc": "يربط الأشخاص والأماكن التي تظهر معًا في المحتوى",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يومين",
+  "size": "+2.2 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:93"
+  ],
+  "implemented": "full",
+  "engine": "graph"
+ },
+ {
+  "id": "AI-242",
+  "name": "استخراج القوائم",
+  "desc": "يحول الأسماء والأماكن والأرقام داخل مقطع إلى جدول",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "6 ساعات",
+  "size": "+160 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:94"
+  ],
+  "implemented": "full",
+  "engine": "extractLists"
+ },
+ {
+  "id": "AI-243",
+  "name": "البحث بالعامية",
+  "desc": "قاموس صغير يحول كلمات عامية مصرية إلى مقابلها الفصيح للبحث",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+450 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:95"
+  ],
+  "implemented": "full",
+  "engine": "DIALECT"
+ },
+ {
+  "id": "AI-244",
+  "name": "البحث بالأسماء الإنجليزية",
+  "desc": "يطابق أسماء المحتوى المكتوبة بحروف إنجليزية",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+700 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:96"
+  ],
+  "implemented": "full",
+  "engine": "englishLookup"
+ },
+ {
+  "id": "AI-245",
+  "name": "البحث برقم مرجعي",
+  "desc": "يفهم رقم الآية أو الحديث أو الصفحة وينتقل إليه مباشرة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "3 ساعات",
+  "size": "+70 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:97"
+  ],
+  "implemented": "full",
+  "engine": "referenceSearch"
+ },
+ {
+  "id": "AI-246",
+  "name": "الفلاتر الذكية",
+  "desc": "يستخرج القسم والمصدر والعصر والشخص من صياغة السؤال",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "5 ساعات",
+  "size": "+130 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:98"
+  ],
+  "implemented": "full",
+  "engine": "typeHint+filters"
+ },
+ {
+  "id": "AI-247",
+  "name": "أسئلة مقترحة من العناوين",
+  "desc": "يبني أسئلة بقوالب ثابتة من عناوين موجودة فقط",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+500 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:99"
+  ],
+  "implemented": "full",
+  "engine": "suggestQuestions"
+ },
+ {
+  "id": "AI-248",
+  "name": "اقتراح أسئلة متابعة",
+  "desc": "يقترح أسئلة مرتبطة بروابط الموضوع الحالي",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+350 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:100"
+  ],
+  "implemented": "full",
+  "engine": "suggestQuestions"
+ },
+ {
+  "id": "AI-249",
+  "name": "توصيات حسب القراءة",
+  "desc": "يقترح مقاطع بناءً على تاريخ قراءتك المحلي دون إرسال بيانات",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+120 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:101"
+  ],
+  "implemented": "partial",
+  "engine": "dailyCards"
+ },
+ {
+  "id": "AI-250",
+  "name": "التعلم من النقرات",
+  "desc": "يعيد ترتيب النتائج حسب النتائج التي تختارها عادة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "6 ساعات",
+  "size": "+90 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:102"
+  ],
+  "implemented": "full",
+  "engine": "searchPersonalized"
+ },
+ {
+  "id": "AI-251",
+  "name": "خطة تعلم متدرجة",
+  "desc": "ترتب مقاطع موجودة من القصير والسهل إلى الأطول",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+200 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:103"
+  ],
+  "implemented": "full",
+  "engine": "learningPath"
+ },
+ {
+  "id": "AI-252",
+  "name": "تقدير الصعوبة ووقت القراءة",
+  "desc": "يحسبهما من طول الجمل وندرة الكلمات",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "3 ساعات",
+  "size": "+60 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:104"
+  ],
+  "implemented": "full",
+  "engine": "difficulty"
+ },
+ {
+  "id": "AI-253",
+  "name": "فهرسة الملاحظات والمفضلة",
+  "desc": "يبحث فيها ويربطها تلقائيًا بمواضيع التطبيق",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+180 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:105"
+  ],
+  "implemented": "full",
+  "engine": "notesIndex"
+ },
+ {
+  "id": "AI-254",
+  "name": "بطاقات المراجعة المتباعدة",
+  "desc": "يجدول مراجعة المقاطع التي اخترتها بنظام SRS",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+220 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:106"
+  ],
+  "implemented": "full",
+  "engine": "srs.grade"
+ },
+ {
+  "id": "AI-255",
+  "name": "اختبار إكمال الفراغ",
+  "desc": "يحذف كلمة من نص حرفي ويصحح إجابتك",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "6 ساعات",
+  "size": "+160 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:107"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion fill"
+ },
+ {
+  "id": "AI-256",
+  "name": "اختبار اختيار من متعدد",
+  "desc": "إجابته من النص ومشتتاته من نفس القسم",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+240 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:108"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion mcq"
+ },
+ {
+  "id": "AI-257",
+  "name": "التسميع الكتابي",
+  "desc": "يقارن كتابتك بالنص الحرفي ويحدد موضع كل خطأ",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "5 ساعات",
+  "size": "+130 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:109"
+  ],
+  "implemented": "full",
+  "engine": "diffMark"
+ },
+ {
+  "id": "AI-258",
+  "name": "تحليل نقاط الضعف",
+  "desc": "يركز المراجعة على المواضيع التي تخطئ فيها كثيرًا",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "6 ساعات",
+  "size": "+110 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:110"
+  ],
+  "implemented": "full",
+  "engine": "weakSpots"
+ },
+ {
+  "id": "AI-259",
+  "name": "خطة حفظ مقسمة",
+  "desc": "تقسم نصًا موجودًا إلى أجزاء صغيرة بمراجعة متراكمة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+170 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:111"
+  ],
+  "implemented": "full",
+  "engine": "memorizationPlan"
+ },
+ {
+  "id": "AI-260",
+  "name": "روتين حسب الوقت",
+  "desc": "يعرض أقسامًا موجودة مناسبة للصباح أو المساء حسب اختيارك",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "4 ساعات",
+  "size": "+80 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:112"
+  ],
+  "implemented": "full",
+  "engine": "routineByTime"
+ },
+ {
+  "id": "AI-261",
+  "name": "الاقتراح حسب حالتك",
+  "desc": "تختار شعورك فيقترح قسمًا موجودًا دون ادعاء علاج أو حكم ديني",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "5 ساعات",
+  "size": "+100 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:113"
+  ],
+  "implemented": "full",
+  "engine": "moodSuggest"
+ },
+ {
+  "id": "AI-262",
+  "name": "الإدخال الصوتي بمحرك الجهاز",
+  "desc": "يحول كلامك إلى نص ثم يبحث في المحتوى أوفلاين",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "4 ساعات",
+  "size": "+60 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:114"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-263",
+  "name": "قراءة الإجابة بصوت الجهاز",
+  "desc": "ينطق المقطع الحرفي بمحرك TTS العربي في الهاتف",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "3 ساعات",
+  "size": "+50 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:115"
+  ],
+  "implemented": "full",
+  "engine": "speak TTS"
+ },
+ {
+  "id": "AI-264",
+  "name": "ضغط الفهرس",
+  "desc": "ضغط Delta وVarint لتقليل حجم بيانات البحث",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يومين",
+  "size": "يوفر حوالي 10 ميجابايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:116"
+  ],
+  "implemented": "partial",
+  "engine": "flat Int32Array postings"
+ },
+ {
+  "id": "AI-265",
+  "name": "تحميل الفهرس على أجزاء",
+  "desc": "فتح أجزاء الفهرس عند الحاجة بتقنية mmap ليناسب 32 بت",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يوم",
+  "size": "+140 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:117"
+  ],
+  "implemented": "full",
+  "engine": "buildIndexAsync + loadIndex"
+ },
+ {
+  "id": "AI-266",
+  "name": "ذاكرة الاستعلامات المتكررة",
+  "desc": "تخزين مؤقت LRU بحد صغير لنتائج فورية",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "3 ساعات",
+  "size": "+70 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:118"
+  ],
+  "implemented": "full",
+  "engine": "tfCache + postRange"
+ },
+ {
+  "id": "AI-267",
+  "name": "وضع الجهاز الضعيف",
+  "desc": "يوقف البحث الدلالي ويبقي البحث الحرفي السريع عند ضغط الذاكرة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "4 ساعات",
+  "size": "+60 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:119"
+  ],
+  "implemented": "full",
+  "engine": "setLite"
+ },
+ {
+  "id": "AI-268",
+  "name": "التحديث التفاضلي للذكاء",
+  "desc": "ينزل فروق الفهرس والمتجهات فقط بدل إعادة تنزيلها كاملة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "يومين",
+  "size": "+300 كيلوبايت",
+  "status": "unknown",
+  "sources": [
+   "catalog:120"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-269",
+  "name": "عين القارئ",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:1"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-270",
+  "name": "حوّل الدرس لكروت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:2"
+  ],
+  "implemented": "full",
+  "engine": "splitToCards"
+ },
+ {
+  "id": "AI-271",
+  "name": "قطّع الكتاب لكروت",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:3"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-272",
+  "name": "مشتتات من نفس الموضوع",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:4"
+  ],
+  "implemented": "full",
+  "engine": "distractors"
+ },
+ {
+  "id": "AI-273",
+  "name": "شبكة الجذور",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:5"
+  ],
+  "implemented": "full",
+  "engine": "rootNetwork"
+ },
+ {
+  "id": "AI-274",
+  "name": "قاموس عامية ← فصحى",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:6"
+  ],
+  "implemented": "full",
+  "engine": "DIALECT"
+ },
+ {
+  "id": "AI-275",
+  "name": "تشكيل تلقائي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:7"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-276",
+  "name": "صيّاد التكرار",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:8"
+  ],
+  "implemented": "full",
+  "engine": "duplicates"
+ },
+ {
+  "id": "AI-277",
+  "name": "تنظيم تلقائي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:9"
+  ],
+  "implemented": "full",
+  "engine": "classify"
+ },
+ {
+  "id": "AI-278",
+  "name": "مصنّف السؤال",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:10"
+  ],
+  "implemented": "full",
+  "engine": "classifyQuestion"
+ },
+ {
+  "id": "AI-279",
+  "name": "تعلّم من دوساتك",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:11"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-280",
+  "name": "خطة السؤال المركب",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:12"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-281",
+  "name": "قيّم الكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:13"
+  ],
+  "implemented": "full",
+  "engine": "rateCard"
+ },
+ {
+  "id": "AI-282",
+  "name": "الفجوة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:14"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-283",
+  "name": "صحّح كتابتك",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:15"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-284",
+  "name": "صح ولا غلط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:16"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion tf"
+ },
+ {
+  "id": "AI-285",
+  "name": "سؤال من كرتين",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:17"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-286",
+  "name": "اعكس الكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:18"
+  ],
+  "implemented": "full",
+  "engine": "reverseCard"
+ },
+ {
+  "id": "AI-287",
+  "name": "كشف التعارض",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:19"
+  ],
+  "implemented": "full",
+  "engine": "numberConflicts"
+ },
+ {
+  "id": "AI-288",
+  "name": "وحّد الأسماء",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:20"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-289",
+  "name": "طابِق الآية",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:21"
+  ],
+  "implemented": "full",
+  "engine": "quoteCheck"
+ },
+ {
+  "id": "AI-290",
+  "name": "بيانات المصدر",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:22"
+  ],
+  "implemented": "full",
+  "engine": "answer.source"
+ },
+ {
+  "id": "AI-291",
+  "name": "وحّد التاريخ",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:23"
+  ],
+  "implemented": "full",
+  "engine": "hijri"
+ },
+ {
+  "id": "AI-292",
+  "name": "دور بالرقم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:24"
+  ],
+  "implemented": "full",
+  "engine": "referenceSearch"
+ },
+ {
+  "id": "AI-293",
+  "name": "دور بالتاريخ",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:25"
+  ],
+  "implemented": "full",
+  "engine": "searchAdvanced(from,to)"
+ },
+ {
+  "id": "AI-294",
+  "name": "ترجم الكارت",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:26"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-295",
+  "name": "علّم الكلمات الصعبة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:27"
+  ],
+  "implemented": "full",
+  "engine": "hardWords"
+ },
+ {
+  "id": "AI-296",
+  "name": "رتّب القسم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:28"
+  ],
+  "implemented": "full",
+  "engine": "orderSection"
+ },
+ {
+  "id": "AI-297",
+  "name": "ابدأ من هنا",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:29"
+  ],
+  "implemented": "full",
+  "engine": "startHere"
+ },
+ {
+  "id": "AI-298",
+  "name": "كارت في القسم الغلط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:30"
+  ],
+  "implemented": "full",
+  "engine": "wrongSection"
+ },
+ {
+  "id": "AI-299",
+  "name": "اسأل ليه",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:31"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-300",
+  "name": "سمّع لي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:32"
+  ],
+  "implemented": "full",
+  "engine": "diffMark"
+ },
+ {
+  "id": "AI-301",
+  "name": "اقرا خطي",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:33"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-302",
+  "name": "علامة الحساسية",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:34"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-303",
+  "name": "قسّم لدروس",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:35"
+  ],
+  "implemented": "full",
+  "engine": "splitLessons"
+ },
+ {
+  "id": "AI-304",
+  "name": "وحّد الصياغة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:36"
+  ],
+  "implemented": "full",
+  "engine": "termVariants"
+ },
+ {
+  "id": "AI-305",
+  "name": "كلمات مفتاحية",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:37"
+  ],
+  "implemented": "full",
+  "engine": "autoTags"
+ },
+ {
+  "id": "AI-306",
+  "name": "حاسبة الورد",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:38"
+  ],
+  "implemented": "full",
+  "engine": "wirdCalculator"
+ },
+ {
+  "id": "AI-307",
+  "name": "رتّب النتايج",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:39"
+  ],
+  "implemented": "full",
+  "engine": "BM25 ranking"
+ },
+ {
+  "id": "AI-308",
+  "name": "صحّح المصطلحات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:40"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-309",
+  "name": "رتّب الأحداث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:41"
+  ],
+  "implemented": "full",
+  "engine": "timeline"
+ },
+ {
+  "id": "AI-310",
+  "name": "سؤال توصيل",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:42"
+  ],
+  "implemented": "full",
+  "engine": "matchingExercise"
+ },
+ {
+  "id": "AI-311",
+  "name": "مين قال",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:43"
+  ],
+  "implemented": "full",
+  "engine": "whoSaid"
+ },
+ {
+  "id": "AI-312",
+  "name": "خمن الكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:44"
+  ],
+  "implemented": "full",
+  "engine": "guessCard"
+ },
+ {
+  "id": "AI-313",
+  "name": "خرايط الحكايات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:45"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-314",
+  "name": "أسئلة من الأرقام",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:47"
+  ],
+  "implemented": "full",
+  "engine": "numbersQuestions"
+ },
+ {
+  "id": "AI-315",
+  "name": "الإسناد",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:48"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-316",
+  "name": "شجرة الرواة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:49"
+  ],
+  "implemented": "full",
+  "engine": "narratorTree"
+ },
+ {
+  "id": "AI-317",
+  "name": "علاقة الناس",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:50"
+  ],
+  "implemented": "full",
+  "engine": "peopleRelations"
+ },
+ {
+  "id": "AI-318",
+  "name": "وسوم الأحكام",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:51"
+  ],
+  "implemented": "full",
+  "engine": "rulingTags"
+ },
+ {
+  "id": "AI-319",
+  "name": "جوه حاجة معينة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:52"
+  ],
+  "implemented": "full",
+  "engine": "searchAdvanced(section)"
+ },
+ {
+  "id": "AI-320",
+  "name": "بحث بذاكرة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:53"
+  ],
+  "implemented": "partial",
+  "engine": "history"
+ },
+ {
+  "id": "AI-321",
+  "name": "اقتراح على مزاج قراءتك",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:54"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-322",
+  "name": "أخطائي المتكررة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:55"
+  ],
+  "implemented": "partial",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-323",
+  "name": "ملخص الأسبوع",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:56"
+  ],
+  "implemented": "partial",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-324",
+  "name": "اشرح لطفل",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:57"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-325",
+  "name": "مثال من حياتك",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:58"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-326",
+  "name": "نحويًا",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:59"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-327",
+  "name": "محتاج صورة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:60"
+  ],
+  "implemented": "full",
+  "engine": "needsImage"
+ },
+ {
+  "id": "AI-328",
+  "name": "توقّع سؤالك الجاي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:61"
+  ],
+  "implemented": "full",
+  "engine": "predictNextQuery"
+ },
+ {
+  "id": "AI-329",
+  "name": "بصمة النص",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:62"
+  ],
+  "implemented": "full",
+  "engine": "textFingerprint"
+ },
+ {
+  "id": "AI-330",
+  "name": "وحّد المقادير",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:63"
+  ],
+  "implemented": "full",
+  "engine": "unitVariants"
+ },
+ {
+  "id": "AI-331",
+  "name": "لمين الكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:64"
+  ],
+  "implemented": "full",
+  "engine": "cardOwner"
+ },
+ {
+  "id": "AI-332",
+  "name": "صح ولا فكرة غلط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:65"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-333",
+  "name": "تشابه الأسماء",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:66"
+  ],
+  "implemented": "full",
+  "engine": "similarNames"
+ },
+ {
+  "id": "AI-334",
+  "name": "كنية لاسم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:67"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-335",
+  "name": "حروف مكسورة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:68"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-336",
+  "name": "كروت ناقصة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:69"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-337",
+  "name": "رأي ولا معلومة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:70"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-338",
+  "name": "إسرائيليات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:71"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-339",
+  "name": "أسئلة مش لاقية إجابة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:72"
+  ],
+  "implemented": "full",
+  "engine": "unansweredLog"
+ },
+ {
+  "id": "AI-340",
+  "name": "خطبة من الكروت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:73"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-341",
+  "name": "الغريب",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:74"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-342",
+  "name": "تاريخ مش مطابق",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:75"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-343",
+  "name": "اسألني أوضح",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:76"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-344",
+  "name": "اكتب بحروف إنجليزي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:77"
+  ],
+  "implemented": "full",
+  "engine": "toLatin"
+ },
+ {
+  "id": "AI-345",
+  "name": "الأهم الأول",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:78"
+  ],
+  "implemented": "full",
+  "engine": "ranking"
+ },
+ {
+  "id": "AI-346",
+  "name": "كلمة ليها أكتر من معنى",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:79"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-347",
+  "name": "حوّل سؤالك لكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:80"
+  ],
+  "implemented": "partial",
+  "engine": "understand"
+ },
+ {
+  "id": "AI-348",
+  "name": "الحشو",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:81"
+  ],
+  "implemented": "full",
+  "engine": "padding"
+ },
+ {
+  "id": "AI-349",
+  "name": "وقت الكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:82"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-350",
+  "name": "كلمة ومعناها",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:83"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-351",
+  "name": "هات مثال من القرآن",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:84"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-352",
+  "name": "الكروت اللي بتفشل فيها",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:85"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-353",
+  "name": "اختصارات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:86"
+  ],
+  "implemented": "full",
+  "engine": "expandAbbr"
+ },
+ {
+  "id": "AI-354",
+  "name": "فهرس الأعلام",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:87"
+  ],
+  "implemented": "full",
+  "engine": "entities"
+ },
+ {
+  "id": "AI-355",
+  "name": "جدول مقارنة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:88"
+  ],
+  "implemented": "full",
+  "engine": "compare"
+ },
+ {
+  "id": "AI-356",
+  "name": "آية بالمعنى",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:89"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-357",
+  "name": "ثقة المصدر",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:90"
+  ],
+  "implemented": "full",
+  "engine": "confidence"
+ },
+ {
+  "id": "AI-358",
+  "name": "تعميم خاطئ",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:166"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-359",
+  "name": "ملف الشخص",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:167"
+  ],
+  "implemented": "full",
+  "engine": "entityProfile"
+ },
+ {
+  "id": "AI-360",
+  "name": "ملف المكان",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:168"
+  ],
+  "implemented": "full",
+  "engine": "entityProfile"
+ },
+ {
+  "id": "AI-361",
+  "name": "كروت بتتلخبط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:169"
+  ],
+  "implemented": "full",
+  "engine": "duplicates"
+ },
+ {
+  "id": "AI-362",
+  "name": "متأكد؟",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:170"
+  ],
+  "implemented": "full",
+  "engine": "confidence"
+ },
+ {
+  "id": "AI-363",
+  "name": "كام سؤال للإتقان",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:171"
+  ],
+  "implemented": "partial",
+  "engine": "srs"
+ },
+ {
+  "id": "AI-364",
+  "name": "مبالغات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:172"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-365",
+  "name": "موديل التشابه",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:173"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-366",
+  "name": "تكميم الموديلات",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:174"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-367",
+  "name": "عدد التكرار",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:175"
+  ],
+  "implemented": "full",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-368",
+  "name": "عنوان للكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:176"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-369",
+  "name": "أقسام متشابهة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:177"
+  ],
+  "implemented": "full",
+  "engine": "similarSections"
+ },
+ {
+  "id": "AI-370",
+  "name": "لوحة الجودة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:178"
+  ],
+  "implemented": "full",
+  "engine": "quality"
+ },
+ {
+  "id": "AI-371",
+  "name": "الأسئلة الموثوقة الأول",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:179"
+  ],
+  "implemented": "full",
+  "engine": "confidence"
+ },
+ {
+  "id": "AI-372",
+  "name": "كلمة أجنبية",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:180"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-373",
+  "name": "كارت مخلوط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:181"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-374",
+  "name": "صوت بموديل",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:182"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-375",
+  "name": "OCR بديل",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:183"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-376",
+  "name": "فهرس معكوس",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:184"
+  ],
+  "implemented": "full",
+  "engine": "buildIndex"
+ },
+ {
+  "id": "AI-377",
+  "name": "حسابات جاهزة",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:185"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-378",
+  "name": "فهرس مقسّم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:186"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-379",
+  "name": "كاش نتايج البحث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:187"
+  ],
+  "implemented": "full",
+  "engine": "tfCache"
+ },
+ {
+  "id": "AI-380",
+  "name": "تحميل تدريجي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:188"
+  ],
+  "implemented": "partial",
+  "engine": "onProgress"
+ },
+ {
+  "id": "AI-381",
+  "name": "ضغط الداتا",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:189"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-382",
+  "name": "كل التقيل بره",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:190"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-383",
+  "name": "تلميح",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:191"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-384",
+  "name": "إجابة مش في الكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:192"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-385",
+  "name": "سؤال مش سؤال",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:193"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-386",
+  "name": "صعوبة على مقاسك",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:194"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-387",
+  "name": "اسألني بصوت",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:195"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-388",
+  "name": "إيه اللي اتغير",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:196"
+  ],
+  "implemented": "full",
+  "engine": "diffDatasets"
+ },
+ {
+  "id": "AI-389",
+  "name": "التحديث الذكي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:197"
+  ],
+  "implemented": "partial",
+  "engine": "diffDatasets"
+ },
+ {
+  "id": "AI-390",
+  "name": "تنسيق مكسور",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:198"
+  ],
+  "implemented": "partial",
+  "engine": "brokenItems"
+ },
+ {
+  "id": "AI-391",
+  "name": "رموز غريبة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:199"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-392",
+  "name": "آيات مش مرتبة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:200"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-393",
+  "name": "قول بلا قائل",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:201"
+  ],
+  "implemented": "partial",
+  "engine": "missingSource"
+ },
+ {
+  "id": "AI-394",
+  "name": "اسم بلا معنى",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:202"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-395",
+  "name": "ترتيب الأذكار",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:203"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-396",
+  "name": "عدّاد التكرار",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:204"
+  ],
+  "implemented": "full",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-397",
+  "name": "جمل طويلة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:205"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-398",
+  "name": "موديل NER خفيف",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:206"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-399",
+  "name": "موديل تلخيص صغير",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:207"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-400",
+  "name": "موديل ترجمة",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:208"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-401",
+  "name": "موديل إجابة أسئلة",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:209"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-402",
+  "name": "تحويل كلام مكمّم",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:210"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-403",
+  "name": "سؤال موقف",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:211"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-404",
+  "name": "أسئلة ثابتة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:212"
+  ],
+  "implemented": "full",
+  "engine": "nativeQuiz (بنك التطبيق)"
+ },
+ {
+  "id": "AI-405",
+  "name": "إجابتين صح",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:213"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-406",
+  "name": "عتبة تتعلم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:214"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-407",
+  "name": "طابور المراجعة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:215"
+  ],
+  "implemented": "full",
+  "engine": "srs"
+ },
+ {
+  "id": "AI-408",
+  "name": "ناسخ ومنسوخ",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:216"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-409",
+  "name": "حمّل اللي جاي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:217"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-410",
+  "name": "اسم كتاب غلط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:218"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-411",
+  "name": "رقم صفحة غلط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:219"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-412",
+  "name": "شكل الاستشهاد",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:220"
+  ],
+  "implemented": "full",
+  "engine": "source line"
+ },
+ {
+  "id": "AI-413",
+  "name": "مراجع القسم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:221"
+  ],
+  "implemented": "full",
+  "engine": "coverage"
+ },
+ {
+  "id": "AI-414",
+  "name": "اقتباس طويل",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:222"
+  ],
+  "implemented": "full",
+  "engine": "longQuotes"
+ },
+ {
+  "id": "AI-415",
+  "name": "تنوع القسم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:223"
+  ],
+  "implemented": "partial",
+  "engine": "quality"
+ },
+ {
+  "id": "AI-416",
+  "name": "بداية واحدة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:224"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-417",
+  "name": "عناوين مكررة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:225"
+  ],
+  "implemented": "full",
+  "engine": "duplicates"
+ },
+ {
+  "id": "AI-418",
+  "name": "اختبرني في اللي أنا مختاره",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:226"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-419",
+  "name": "اختبرني في مصدر",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:227"
+  ],
+  "implemented": "partial",
+  "engine": "type filter"
+ },
+ {
+  "id": "AI-420",
+  "name": "اختبار أحداث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:228"
+  ],
+  "implemented": "full",
+  "engine": "eventQuiz"
+ },
+ {
+  "id": "AI-421",
+  "name": "ضغط المتجهات",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:229"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-422",
+  "name": "كاش الأسئلة الشائعة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:230"
+  ],
+  "implemented": "full",
+  "engine": "tfCache"
+ },
+ {
+  "id": "AI-423",
+  "name": "نزّل الموديل لما تحتاجه",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:231"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-424",
+  "name": "هيشتغل ولا لأ",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:232"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-425",
+  "name": "عداد الرام",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:233"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-426",
+  "name": "تسريع",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:234"
+  ],
+  "implemented": "full",
+  "engine": "setLite"
+ },
+ {
+  "id": "AI-427",
+  "name": "نص الحكم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:235"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-428",
+  "name": "إلخ",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:236"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-429",
+  "name": "الأول والأكبر",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:237"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-430",
+  "name": "رتّب الكلمات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:238"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-431",
+  "name": "سؤال بره المحتوى",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:239"
+  ],
+  "implemented": "full",
+  "engine": "غير مذكور"
+ },
+ {
+  "id": "AI-432",
+  "name": "كمّل الاختبار",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:240"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-433",
+  "name": "أسئلة من القصة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:241"
+  ],
+  "implemented": "partial",
+  "engine": "makeQuestion"
+ },
+ {
+  "id": "AI-434",
+  "name": "صفات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:242"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-435",
+  "name": "فهرس الصوت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:243"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-436",
+  "name": "استكمال التنزيل",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:244"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-437",
+  "name": "الصوت مش مطابق",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:245"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-438",
+  "name": "صوت مكرر",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:246"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-439",
+  "name": "صوت أخف",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:247"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-440",
+  "name": "تكفير",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:248"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-441",
+  "name": "موضوع",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:249"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-442",
+  "name": "دوّر من غير تشكيل",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:250"
+  ],
+  "implemented": "full",
+  "engine": "normalize"
+ },
+ {
+  "id": "AI-443",
+  "name": "تشكيل بموديل",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:251"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-444",
+  "name": "صحح إجابتي بالعامية",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:252"
+  ],
+  "implemented": "partial",
+  "engine": "checkAnswer"
+ },
+ {
+  "id": "AI-445",
+  "name": "اكتب الحديث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:253"
+  ],
+  "implemented": "full",
+  "engine": "diffMark"
+ },
+ {
+  "id": "AI-446",
+  "name": "صعّب عليا بالتدريج",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:254"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-447",
+  "name": "إيه اللي اتغير في الكارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:255"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-448",
+  "name": "سجل قرارات التوليد",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:256"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-449",
+  "name": "مراجعة عشوائية",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:257"
+  ],
+  "implemented": "partial",
+  "engine": "srs"
+ },
+ {
+  "id": "AI-450",
+  "name": "مقارنة بين التطبيقين",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:258"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-451",
+  "name": "نقل التقدم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:259"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-452",
+  "name": "اقتراح دمج الأقسام",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:260"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-453",
+  "name": "جيران كل كارت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:261"
+  ],
+  "implemented": "full",
+  "engine": "related"
+ },
+ {
+  "id": "AI-454",
+  "name": "مصفوفة مقسمة",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:262"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-455",
+  "name": "تضمين العنوان",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:263"
+  ],
+  "implemented": "full",
+  "engine": "title boost"
+ },
+ {
+  "id": "AI-456",
+  "name": "بحث مخلوط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:264"
+  ],
+  "implemented": "full",
+  "engine": "search"
+ },
+ {
+  "id": "AI-457",
+  "name": "اختبار البحث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:265"
+  ],
+  "implemented": "partial",
+  "engine": "indexChecksum"
+ },
+ {
+  "id": "AI-458",
+  "name": "وسّع أو ضيّق",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:266"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-459",
+  "name": "صياغات الحديث",
+  "desc": "",
+  "type": "online_key",
+  "bucket": 2,
+  "why": "يحتاج مفتاح Gemini",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:267"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-460",
+  "name": "نوع الحديث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:268"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-461",
+  "name": "درجة السند آليًا (مرفوضة — خطر)",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:269"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-462",
+  "name": "انقل تقدمك بملف",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:270"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-463",
+  "name": "نسخة احتياطية مضغوطة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:271"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-464",
+  "name": "صدّر الكروت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:272"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-465",
+  "name": "استورد كروت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:273"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-466",
+  "name": "تقرير بعد الاختبار",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:274"
+  ],
+  "implemented": "partial",
+  "engine": "stats"
+ },
+ {
+  "id": "AI-467",
+  "name": "توقع النتيجة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:275"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-468",
+  "name": "كمّل الفراغ في القرآن",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:276"
+  ],
+  "implemented": "full",
+  "engine": "makeQuestion fill"
+ },
+ {
+  "id": "AI-469",
+  "name": "قسم كامل صوتي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:277"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-470",
+  "name": "تضمين الجمل",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:278"
+  ],
+  "implemented": "full",
+  "engine": "proximityScore"
+ },
+ {
+  "id": "AI-471",
+  "name": "مشغّل موديلات",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:279"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-472",
+  "name": "حكم من آية",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:280"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-473",
+  "name": "مواضع السجدة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:281"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-474",
+  "name": "الجزء والحزب",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:282"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-475",
+  "name": "خريطة السور",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:283"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-476",
+  "name": "ترتيب النزول",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:284"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-477",
+  "name": "مكي ولا مدني",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:285"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-478",
+  "name": "حروف مقطعة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:286"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-479",
+  "name": "أمثال القرآن",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:287"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-480",
+  "name": "قصص القرآن",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:288"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-481",
+  "name": "تشبيهات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:289"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-482",
+  "name": "كلمات مقلوبة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:290"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-483",
+  "name": "حفظ مؤقت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:291"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-484",
+  "name": "تخمين",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:292"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-485",
+  "name": "بيتخطى",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:293"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-486",
+  "name": "كام ساعة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:294"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-487",
+  "name": "خطة إصلاح",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:295"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-488",
+  "name": "تتبع الإصلاح",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:296"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-489",
+  "name": "دعاء مولّد (مرفوضة — الأدعية توقيفية)",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:297"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-490",
+  "name": "APK مقسّم",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:298"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-491",
+  "name": "نسخة ٣٢ بت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:299"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-492",
+  "name": "موارد أخف",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:300"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-493",
+  "name": "قاعدة بحث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:301"
+  ],
+  "implemented": "full",
+  "engine": "search"
+ },
+ {
+  "id": "AI-494",
+  "name": "خيوط بين الكروت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:302"
+  ],
+  "implemented": "full",
+  "engine": "related"
+ },
+ {
+  "id": "AI-495",
+  "name": "أسئلة النفي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:303"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-496",
+  "name": "نفي مضاعف",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:304"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-497",
+  "name": "استثناءات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:305"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-498",
+  "name": "أسئلة الشروط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:306"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-499",
+  "name": "أركان وشروط",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:307"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-500",
+  "name": "أركان ناقصة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:308"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-501",
+  "name": "عنوان مش مطابق",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:309"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-502",
+  "name": "وسم الموضوع",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:310"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-503",
+  "name": "خطوات مرقمة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:311"
+  ],
+  "implemented": "full",
+  "engine": "steps"
+ },
+ {
+  "id": "AI-504",
+  "name": "قايمة تحقق",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:312"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-505",
+  "name": "تحذيرات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:313"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-506",
+  "name": "أمر ونهي",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:314"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-507",
+  "name": "تنوع الأسئلة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:315"
+  ],
+  "implemented": "partial",
+  "engine": "makeQuestion"
+ },
+ {
+  "id": "AI-508",
+  "name": "شرح على مراحل",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:316"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-509",
+  "name": "فهم ولا حفظ",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:317"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-510",
+  "name": "صحح السؤال",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:318"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-511",
+  "name": "صوت من مقاطع (مرفوضة)",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:319"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-512",
+  "name": "أي موديل أحسن",
+  "desc": "",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "محتاج موديل/متجهات على الجهاز",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:320"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-513",
+  "name": "البطارية",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:321"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-514",
+  "name": "نص مقلوب",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:322"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-515",
+  "name": "رموز الصلاة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:323"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-516",
+  "name": "كلمات ممنوعة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:324"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-517",
+  "name": "ليه ظهرت",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:325"
+  ],
+  "implemented": "full",
+  "engine": "why"
+ },
+ {
+  "id": "AI-518",
+  "name": "نزّل على الواي فاي",
+  "desc": "",
+  "type": "rejected",
+  "bucket": 0,
+  "why": "مرفوض صراحة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "rejected",
+  "sources": [
+   "batch:326"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-519",
+  "name": "كام ميجا",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:327"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-520",
+  "name": "حد المساحة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:328"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-521",
+  "name": "امسح اللي مش مستخدم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:329"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-522",
+  "name": "مش مؤكد",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:330"
+  ],
+  "implemented": "partial",
+  "engine": "confidence"
+ },
+ {
+  "id": "AI-523",
+  "name": "حديث بلا رقم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:331"
+  ],
+  "implemented": "full",
+  "engine": "missingSource"
+ },
+ {
+  "id": "AI-524",
+  "name": "آية بلا رقم",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:332"
+  ],
+  "implemented": "full",
+  "engine": "missingSource"
+ },
+ {
+  "id": "AI-525",
+  "name": "عامية في النص",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:333"
+  ],
+  "implemented": "full",
+  "engine": "colloquialIn"
+ },
+ {
+  "id": "AI-526",
+  "name": "اختبار الآيات",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:334"
+  ],
+  "implemented": "partial",
+  "engine": "type filter"
+ },
+ {
+  "id": "AI-527",
+  "name": "اختبار الأحاديث",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:335"
+  ],
+  "implemented": "partial",
+  "engine": "type filter"
+ },
+ {
+  "id": "AI-528",
+  "name": "اختبار بفلتر",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:336"
+  ],
+  "implemented": "full",
+  "engine": "opts.type/section"
+ },
+ {
+  "id": "AI-529",
+  "name": "متوسط الطول",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:337"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-530",
+  "name": "دوّر بقايمة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "done",
+  "sources": [
+   "batch:338"
+  ],
+  "implemented": "full",
+  "engine": "searchList"
+ },
+ {
+  "id": "AI-531",
+  "name": "أثر الفكرة",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "todo",
+  "sources": [
+   "batch:339"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-532",
+  "name": "المرشحين",
+  "desc": "",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "partial",
+  "sources": [
+   "batch:340"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-533",
+  "name": "اسأل بلغتك",
+  "desc": "تكتب سؤالك بالعامية وهو يطلعلك الكروت اللي بتجاوب عليه",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:1"
+  ],
+  "implemented": "full",
+  "engine": "DIALECT+search"
+ },
+ {
+  "id": "AI-534",
+  "name": "بحث بالمعنى مش بالكلمة",
+  "desc": "تدور «الصبر على الفقر» يطلعلك حتى لو مكتوب «الفقير يصبر»",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:2"
+  ],
+  "implemented": "partial",
+  "engine": "SYNONYMS"
+ },
+ {
+  "id": "AI-535",
+  "name": "علّمني",
+  "desc": "يشرح الموضوع خطوة خطوة بدل ما يرمي عليك ٥٠ كارت مرة واحدة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:3"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-536",
+  "name": "اختبرني على اللي قريته",
+  "desc": "أسئلة بتتولد من آخر حاجة فتحتها بس",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:4"
+  ],
+  "implemented": "full",
+  "engine": "quizFromRecent"
+ },
+ {
+  "id": "AI-537",
+  "name": "مستواي",
+  "desc": "يصعّب أو يسهّل على حسب إجاباتك",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:5"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-538",
+  "name": "اللي نسيتُه",
+  "desc": "يرجعلك الكروت اللي عدت عليها ومثبتتش فيها",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:6"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-539",
+  "name": "اكتب اللي فهمته",
+  "desc": "تكتب بكلامك وهو يقولك صح ولا ناقص إيه",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:7"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-540",
+  "name": "اسأل بصوتك",
+  "desc": "تتكلم وهو يبحث",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:8"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-541",
+  "name": "اسمعني",
+  "desc": "يقرأ الكارت بصوت بدل ما تقرا",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:9"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-542",
+  "name": "لخّصلي",
+  "desc": "قصة النبي في ٥ نقط فوق بعض",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:10"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-543",
+  "name": "وصّلني",
+  "desc": "«إيه علاقة الصبر بالشكر؟» يوريك الكروت اللي بينهم رابط",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:11"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-544",
+  "name": "خريطة الموضوع",
+  "desc": "كل حاجة عن موضوع واحد في شاشة واحدة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:12"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-545",
+  "name": "امتحن نفسك في دقيقة",
+  "desc": "٥ أسئلة سريعة وقت الفراغ",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:13"
+  ],
+  "implemented": "full",
+  "engine": "quickSession"
+ },
+ {
+  "id": "AI-546",
+  "name": "صحّحلي",
+  "desc": "يلاقي الغلطات والتكرار في المحتوى نفسه",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:14"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-547",
+  "name": "ترتيب ذكي",
+  "desc": "يرتب الأقسام حسب اللي إنت بتحبه",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:15"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-548",
+  "name": "افتكرلي",
+  "desc": "«فكرني بموضوع الصبر» يرجعهولك بعد يومين",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:16"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-549",
+  "name": "قارن",
+  "desc": "«إيه الفرق بين التوكل والتواكل؟» يطلع الفرق في سطرين",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:17"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-550",
+  "name": "اسأل عن كلمة",
+  "desc": "تدوس أي كلمة غريبة يطلعلك كل الكروت اللي بتشرحها",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:18"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-551",
+  "name": "حكاية من كروت",
+  "desc": "يجمع كروت في حكاية متصلة تتقرا مرة واحدة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:19"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-552",
+  "name": "اسألني أنا",
+  "desc": "يسألك سؤال ويستنى إجابتك ويقولك الصح",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "list20:20"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-553",
+  "name": "يفهم الغلط",
+  "desc": "تكتب موسا ولا يوسف ولا ملك الموت بأي طريقة يفهم قصدك",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:1"
+  ],
+  "implemented": "full",
+  "engine": "correctWord"
+ },
+ {
+  "id": "AI-554",
+  "name": "يفهم العامية",
+  "desc": "تكتب عايز قصة عن الصبر، زعلان، خايف، عايز دعاء رزق، يجيب كروت وآيات وأحاديث تناسب كلامك من قاموس كلمات صغير جوه التطبيق",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:2"
+  ],
+  "implemented": "full",
+  "engine": "DIALECT"
+ },
+ {
+  "id": "AI-555",
+  "name": "أسئلة جاهزة",
+  "desc": "أزرار تحت الشات مين هو ملك الموت، إيه قصة يوسف، دعاء للهم، آية عن الصبر، تدوس يشتغل على طول",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:3"
+  ],
+  "implemented": "full",
+  "engine": "suggestQuestions"
+ },
+ {
+  "id": "AI-556",
+  "name": "اقتراح وانت بتكتب",
+  "desc": "تكتب أول حرفين يقترح أسماء أنبياء وملائكة وأماكن ومواضيع من بيانات التطبيق",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:4"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-557",
+  "name": "يكمل على كلامك",
+  "desc": "تسأل مين هو يوسف، وبعدها تقول وأخواته عملوا إيه، يفهم إنك لسه بتتكلم عن يوسف من آخر سؤال",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:5"
+  ],
+  "implemented": "partial",
+  "engine": "history"
+ },
+ {
+  "id": "AI-558",
+  "name": "فلتر في الشات",
+  "desc": "تقوله آيات بس، أحاديث بس، قصص بس، أدعية بس، يرتب النتايج كده",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:6"
+  ],
+  "implemented": "full",
+  "engine": "typeHint"
+ },
+ {
+  "id": "AI-559",
+  "name": "مصدر كل نتيجة",
+  "desc": "تحت كل كارت سورة وآية أو كتاب حديث ورقمه ودرجته، تدوس يفتح الكارت كامل",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:7"
+  ],
+  "implemented": "full",
+  "engine": "answer source"
+ },
+ {
+  "id": "AI-560",
+  "name": "مش لاقي؟ يقترح",
+  "desc": "لو مالقاش يقولك أقرب كلمات لقاها ويقترح أسئلة شبه سؤالك بدل ما يقول مفيش ويسكت",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:8"
+  ],
+  "implemented": "full",
+  "engine": "nearest+suggested"
+ },
+ {
+  "id": "AI-561",
+  "name": "سجل أسئلتك",
+  "desc": "أسئلتك اللي سألتها قبل كده محفوظة عندك، تدوس عليها ترجع لنفس النتايج",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:9"
+  ],
+  "implemented": "full",
+  "engine": "UI سجل الشات"
+ },
+ {
+  "id": "AI-562",
+  "name": "المفضلة من الشات",
+  "desc": "قلب على أي نتيجة تتحفظ في قصصي",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:10"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-563",
+  "name": "اسأل من أي شاشة",
+  "desc": "زرار شات صغير في كل قسم وكل كارت، يسأل عن اللي إنت فاتحه دلوقتي",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:11"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-564",
+  "name": "أسئلة بعد كل قصة",
+  "desc": "الشات يقترح ٣ أسئلة من القصة اللي لسه قاريها",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:12"
+  ],
+  "implemented": "full",
+  "engine": "suggestQuestions"
+ },
+ {
+  "id": "AI-565",
+  "name": "اختبرني من الشات",
+  "desc": "تقوله اختبرني في موسى يجيب أسئلة موسى واحدة واحدة ويقولك درجتك",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:13"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-566",
+  "name": "لخصلي من الشات",
+  "desc": "تقوله لخص قصة يوسف يجيب ملخص ٥ سطور من كروت يوسف",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:14"
+  ],
+  "implemented": "full",
+  "engine": "summarize"
+ },
+ {
+  "id": "AI-567",
+  "name": "قارن من الشات",
+  "desc": "تقوله قارن موسى وعيسى يفتح صفحة المقارنة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 1,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:15"
+  ],
+  "implemented": "full",
+  "engine": "compare"
+ },
+ {
+  "id": "AI-568",
+  "name": "دعاء على حسب حالتي",
+  "desc": "تقوله أنا مهموم، أنا مريض، أنا عايز رزق، يجيب دعاء وآية وقصة من كلمات مفتاحية محفوظة",
+  "type": "offline",
+  "bucket": 1,
+  "why": "",
+  "priority": 2,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:16"
+  ],
+  "implemented": "no",
+  "engine": ""
+ },
+ {
+  "id": "AI-569",
+  "name": "من غير ما يفتي",
+  "desc": "لو سألت سؤال فقهي يرجع كروت الفقه والمذاهب اللي في التطبيق بس، ومايكتبش إجابة من عنده",
+  "type": "impossible",
+  "bucket": 3,
+  "why": "فتوى مولّدة مرفوضة",
+  "priority": 3,
+  "effort": "",
+  "size": "",
+  "status": "unknown",
+  "sources": [
+   "chatlist:17"
+  ],
+  "implemented": "full",
+  "engine": "answer من المحتوى بس"
+ }
+]
