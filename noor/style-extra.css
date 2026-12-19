@@ -1,0 +1,59 @@
+/* إضافات على ستايل الواجهة الأساسي — تخصيصًا للمجموعات اللي ضفتها (feat_cats)
+   وكمان ضبط طبقات الشاشات فوق أي بوب-أب. */
+
+.ftcats { display: block; }
+
+.ftcatsearch { margin: 4px 0 10px; }
+
+.ftcatsec { margin-bottom: 6px; }
+
+.ftcathead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 8px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: linear-gradient(100deg, var(--acc), color-mix(in srgb, var(--acc) 62%, #000));
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .16);
+  cursor: pointer;
+  user-select: none;
+}
+.ftcathead::after {
+  content: "›";
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: .85;
+  transform: rotate(90deg);
+  transition: transform .15s ease;
+}
+.ftcatsec[data-open="0"] .ftcathead::after { transform: rotate(0deg); }
+.ftcathead .ftpill {
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  font-weight: 800;
+}
+
+.ftcatgrid { margin: 0 0 10px; }
+
+/* الشبكة الأم بتاعة المربعات تبقى عمود واحد بعد التجميع
+   عشان كل مجموعة تاخد صف كامل، والمربعات جواها هي اللي تبقى عمودين */
+#ftgrid[data-grouped="1"] { display: block; }
+#ftgrid[data-grouped="1"] .ftcatgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (min-width: 600px) {
+  #ftgrid[data-grouped="1"] .ftcatgrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* الشاشات الطبقية فوق أي بوب-أب أو بانر */
+.ftov { z-index: 900; }
+
+/* البانر السفلي (قصة اليوم) يفضل تحت الشاشات */
+.fthint[style*="position:fixed"] { z-index: 700 !important; }

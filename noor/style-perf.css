@@ -1,0 +1,17 @@
+/* تحسين أداء: إلغاء الظلال والأنيميشن التقيل، وحركة بسيطة بس */
+* {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.tile, .ftrow, .ftcard, .ftbtn, .card, .stcard {
+  transition: background-color 0.12s linear, border-color 0.12s linear !important;
+}
+.tile:active, .ftbtn:active {
+  transform: none !important;
+  opacity: 0.92;
+}
+body, button, input, textarea, select {
+  font-family: var(--font, "Noto Naskh Arabic", "Amiri", system-ui, sans-serif) !important;
+}

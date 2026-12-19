@@ -1,0 +1,254 @@
+/* نور الإيمان — التنسيق الأساسي. RTL، فاتح/ليلي، خفيف على موبايل ٣ جيجا. */
+
+:root {
+  --bg: #f6f3ea;
+  --bg2: #efe9db;
+  --panel: #ffffff;
+  --ink: #1d2b25;
+  --ink2: #5b6b62;
+  --line: #e2dccd;
+  --brand: #0b3d33;
+  --brand2: #12574a;
+  --gold: #b98a2e;
+  --gold2: #e2c069;
+  --ok: #1f7a4d;
+  --warn: #a8412c;
+  --radius: 16px;
+  --shadow: 0 2px 8px rgba(11, 61, 51, .10);
+  --shadow2: 0 6px 18px rgba(11, 61, 51, .16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1512;
+    --bg2: #0e1d19;
+    --panel: #12241f;
+    --ink: #eef3ee;
+    --ink2: #9fb3a8;
+    --line: #1e3831;
+    --brand: #103f34;
+    --brand2: #1a5c4b;
+    --gold: #d9b45b;
+    --gold2: #f0d894;
+    --shadow: 0 2px 8px rgba(0, 0, 0, .45);
+    --shadow2: 0 8px 22px rgba(0, 0, 0, .55);
+  }
+}
+
+html[data-theme="dark"] {
+  --bg: #0a1512; --bg2: #0e1d19; --panel: #12241f; --ink: #eef3ee; --ink2: #9fb3a8;
+  --line: #1e3831; --brand: #103f34; --brand2: #1a5c4b; --gold: #d9b45b; --gold2: #f0d894;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .45); --shadow2: 0 8px 22px rgba(0, 0, 0, .55);
+}
+
+html[data-theme="light"] {
+  --bg: #f6f3ea; --bg2: #efe9db; --panel: #ffffff; --ink: #1d2b25; --ink2: #5b6b62;
+  --line: #e2dccd; --brand: #0b3d33; --brand2: #12574a; --gold: #b98a2e; --gold2: #e2c069;
+  --shadow: 0 2px 8px rgba(11, 61, 51, .10); --shadow2: 0 6px 18px rgba(11, 61, 51, .16);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Cairo", Tahoma, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background:
+    radial-gradient(1200px 400px at 100% 0%, rgba(185, 138, 46, .10), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(11, 61, 51, .10), transparent 60%),
+    var(--bg);
+  padding-bottom: 24px;
+}
+
+/* ===== الهيدر ===== */
+#topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, var(--brand2), var(--brand));
+  color: #fff;
+  box-shadow: var(--shadow2);
+  border-bottom: 2px solid var(--gold);
+}
+#topbar h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+#backBtn {
+  border: 0; background: rgba(255, 255, 255, .14); color: #fff;
+  width: 38px; height: 38px; border-radius: 12px; font-size: 22px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+#backBtn.hidden { display: none; }
+
+#view { padding: 14px 14px 40px; }
+
+/* ===== المربعات ===== */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.tile {
+  position: relative;
+  display: block; width: 100%;
+  padding: 14px 12px 12px;
+  background: linear-gradient(160deg, var(--panel), var(--bg2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: inherit; font-weight: 700; font-size: 15px;
+  text-align: right; cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  overflow: hidden;
+}
+.tile::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: .9;
+}
+.tile:active { transform: scale(.975); box-shadow: var(--shadow2); }
+.tile small { display: block; margin-top: 4px; font-weight: 400; font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+
+/* ===== مجموعات الرئيسية ===== */
+.ftcats { display: block; }
+.ftcatsec { margin-bottom: 8px; }
+.ftcathead {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; margin: 6px 0;
+  background: linear-gradient(90deg, var(--brand), var(--brand2));
+  color: #fff; border-radius: 12px; font-weight: 700; font-size: 15px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.ftcathead .ftpill { background: rgba(255, 255, 255, .18); color: #fff; }
+.ftcatgrid { margin-bottom: 6px; }
+
+/* ===== الأزرار ===== */
+.ftbtn, button.btn, .sobtn, .o7btn, .mtbtn, .shbtn, .stbtn, .gxbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 14px; margin: 4px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--panel), var(--bg2));
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 14px;
+  box-shadow: var(--shadow); cursor: pointer;
+}
+.ftbtn:active, .sobtn:active { transform: scale(.97); }
+.ftbtn.on, .ftpill.on { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #2b1f05; border-color: var(--gold); }
+
+.ftpill {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  background: rgba(185, 138, 46, .16); color: var(--gold);
+  font-size: 12px; font-weight: 700; vertical-align: middle;
+}
+
+/* ===== الحقول ===== */
+.ftin, .soinput, input[type="text"], input[type="search"], textarea, select {
+  width: 100%; padding: 11px 13px; margin: 6px 0;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px;
+  font: inherit; font-size: 15px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .04);
+}
+.ftin:focus, .soinput:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ===== الشاشات الطبقية ===== */
+.ftov {
+  position: fixed; inset: 0; z-index: 9000;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  animation: ftin .14s ease-out;
+}
+@keyframes ftin { from { opacity: .6; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.ftbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, var(--brand2), var(--brand));
+  color: #fff; border-bottom: 2px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+.ftback, .ftx {
+  border: 0; background: rgba(255, 255, 255, .14); color: #fff;
+  width: 38px; height: 38px; border-radius: 12px;
+  font-size: 22px; line-height: 1; flex: 0 0 auto;
+}
+.fttitle { flex: 1; font-weight: 700; font-size: 17px; text-align: center; }
+
+.ftbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px 48px; }
+
+/* ===== الكروت والصفوف ===== */
+.ftcard, .socard, .o7card, .mtcard, .stcard, .shcard, .ng25-card, .of16card, .gxcard {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin: 10px 0;
+}
+.ftcard { border-right: 3px solid var(--gold); }
+
+.ftlist { display: block; }
+.ftrow, .soitem, .o7row, .mtrow, .strow, .shrow, .of16row {
+  display: block;
+  padding: 12px 13px;
+  margin: 8px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.ftrow:active { transform: scale(.99); }
+.ftrowt { font-weight: 700; font-size: 15.5px; line-height: 1.65; }
+.ftrows { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ftrows .ftbtn { flex: 1 1 auto; }
+
+.fthint, .somuted, .mtmuted, .stmuted, .shmuted, .o7mini, .ng25-muted, .of16muted {
+  color: var(--ink2); font-size: 13px; line-height: 1.7;
+}
+
+.ftsec, .mtmid, .stmid, .shmid {
+  margin: 16px 0 8px; font-weight: 700; color: var(--gold);
+  font-size: 14px; letter-spacing: .2px;
+}
+
+.ftq { font-weight: 700; font-size: 16.5px; line-height: 1.85; margin: 4px 0 8px; }
+.fta { font-size: 15.5px; line-height: 1.9; color: var(--ink); }
+.exp, .dsec {
+  margin-top: 10px; padding: 10px 12px;
+  background: rgba(185, 138, 46, .10);
+  border-right: 3px solid var(--gold);
+  border-radius: 10px; font-size: 14px; line-height: 1.85;
+}
+.ftov .ftcard + .fthint { margin-top: 8px; }
+
+/* ===== الشات ===== */
+.sorow { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.sotxt { flex: 1; line-height: 1.85; }
+.somid { font-weight: 700; color: var(--gold); }
+.sotag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(11, 61, 51, .10); color: var(--brand2); font-size: 11.5px; margin-inline-start: 6px; }
+.soempty { text-align: center; color: var(--ink2); padding: 24px 12px; }
+
+/* ===== عناصر عامة ===== */
+.bad { color: var(--warn); font-weight: 700; }
+.gxok { color: var(--ok); font-weight: 700; }
+.gxbad { color: var(--warn); font-weight: 700; }
+.hint { color: var(--ink2); font-size: 13px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tile.on { outline: 2px solid var(--gold); }
+
+/* ===== تحسينات للشاشات الضيقة ===== */
+@media (max-width: 340px) {
+  .grid { grid-template-columns: 1fr; }
+  #topbar h1 { font-size: 17px; }
+}
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  #view { max-width: 900px; margin: 0 auto; }
+}
