@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 29,
+"v": 30,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8168,8 +8168,8 @@
 {
 "path": "data/read/241_g_tales_akhlaq.js",
 "kind": "js",
-"bytes": 348408,
-"sha256": "8fe8738ddfd219e71185f46dcf1445e46b90c079ff75a6b96dd2855105ab0860",
+"bytes": 385252,
+"sha256": "422ac080e8647bac63dcead08f54eb69e73075b152732799f6bb817dfa75d06c",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/241_g_tales_akhlaq.js"
 },
 {
