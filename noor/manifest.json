@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 32,
+"v": 33,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -862,7 +862,8 @@
 "data/read/239_g_more24.js",
 "data/read/240_g_master.js",
 "data/read/241_g_tales_akhlaq.js",
-"data/read/242_g_sunan.js"
+"data/read/242_g_sunan.js",
+"data/read/243_g_nabi.js"
 ],
 "files": [
 {
@@ -8176,8 +8177,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 10105,
-"sha256": "8c7ceb07eb71be626104711b152b21b9d37ca236b15982badc9f0acedeb46ec7",
+"bytes": 10132,
+"sha256": "33a4644c69ce993d7b1681e6a9f6b670c6d1b35551655ab74796e67aa0cb3cd6",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
@@ -8186,6 +8187,13 @@
 "bytes": 97449,
 "sha256": "d71842db0b519fe69d4cdbc32bef042d95998bab981e4e58b3b12ff9517a344d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/242_g_sunan.js"
+},
+{
+"path": "data/read/243_g_nabi.js",
+"kind": "js",
+"bytes": 20789,
+"sha256": "401b2cf8820252fac7e529e728daf622da7bc75e715c752ca4e163bb8fafc2ac",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/243_g_nabi.js"
 }
 ]
 }
