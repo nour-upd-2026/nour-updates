@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 31,
+"v": 32,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8183,8 +8183,8 @@
 {
 "path": "data/read/242_g_sunan.js",
 "kind": "js",
-"bytes": 39467,
-"sha256": "fd683ce24cff6169afa87a724b20e46f653ac11c392d64fd4e3d318613fd3291",
+"bytes": 97449,
+"sha256": "d71842db0b519fe69d4cdbc32bef042d95998bab981e4e58b3b12ff9517a344d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/242_g_sunan.js"
 }
 ]
