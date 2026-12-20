@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 112,
+"v": 113,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -8940,15 +8940,15 @@
 {
 "path": "style-visual3.css",
 "kind": "ui",
-"bytes": 9040,
-"sha256": "9259928ff886d3e8f03d6f5a675b81a9359facbb88e5ed7b91f3858ca358fab7",
+"bytes": 10443,
+"sha256": "b70fd3a4b010cd4e3b31b5067b032ecfb918498066439715782436b1e29b2d68",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/style-visual3.css"
 },
 {
 "path": "feat_visual3.js",
 "kind": "ui",
-"bytes": 6962,
-"sha256": "0bdc759c711d6ce15db9da67400101d4c55b25a0106f496d6aadfb3f6809a737",
+"bytes": 8674,
+"sha256": "dfe4fc05fd1bfd1de1b890a0bde2326c3386849a2dae742f7aca87f71cde397c",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/feat_visual3.js"
 }
 ]
