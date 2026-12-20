@@ -59,7 +59,7 @@ body{padding-bottom:104px}
 
 /* 6) الشريط العلوي للشاشات: حد وظل يفصلوه عن المحتوى */
 .ftbar{border-bottom:1px solid var(--line);box-shadow:0 10px 24px -24px #000}
-.ftback,.ftx{
+body .ftov .ftbar .ftback,body .ftov .ftbar .ftx{
   width:38px;height:38px;border-radius:11px;
   background:rgba(255,255,255,.055);
   border:1px solid rgba(255,255,255,.07);
@@ -158,3 +158,34 @@ body[data-ftheme="light"] .ftin{background:#ffffff !important;color:#0e2118 !imp
 body[data-ftheme="light"] .ftov .nvact .ftbtn,body[data-ftheme="light"] .ftov .nvnav .ftbtn{background:#e8f4ee !important;color:#0a5c39 !important;border-color:#bcd9c9 !important}
 body[data-ftheme="light"] #aiFab{background:#0f7a4d !important;color:#ffffff !important}
 body[data-ftheme="light"] .tile::after{opacity:.75}
+
+/* 15) أشرطة شاشات الإحصائيات (st*) — كانت أزرارها بيضا ومخفية */
+body .stov .stbar .stback,body .stov .stbar .stx,body .stov .stback,body .stov .stx{
+  background:rgba(255,255,255,.06) !important;
+  border:1px solid rgba(255,255,255,.09) !important;
+  color:#e8f2ec !important;
+  width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;line-height:1;
+}
+body[data-ftheme="light"] .stov .stbar .stback,body[data-ftheme="light"] .stov .stbar .stx{
+  background:#eef4ef !important;border-color:#dbe3e8 !important;color:#0e2118 !important;
+}
+.stbar{border-bottom:1px solid var(--line)}
+
+/* 16) تنبيهات أسفل الشاشة: تاخد ألوان الثيم */
+body[data-ftheme="light"] .fthint[style*="position:fixed"]{
+  background:#ffffff !important;color:#0e2118 !important;border-color:#bcd9c9 !important;
+  box-shadow:0 10px 26px -18px rgba(0,0,0,.35) !important;
+}
+.fthint[style*="position:fixed"]{z-index:760 !important}
+
+/* 17) قوايم صغيرة (٣–٤ عناصر): كروت كبيرة مريحة بدل صفوف صغيرة في فراغ */
+.nvbig .ftrow,.nvbig .strow{
+  min-height:78px;
+  padding:14px 14px;
+  align-items:center;
+  font-size:16px;
+  border-radius:14px;
+}
+.nvbig .ftrowt{font-size:16.5px !important;font-weight:800 !important}
