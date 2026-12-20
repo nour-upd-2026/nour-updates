@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 105,
+"v": 106,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -1277,8 +1277,8 @@
 {
 "path": "data/read/046_g_fadail.js",
 "kind": "content",
-"bytes": 175207,
-"sha256": "37ccf07ba83362b44c41088b563d3f0c42b03b11cb2f86a737cc4146f09bd00a",
+"bytes": 175215,
+"sha256": "4e6f89c39cdda3aaf21146a55ed09863a9edcb12611194154c519b049841c92c",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/046_g_fadail.js"
 },
 {
@@ -8802,8 +8802,8 @@
 {
 "path": "data/read/1106_g_salah.js",
 "kind": "content",
-"bytes": 30394,
-"sha256": "ca247120ac990d94b7da08d525d031806d7bef365a7a25c38ae0690be244763f",
+"bytes": 30679,
+"sha256": "7c053379bce7f4cf0e0c7375855e230267c99a6dd8abbb26f38345c50dd9f324",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1106_g_salah.js"
 },
 {
