@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 108,
+"v": 109,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -951,7 +951,10 @@
 "data/read/1118_g_manaqib.js",
 "data/read/1119_g_maghazi.js",
 "data/read/1120_g_tafsir.js",
-"data/read/1121_g_fadail_quran.js"
+"data/read/1121_g_fadail_quran.js",
+"data/read/1122_g_taharah.js",
+"data/read/1123_g_adhan.js",
+"data/read/1124_g_masjid.js"
 ],
 "files": [
 {
@@ -1335,8 +1338,8 @@
 {
 "path": "data/read/054_g_jannah.js",
 "kind": "content",
-"bytes": 162252,
-"sha256": "375bd4f1c88c7a4f5f1d763e6005ebb6862153cf18f0d7c7d37788bc7b698663",
+"bytes": 168001,
+"sha256": "7d514eeb587caba586f31db4ab4dc581e75d88b8192c24118558ff9e5b2cf7a8",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/054_g_jannah.js"
 },
 {
@@ -8265,8 +8268,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 14337,
-"sha256": "41e113c7ab89b99a9dbe1d88992f63419c3cd4ff03093f6d41b3971a3c56cd72",
+"bytes": 14433,
+"sha256": "76e67710dce30d4b0881047f4f9cfd563ef837e152a9de32af03e9debaa08bb2",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
@@ -8321,8 +8324,8 @@
 {
 "path": "data/read/1087_g_dhikr.js",
 "kind": "content",
-"bytes": 28935,
-"sha256": "0a4e3ac463938331dacf1af15901a97b1d8a3e58c66c30bee9bd9a80d8b1a2e5",
+"bytes": 31687,
+"sha256": "5bdf91a421720887d038f973b1919bc7bd4b2f4d72283a1f1b985711de848f56",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1087_g_dhikr.js"
 },
 {
@@ -8804,8 +8807,8 @@
 {
 "path": "data/read/1106_g_salah.js",
 "kind": "content",
-"bytes": 30679,
-"sha256": "7c053379bce7f4cf0e0c7375855e230267c99a6dd8abbb26f38345c50dd9f324",
+"bytes": 117529,
+"sha256": "5e20a86d67d988dd5aee465b25f1ebfd4b2bbf8d253a0f12008ae6b97c94cbd4",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1106_g_salah.js"
 },
 {
@@ -8839,8 +8842,8 @@
 {
 "path": "data/read/1111_g_raqaiq_short.js",
 "kind": "content",
-"bytes": 86100,
-"sha256": "56720dcd49b2efdc1da662b50aea8f57648391188b5acc1d0e84de1a7681beb1",
+"bytes": 112141,
+"sha256": "57ff65013818937365b7d64053613dc40b5bafffb28b0953a6202da80a0624f0",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1111_g_raqaiq_short.js"
 },
 {
@@ -8912,6 +8915,27 @@
 "bytes": 10307,
 "sha256": "1af1c941c3e521ae2b4081d158a3dc24434ec136eb3f0de3bda914d22f6b1ea7",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1121_g_fadail_quran.js"
+},
+{
+"path": "data/read/1122_g_taharah.js",
+"kind": "content",
+"bytes": 21981,
+"sha256": "dccfa2e39ffdea0ffd318719d6753721d0f69d9a643fa8b1f31655825ee3e25a",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1122_g_taharah.js"
+},
+{
+"path": "data/read/1123_g_adhan.js",
+"kind": "content",
+"bytes": 15728,
+"sha256": "f05aec61e2eb06905ebd9323759e2708b5cfc44e06f315dd829a743ad2a05f32",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1123_g_adhan.js"
+},
+{
+"path": "data/read/1124_g_masjid.js",
+"kind": "content",
+"bytes": 32716,
+"sha256": "3001a3905069c9650d06a791fb5d4581ea6cfe2766ee3b31a73f40ff53bf3976",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1124_g_masjid.js"
 }
 ]
 }
