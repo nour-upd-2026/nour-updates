@@ -50,6 +50,22 @@
     } catch (e) {}
   }
 
+  /* ---------- 2) الوضع نهاري/ليلي ---------- */
+  var TKEY = 'nv.theme';
+  function themeGet() {
+    try { return localStorage.getItem(TKEY) || 'dark'; } catch (e) { return 'dark'; }
+  }
+  function themeApply(v) {
+    try { localStorage.setItem(TKEY, v); } catch (e) {}
+    var b = document.body;
+    b.className = ('' + b.className).replace(/\s*ftnight\b/g, '').trim();
+    document.documentElement.removeAttribute('data-ftnight');
+    b.setAttribute('data-ftheme', v);
+    var btn = document.querySelector('#nvQuick [data-q="mode"] span:last-child');
+    if (btn) btn.textContent = (v === 'light' ? 'نهاري' : 'ليلي');
+  }
+  function themeToggle() { themeApply(themeGet() === 'light' ? 'dark' : 'light'); }
+
   /* ---------- 3) نداء ميزة موجودة بالاسم ---------- */
   function runFeature(match) {
     var F = W.__FT_FEATURES || [];
@@ -75,7 +91,8 @@
       '<button data-q="search" type="button"><span class="nvi"></span><span>بحث</span></button>' +
       '<button data-q="fav" type="button"><span class="nvi"></span><span>المفضلة</span></button>' +
       '<button data-q="cont" type="button"><span class="nvi"></span><span>كمّل قراءة</span></button>' +
-      '<button data-q="azkar" type="button"><span class="nvi"></span><span>الأذكار</span></button>';
+      '<button data-q="azkar" type="button"><span class="nvi"></span><span>الأذكار</span></button>' +
+      '<button data-q="mode" type="button"><span class="nvi"></span><span>' + (themeGet() === 'light' ? 'نهاري' : 'ليلي') + '</span></button>';
     var search = host.querySelector('.ftcatsearch');
     if (search && search.nextSibling) host.insertBefore(box, search.nextSibling);
     else host.insertBefore(box, grid);
@@ -92,6 +109,7 @@
     box.querySelector('[data-q="cont"]').onclick = function () {
       runFeature(function (t) { return t.indexOf('مكتبة القرآن') >= 0; });
     };
+    box.querySelector('[data-q="mode"]').onclick = themeToggle;
     box.querySelector('[data-q="azkar"]').onclick = function () {
       runFeature(function (t) { return t === 'الأذكار'; }) ||
         runFeature(function (t) { return t.indexOf('أذكار') >= 0; });
@@ -120,6 +138,7 @@
 
   /* ---------- تشغيل ---------- */
   function boot() {
+    try { themeApply(themeGet()); } catch (e) {}
     fixBold(document.body);
     quickBar();
     screenState();
