@@ -42,7 +42,7 @@
   function toggleFav(k) { var f = store('fav') || {}; if (f[k]) delete f[k]; else f[k] = 1; store('fav', f); }
 
   function cardRow(c, onOpen) {
-    var row = el('<div class="ftrow"><div class="ftrowt">' + esc(c.t) + '</div><div class="fthint">' + esc(String(c.b || '').slice(0, 90)) + '…</div></div>');
+    var row = el('<div class="ftrow"><div class="ftrowt">' + esc(c.t) + '</div><div class="fthint">' + esc(String(c.b || '').replace(/\*\*/g, '').slice(0, 90)) + '…</div>' + (c.src ? '<div class="fthint nvsrc">' + esc(c.src) + '</div>' : '') + '</div>');
     row.onclick = onOpen;
     return row;
   }
@@ -61,7 +61,7 @@
       v.appendChild(body);
       if (c.src) v.appendChild(el('<div class="fthint">المصدر: ' + esc(c.src) + '</div>'));
       var k = favKey(g, s, i);
-      var bar = el('<div class="ftrows"></div>');
+      var bar = el('<div class="ftrows nvact"></div>');
       var bFav = el('<button class="ftbtn' + (isFav(k) ? ' on' : '') + '">' + (isFav(k) ? '★ في المفضلة' : '☆ مفضلة') + '</button>');
       bFav.onclick = function () { toggleFav(k); bFav.className = 'ftbtn' + (isFav(k) ? ' on' : ''); bFav.textContent = isFav(k) ? '★ في المفضلة' : '☆ مفضلة'; };
       var bCopy = el('<button class="ftbtn">نسخ</button>');
@@ -78,7 +78,7 @@
       };
       bar.appendChild(bFav); bar.appendChild(bCopy); bar.appendChild(bShare);
       v.appendChild(bar);
-      var nav = el('<div class="ftrows"></div>');
+      var nav = el('<div class="ftrows nvnav"></div>');
       if (i > 0) { var p = el('<button class="ftbtn">‹ السابق</button>'); p.onclick = function () { closeTop(); openCard(g, s, i - 1); }; nav.appendChild(p); }
       if (i < s.cards.length - 1) { var n = el('<button class="ftbtn">التالي ›</button>'); n.onclick = function () { closeTop(); openCard(g, s, i + 1); }; nav.appendChild(n); }
       v.appendChild(nav);
@@ -88,6 +88,8 @@
   }
 
   function openSection(g, s) {
+    /* قسم فيه كارت أو اتنين: الدخول على الكارت مباشرة أوضح من قايمة سطر واحد */
+    if ((s.cards || []).length && (s.cards || []).length <= 2) { openCard(g, s, 0); return; }
     screen(s.name, function (v) {
       v.appendChild(el('<div class="fthint">' + ar((s.cards || []).length) + ' كارت · ' + esc(g.name) + '</div>'));
       var list = el('<div class="ftlist"></div>');
