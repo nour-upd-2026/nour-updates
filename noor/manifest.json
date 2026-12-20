@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 107,
+"v": 108,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -1335,8 +1335,8 @@
 {
 "path": "data/read/054_g_jannah.js",
 "kind": "content",
-"bytes": 161550,
-"sha256": "8308df2feaa8970f391c8d6d0855923b73a42537ea1c2ed04b41f4807bd690ba",
+"bytes": 162252,
+"sha256": "375bd4f1c88c7a4f5f1d763e6005ebb6862153cf18f0d7c7d37788bc7b698663",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/054_g_jannah.js"
 },
 {
