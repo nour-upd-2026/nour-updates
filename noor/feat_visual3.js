@@ -155,6 +155,7 @@
   function contrastGuard() {
     try {
       var bodies = document.querySelectorAll('.ftov .ftbody, .stov .stbody');
+      var aiRoots = document.querySelectorAll('.ai-app');
       for (var i = 0; i < bodies.length; i++) {
         var kids = bodies[i].children;
         for (var j = 0; j < kids.length && j < 24; j++) {
@@ -172,6 +173,101 @@
             e.setAttribute('data-nvfix', '1');
           }
         }
+      }
+      for (var a = 0; a < aiRoots.length; a++) {
+        var all = aiRoots[a].querySelectorAll('*');
+        for (var k = 0; k < all.length && k < 160; k++) {
+          var el2 = all[k];
+          if (el2.getAttribute('data-nvfix') === '1') continue;
+          var c2 = getComputedStyle(el2);
+          var b2 = c2.backgroundColor.match(/[\\d.]+/g);
+          if (!b2 || b2.length < 3 || +b2[3] === 0) continue;
+          var l2 = (0.299 * +b2[0] + 0.587 * +b2[1] + 0.114 * +b2[2]) / 255;
+          var f2 = c2.color.match(/[\\d.]+/g);
+          if (!f2) continue;
+          var fl2 = (0.299 * +f2[0] + 0.587 * +f2[1] + 0.114 * +f2[2]) / 255;
+          if (l2 > 0.72 && fl2 > 0.72) {
+            el2.style.color = '#1b1b1b';
+            el2.setAttribute('data-nvfix', '1');
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 8) شاشة الذكاء الاصطناعي: رسالة صريحة لو مفيش نت ---------- */
+  function aiGuard() {
+    try {
+      var ov = document.querySelector('.aiov');
+      if (!ov) return;
+      var body = ov.querySelector('.ftbody');
+      if (!body) return;
+      var off = (navigator.onLine === false);
+      var note = body.querySelector('.nv-ainet');
+      var app = body.querySelector('.ai-app');
+      if (app) app.style.display = off ? 'none' : '';
+      if (!off) { if (note) note.remove(); return; }
+      if (note) return;
+      var d = document.createElement('div');
+      d.className = 'nv-ainet';
+      d.innerHTML = '<b>الذكاء الاصطناعي محتاج إنترنت</b>' +
+        '<div>الشات مش بيشتغل من غير نت. باقي التطبيق كله — القراية والألعاب والأذكار — شغال أوفلاين عادي.</div>' +
+        '<button type="button">جرّب تاني</button>';
+      d.querySelector('button').onclick = function () {
+        if (navigator.onLine === false) { d.classList.add('nv-shake'); setTimeout(function () { d.classList.remove('nv-shake'); }, 450); return; }
+        d.remove(); aiGuard();
+      };
+      body.insertBefore(d, body.firstChild);
+      window.addEventListener('online', function () { try { d.remove(); } catch (e) {} });
+    } catch (e) {}
+  }
+
+  /* ---------- 9) اقتراحات بحث في الشاشة الفاضية ---------- */
+  var TERMS = ['الصبر', 'يوسف', 'الأذكار', 'الصلاة', 'الجنة', 'التوبة', 'الدعاء', 'الوالدين'];
+  function searchChips() {
+    try {
+      var bodies = document.querySelectorAll('.ftov .ftbody');
+      for (var i = 0; i < bodies.length; i++) {
+        var b = bodies[i];
+        if (b.querySelector('.nvchips')) continue;
+        var ins = b.querySelectorAll('input.ftin, input.search, input[type="search"]');
+        if (ins.length !== 1) continue;
+        var ph = String(ins[0].getAttribute('placeholder') || '');
+        if (!/بحث|دوّر|اكتب|ابحث/.test(ph)) continue;
+        var rows = b.querySelectorAll('.ftrow, .ftcard, .ftpick, .ftlist');
+        if (rows.length) continue;
+        var box = document.createElement('div');
+        box.className = 'nvchips';
+        box.innerHTML = '<div class="nvchips-t">جرّب تدور على:</div>';
+        TERMS.forEach(function (t) {
+          var c = document.createElement('button');
+          c.type = 'button';
+          c.textContent = t;
+          c.onclick = function () {
+            ins[0].value = t;
+            ['input', 'keyup', 'change', 'search'].forEach(function (ev) {
+              try { ins[0].dispatchEvent(new Event(ev, { bubbles: true })); } catch (e) {}
+            });
+            ins[0].focus();
+          };
+          box.appendChild(c);
+        });
+        b.appendChild(box);
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 10) تذييل مفيد تحت القوايم القصيرة ---------- */
+  function bigListTip() {
+    try {
+      var lists = document.querySelectorAll('.nvbig');
+      for (var i = 0; i < lists.length; i++) {
+        var l = lists[i];
+        if (l.querySelector('.nvtip')) continue;
+        var d = document.createElement('div');
+        d.className = 'nvtip';
+        d.textContent = 'كل ده بيشتغل من غير نت — اختار وابدأ.';
+        l.appendChild(d);
       }
     } catch (e) {}
   }
@@ -191,7 +287,10 @@
           quickBar();
           screenState();
           bigLists();
+          bigListTip();
           contrastGuard();
+          aiGuard();
+          searchChips();
         }, 160);
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
@@ -202,7 +301,10 @@
       quickBar();
       screenState();
       bigLists();
+      bigListTip();
       contrastGuard();
+      aiGuard();
+      searchChips();
       if (++n > 40) clearInterval(iv);
     }, 900);
   }
