@@ -136,6 +136,45 @@
     } catch (err) {}
   }
 
+
+  /* ---------- 6) قوايم صغيرة تبقى كروت كبيرة ---------- */
+  function bigLists() {
+    try {
+      var lists = document.querySelectorAll('.ftov .ftlist, .stov .stlist, .ftov .ftbody, .stov .stbody');
+      for (var i = 0; i < lists.length; i++) {
+        var n = 0, kids = lists[i].children;
+        for (var j = 0; j < kids.length; j++) {
+          if (kids[j].classList && (kids[j].classList.contains('ftrow') || kids[j].classList.contains('strow'))) n++;
+        }
+        if (n > 0 && n <= 4) lists[i].classList.add('nvbig');
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 7) حماية التباين: نص فاتح على خلفية فاتحة ---------- */
+  function contrastGuard() {
+    try {
+      var bodies = document.querySelectorAll('.ftov .ftbody, .stov .stbody');
+      for (var i = 0; i < bodies.length; i++) {
+        var kids = bodies[i].children;
+        for (var j = 0; j < kids.length && j < 24; j++) {
+          var e = kids[j], cs = getComputedStyle(e);
+          if (e.getAttribute('data-nvfix') === '1') continue;
+          var bg = cs.backgroundColor.match(/[\d.]+/g);
+          if (!bg || bg.length < 3) continue;
+          if (+bg[3] === 0) continue;
+          var lum = (0.299 * +bg[0] + 0.587 * +bg[1] + 0.114 * +bg[2]) / 255;
+          var fg = cs.color.match(/[\d.]+/g);
+          if (!fg) continue;
+          var flum = (0.299 * +fg[0] + 0.587 * +fg[1] + 0.114 * +fg[2]) / 255;
+          if (lum > 0.72 && flum > 0.72) {
+            e.style.color = '#1b1b1b';
+            e.setAttribute('data-nvfix', '1');
+          }
+        }
+      }
+    } catch (e) {}
+  }
   /* ---------- تشغيل ---------- */
   function boot() {
     try { themeApply(themeGet()); } catch (e) {}
@@ -151,6 +190,8 @@
           fixBold(document.body);
           quickBar();
           screenState();
+          bigLists();
+          contrastGuard();
         }, 160);
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
@@ -160,6 +201,8 @@
       fixBold(document.body);
       quickBar();
       screenState();
+      bigLists();
+      contrastGuard();
       if (++n > 40) clearInterval(iv);
     }, 900);
   }
