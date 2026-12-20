@@ -330,7 +330,10 @@ window.G_READ = window.__READ_PARTS;
   "data/read/1118_g_manaqib.js",
   "data/read/1119_g_maghazi.js",
   "data/read/1120_g_tafsir.js",
-  "data/read/1121_g_fadail_quran.js"
+  "data/read/1121_g_fadail_quran.js",
+  "data/read/1122_g_taharah.js",
+  "data/read/1123_g_adhan.js",
+  "data/read/1124_g_masjid.js"
 ];
   /* قائمة المجموعات بتيجي من المانيفست كمان — مجموعة جديدة = ملف جديد + سطر في المانيفست، من غير APK */
   try {
