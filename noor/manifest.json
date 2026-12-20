@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 109,
+"v": 110,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -1338,8 +1338,8 @@
 {
 "path": "data/read/054_g_jannah.js",
 "kind": "content",
-"bytes": 168001,
-"sha256": "7d514eeb587caba586f31db4ab4dc581e75d88b8192c24118558ff9e5b2cf7a8",
+"bytes": 169841,
+"sha256": "8a174cc64e6383ec0fa4f56ec13f4fc5a76a1c50c61b20f6ad742983e00964b3",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/054_g_jannah.js"
 },
 {
@@ -8842,8 +8842,8 @@
 {
 "path": "data/read/1111_g_raqaiq_short.js",
 "kind": "content",
-"bytes": 112141,
-"sha256": "57ff65013818937365b7d64053613dc40b5bafffb28b0953a6202da80a0624f0",
+"bytes": 110301,
+"sha256": "ffe5ec2da08da7bb810b788bf04ee969a0ae2261db887dfa519572af093286d5",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1111_g_raqaiq_short.js"
 },
 {
