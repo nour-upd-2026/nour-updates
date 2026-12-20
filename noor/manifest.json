@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 104,
+"v": 105,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -945,7 +945,11 @@
 "data/read/1112_g_dua_short.js",
 "data/read/1113_g_rahma_short.js",
 "data/read/1114_g_adab2_short.js",
-"data/read/1115_g_abudawud_adab.js"
+"data/read/1115_g_abudawud_adab.js",
+"data/read/1116_g_qudat.js",
+"data/read/1117_g_birr.js",
+"data/read/1118_g_manaqib.js",
+"data/read/1119_g_maghazi.js"
 ],
 "files": [
 {
@@ -1049,8 +1053,8 @@
 {
 "path": "data/read/014_g_cards_170e3e.js",
 "kind": "content",
-"bytes": 597805,
-"sha256": "462b25c2121b8a8c72ec18675b5933e3b3765aa7ab529c99f528b589a8eaa42e",
+"bytes": 634581,
+"sha256": "176599283683dae4a928370e7b889e28487316231390fa634f4fca56d47c619e",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/014_g_cards_170e3e.js"
 },
 {
@@ -1196,8 +1200,8 @@
 {
 "path": "data/read/035_g_cards16_beb7b5.js",
 "kind": "content",
-"bytes": 210277,
-"sha256": "2f8ad5a8b75681c99b6aa7ba3beb76423e518bd69f428c8693e9c54f14d8a73a",
+"bytes": 216771,
+"sha256": "6fc2264146b4c1c6ccc3fa624c1219a2225c8503e1984f5b7582a4d431ad3fd7",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/035_g_cards16_beb7b5.js"
 },
 {
@@ -8259,8 +8263,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 14140,
-"sha256": "8c3c78d1fa4d0b651054fa92743d51d3894c4f3cbc91814985b013bb34bb4db0",
+"bytes": 14267,
+"sha256": "946f07fca1c59a1fa293d007e92d983cf6620b7800bf1b01f5f3490143822caa",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
@@ -8301,8 +8305,8 @@
 {
 "path": "data/read/1085_g_zuhd.js",
 "kind": "content",
-"bytes": 21391,
-"sha256": "06743e1a40b52363a7e60522c43c27ab98c85f50d255a598f04922a126fe2d86",
+"bytes": 24676,
+"sha256": "87025cdaadc1c35bb6a140f573b0f1da4031d2e81afc21c09e3f8c10f4e0e3bd",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1085_g_zuhd.js"
 },
 {
@@ -8864,6 +8868,34 @@
 "bytes": 21341,
 "sha256": "b5adc3a0796a9f26e6bb81eedbc259d174b50c0b4471fe4e66745e45b9d22c6d",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1115_g_abudawud_adab.js"
+},
+{
+"path": "data/read/1116_g_qudat.js",
+"kind": "content",
+"bytes": 27103,
+"sha256": "a94c2bcbd81a8dc4bcae86217329128df563a43ab7d798bf3a4fcb7960f30ff7",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1116_g_qudat.js"
+},
+{
+"path": "data/read/1117_g_birr.js",
+"kind": "content",
+"bytes": 6401,
+"sha256": "0a51a24978a1f033d9a3d184f2cecbea761bfda0b84d14c9e82c89956dc0c9b1",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1117_g_birr.js"
+},
+{
+"path": "data/read/1118_g_manaqib.js",
+"kind": "content",
+"bytes": 124077,
+"sha256": "7a4ec1d44ba2f610ee7e2b6b0c07cc505d801ed30f28d3d5d0aa805db1ac82a0",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1118_g_manaqib.js"
+},
+{
+"path": "data/read/1119_g_maghazi.js",
+"kind": "content",
+"bytes": 18968,
+"sha256": "de34f71932506350923ee62711b2d372e17fdd5e088d2e595256ad519b9cbe10",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1119_g_maghazi.js"
 }
 ]
 }
