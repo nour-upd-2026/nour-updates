@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 110,
+"v": 111,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -7463,8 +7463,8 @@
 {
 "path": "feat_gread.js",
 "kind": "ui",
-"bytes": 10032,
-"sha256": "75784709d53a9368897c020c2fc881b13dfd92a350777b66387a048febbdc892",
+"bytes": 10371,
+"sha256": "6ec54809f97e1238c41000fe96e6a845226ec13fcbd344822afd13c0023e4946",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/feat_gread.js"
 },
 {
@@ -8936,6 +8936,20 @@
 "bytes": 32716,
 "sha256": "3001a3905069c9650d06a791fb5d4581ea6cfe2766ee3b31a73f40ff53bf3976",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1124_g_masjid.js"
+},
+{
+"path": "style-visual3.css",
+"kind": "ui",
+"bytes": 6274,
+"sha256": "ffe434273a040c4cf2751864611187a076ee5dc807771264dc4132c391d9dd1a",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/style-visual3.css"
+},
+{
+"path": "feat_visual3.js",
+"kind": "ui",
+"bytes": 5961,
+"sha256": "69ba84ef75c45cd7d47b63eaab5add5a265b0157675fad65a07c3e2d8d05b41d",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/feat_visual3.js"
 }
 ]
 }
