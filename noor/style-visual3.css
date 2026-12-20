@@ -189,3 +189,30 @@ body[data-ftheme="light"] .fthint[style*="position:fixed"]{
   border-radius:14px;
 }
 .nvbig .ftrowt{font-size:16.5px !important;font-weight:800 !important}
+
+/* 18) رسالة الذكاء الاصطناعي بدون نت */
+.nv-ainet{
+  margin:10px 12px;padding:14px;border-radius:14px;
+  background:rgba(242,193,78,.10);border:1px solid rgba(242,193,78,.35);color:#ffd166;
+  font-size:13.5px;line-height:1.8;
+}
+.nv-ainet b{display:block;font-size:15px;margin-bottom:4px}
+.nv-ainet button{
+  margin-top:10px;padding:8px 14px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:700;
+  background:rgba(242,193,78,.18);color:#ffd166;border:1px solid rgba(242,193,78,.4);cursor:pointer;
+}
+.nv-shake{animation:nvShake .4s ease}
+@keyframes nvShake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* 19) اقتراحات البحث */
+.nvchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 2px;align-items:center}
+.nvchips-t{width:100%;font-size:12px;color:var(--muted);margin-bottom:2px}
+.nvchips button{
+  padding:7px 13px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  background:rgba(37,208,140,.12);color:#8ff3c4;border:1px solid rgba(37,208,140,.28);
+}
+.nvchips button:active{transform:scale(.96)}
+body[data-ftheme="light"] .nvchips button{background:#e8f4ee;color:#0a5c39;border-color:#bcd9c9}
+
+/* 20) تذييل القوايم القصيرة */
+.nvtip{margin:12px 2px;font-size:12px;color:var(--muted);text-align:center;opacity:.85}
