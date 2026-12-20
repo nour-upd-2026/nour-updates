@@ -1,6 +1,6 @@
 {
 "version": 1,
-"v": 106,
+"v": 107,
 "generated": "2026-12-19",
 "note": "تحديث تفاضلي: sha256 + رابط مباشر لكل ملف.",
 "parts": [
@@ -949,7 +949,9 @@
 "data/read/1116_g_qudat.js",
 "data/read/1117_g_birr.js",
 "data/read/1118_g_manaqib.js",
-"data/read/1119_g_maghazi.js"
+"data/read/1119_g_maghazi.js",
+"data/read/1120_g_tafsir.js",
+"data/read/1121_g_fadail_quran.js"
 ],
 "files": [
 {
@@ -8263,8 +8265,8 @@
 {
 "path": "data/g_read.js",
 "kind": "js",
-"bytes": 14267,
-"sha256": "946f07fca1c59a1fa293d007e92d983cf6620b7800bf1b01f5f3490143822caa",
+"bytes": 14337,
+"sha256": "41e113c7ab89b99a9dbe1d88992f63419c3cd4ff03093f6d41b3971a3c56cd72",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/g_read.js"
 },
 {
@@ -8893,9 +8895,23 @@
 {
 "path": "data/read/1119_g_maghazi.js",
 "kind": "content",
-"bytes": 18968,
-"sha256": "de34f71932506350923ee62711b2d372e17fdd5e088d2e595256ad519b9cbe10",
+"bytes": 111532,
+"sha256": "49c7cb1ebd59e8a3d23a774e11042c0445d4bbd66a525a0ac618b4354f0a79b2",
 "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1119_g_maghazi.js"
+},
+{
+"path": "data/read/1120_g_tafsir.js",
+"kind": "content",
+"bytes": 28994,
+"sha256": "4f475d4c110bf0320a902dcbfcd31882782cf4c9f11583f84a25fd3c9032bffc",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1120_g_tafsir.js"
+},
+{
+"path": "data/read/1121_g_fadail_quran.js",
+"kind": "content",
+"bytes": 10307,
+"sha256": "1af1c941c3e521ae2b4081d158a3dc24434ec136eb3f0de3bda914d22f6b1ea7",
+"url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/noor/data/read/1121_g_fadail_quran.js"
 }
 ]
 }
