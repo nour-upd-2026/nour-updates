@@ -127,7 +127,7 @@
    "v": 1013,
    "cat": "riddles",
    "rev": 10,
-   "size": 11546311,
+   "size": 11556293,
    "files": 652,
    "notes": "فوازير وحزازير — 562 ملف صوتي",
    "parts": [
@@ -231,7 +231,7 @@
    "v": 1018,
    "cat": "sarsagi",
    "rev": 9,
-   "size": 15589363,
+   "size": 15394208,
    "files": 955,
    "notes": "كلام سرسجي — 955 ملف صوتي",
    "parts": [
@@ -333,7 +333,7 @@
    "v": 1021,
    "cat": "hezar",
    "rev": 8,
-   "size": 978038,
+   "size": 874538,
    "files": 56,
    "notes": "هزار وضحك — 56 ملف صوتي",
    "parts": [
@@ -484,19 +484,19 @@
   }
  ],
  "texts": {
-  "version": 74,
-  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v74.json.gz",
-  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v74.json.gz",
+  "version": 73,
+  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v73.json.gz",
+  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/texts_v73.json.gz",
   "gz": true,
-  "size": 3287390,
-  "size_gz": 828485,
-  "sha256": "fc8becc6f5f8055eeabce229b2f9b8ff143e71f386abcd54b6dee4d8daacec1c"
+  "size": 3267383,
+  "size_gz": 825429,
+  "sha256": "ae9c22c6c4c08519491c0b4c3f53175f1dcc8b9e4f7976b603c905a2ebfb9166"
  },
  "ui": {
-  "version": 52,
-  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/9-ui_v52.zip",
-  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/9-ui_v52.zip",
-  "size": 1051112,
-  "sha256": "674afd2b00b9d02fbf0cae2de657667aa2ded75d5d920c06a64e6bbe4b888a0c"
+  "version": 53,
+  "url": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/10-ui-v53.zip",
+  "alt": "https://raw.githubusercontent.com/nour-upd-2026/nour-updates/main/docs/10-ui-v53.zip",
+  "size": 1051810,
+  "sha256": "fb71d445f6fc7e48dbd4817aace99ca025e2ce93d527af429bf96b88fd83d9e6"
  }
 }
