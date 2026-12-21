@@ -235,4 +235,6 @@ body[data-ftheme="light"] .stov .stbig{color:#0a5c39 !important}
 body[data-ftheme="light"] .stov .stmuted{color:#54705f !important}
 body[data-ftheme="light"] .ftbtn.ghost{background:#ffffff !important;border:1px solid #cfe0d6 !important;color:#0b3d2a !important;box-shadow:0 8px 18px -16px rgba(0,0,0,.35) !important}
 body[data-ftheme="light"] .ftbtn.ghost:active{background:#eef5ef !important}
-body[data-ftheme="light"] .ftbtn:not(.ghost){color:#ffffff !important}
+body[data-ftheme="light"] .ftbtn:not(.ghost){color:#04140c !important}
+body[data-ftheme="light"] .chip{background:#eef4ef !important;color:#0b3d2a !important;border:1px solid #dbe3e8 !important}
+body[data-ftheme="light"] .chip.on{background:#0f7a4d !important;color:#ffffff !important;border-color:#0f7a4d !important}
