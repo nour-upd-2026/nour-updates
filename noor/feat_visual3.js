@@ -52,17 +52,40 @@
 
   /* ---------- 2) الوضع نهاري/ليلي ---------- */
   var TKEY = 'nv.theme';
+  var PREVKEY = 'nv.prevTheme';
+  var DARKPAL = { bg: '#0e1116', card: '#161b22', fg: '#e8f2ec' };
+  var LIGHTPAL = { bg: '#f7f7f5', card: '#ffffff', fg: '#1b1b1b' };
   function themeGet() {
     try { return localStorage.getItem(TKEY) || 'dark'; } catch (e) { return 'dark'; }
+  }
+  function appThemeId() {
+    try { var t = JSON.parse(localStorage.getItem('feat.theme') || 'null'); return (t && t.id) || 'dark'; } catch (e) { return 'dark'; }
+  }
+  function appThemeSize() {
+    try { var t = JSON.parse(localStorage.getItem('feat.theme') || 'null'); return (t && t.size) || 100; } catch (e) { return 100; }
   }
   function themeApply(v) {
     try { localStorage.setItem(TKEY, v); } catch (e) {}
     var b = document.body;
+    var id = v;
+    if (v === 'light') {
+      if (appThemeId() !== 'light') { try { localStorage.setItem(PREVKEY, appThemeId()); } catch (e) {} }
+    } else {
+      try { var p = localStorage.getItem(PREVKEY); if (p && p !== 'light') id = p; } catch (e) {}
+    }
+    var pal = (id === 'light') ? LIGHTPAL : DARKPAL;
+    b.style.setProperty('--bg', pal.bg);
+    b.style.setProperty('--card', pal.card);
+    b.style.setProperty('--fg', pal.fg);
+    b.style.background = pal.bg;
+    b.style.color = pal.fg;
+    document.documentElement.style.fontSize = (appThemeSize() || 100) + '%';
+    try { localStorage.setItem('feat.theme', JSON.stringify({ id: id, size: appThemeSize() })); } catch (e) {}
     b.className = ('' + b.className).replace(/\s*ftnight\b/g, '').trim();
     document.documentElement.removeAttribute('data-ftnight');
-    b.setAttribute('data-ftheme', v);
+    b.setAttribute('data-ftheme', id);
     var btn = document.querySelector('#nvQuick [data-q="mode"] span:last-child');
-    if (btn) btn.textContent = (v === 'light' ? 'نهاري' : 'ليلي');
+    if (btn) btn.textContent = (id === 'light' ? 'ليلي' : 'نهاري');
   }
   function themeToggle() { themeApply(themeGet() === 'light' ? 'dark' : 'light'); }
 
@@ -92,7 +115,7 @@
       '<button data-q="fav" type="button"><span class="nvi"></span><span>المفضلة</span></button>' +
       '<button data-q="cont" type="button"><span class="nvi"></span><span>كمّل قراءة</span></button>' +
       '<button data-q="azkar" type="button"><span class="nvi"></span><span>الأذكار</span></button>' +
-      '<button data-q="mode" type="button"><span class="nvi"></span><span>' + (themeGet() === 'light' ? 'نهاري' : 'ليلي') + '</span></button>';
+      '<button data-q="mode" type="button"><span class="nvi"></span><span>' + (themeGet() === 'light' ? 'ليلي' : 'نهاري') + '</span></button>';
     var search = host.querySelector('.ftcatsearch');
     if (search && search.nextSibling) host.insertBefore(box, search.nextSibling);
     else host.insertBefore(box, grid);
