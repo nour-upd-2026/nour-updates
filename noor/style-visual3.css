@@ -238,3 +238,9 @@ body[data-ftheme="light"] .ftbtn.ghost:active{background:#eef5ef !important}
 body[data-ftheme="light"] .ftbtn:not(.ghost){color:#04140c !important}
 body[data-ftheme="light"] .chip{background:#eef4ef !important;color:#0b3d2a !important;border:1px solid #dbe3e8 !important}
 body[data-ftheme="light"] .chip.on{background:#0f7a4d !important;color:#ffffff !important;border-color:#0f7a4d !important}
+/* 22) الثيم الفاتح: وسوم الإحصائيات وزر الألعاب الذهبي */
+body[data-ftheme="light"] .sttag.bad{background:rgba(226,86,77,.14) !important;color:#a3231b !important;border-color:rgba(226,86,77,.35) !important}
+body[data-ftheme="light"] .sttag.ok{background:rgba(15,122,77,.14) !important;color:#0a5c39 !important;border-color:rgba(15,122,77,.35) !important}
+body[data-ftheme="light"] .sttag{color:#3f4a45 !important}
+body[data-ftheme="light"] .g50a-btn.primary{color:#241a00 !important;font-weight:800 !important}
+body[data-ftheme="light"] .ftpill{color:#0b3d2a !important}
